@@ -7,9 +7,16 @@ import { getPublishedPage } from '@/server/public-content'
 import { getPublishedPlans } from '@/server/public-plans'
 import { createPreviewPublicReaders } from '@/server/preview-public-readers'
 import { isPublicLocale } from '@/server/route-registry'
+import { publicPageMetadata } from '@/lib/public-metadata'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
 
 const previewClock = { now: () => new Date(process.env.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z') }
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return isPublicLocale(locale) ? publicPageMetadata(locale, 'home') : {}
+}
 
 export default async function LocaleHomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params

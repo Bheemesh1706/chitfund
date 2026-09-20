@@ -7,11 +7,15 @@ import { createPreviewPublicReaders } from '@/server/preview-public-readers'
 import { getPublishedPage } from '@/server/public-content'
 import { getPlanEnquiryContext, getPublishedPlans } from '@/server/public-plans'
 import { isPublicLocale } from '@/server/route-registry'
+import { publicPageMetadata } from '@/lib/public-metadata'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
 
 const value = (input: string | string[] | undefined) => typeof input === 'string' ? input : undefined
 const allowedGoals = new Set(['monthly-savings', 'planned-expense', 'general'])
 const allowedComfort = new Set(['starting', 'regular', 'flexible'])
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> { const { locale } = await params; return isPublicLocale(locale) ? publicPageMetadata(locale, 'plans') : {} }
 
 export default async function PlansPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const [{ locale }, query] = await Promise.all([params, searchParams])

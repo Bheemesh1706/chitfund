@@ -4,7 +4,11 @@ import { RouteState } from '@/components/site/route-state'
 import { createPreviewPublicReaders } from '@/server/preview-public-readers'
 import { getPlanEnquiryContext, getPublishedPlans } from '@/server/public-plans'
 import { isPublicLocale } from '@/server/route-registry'
+import { publicPageMetadata } from '@/lib/public-metadata'
 import { notFound } from 'next/navigation'
+import type { Metadata } from 'next'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> { const { locale } = await params; return isPublicLocale(locale) ? publicPageMetadata(locale, 'contact') : {} }
 
 export default async function ContactPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ plan?: string | string[] }> }) {
   const [{ locale }, query] = await Promise.all([params, searchParams])
