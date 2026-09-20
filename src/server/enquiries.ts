@@ -5,7 +5,8 @@ import { MemoryPreviewRateLimiter } from './rate-limit'
 export type EnquiryInput = Record<string, unknown>
 export type ValidEnquiry = { name: string; contactPreference: 'phone' | 'whatsapp'; contactNumber: string; preferredLanguage: 'en' | 'ta'; purpose: 'general' | 'plan-details' | 'auction-information'; budget?: string; locality?: string; message?: string; planId?: string; consent: true; consentVersion: string }
 export type EnquiryWriter = { create(data: ValidEnquiry & { reference: string; planStableKey?: string; consentAt: string; mode: 'preview'; spamDisposition: 'accepted'; requestFingerprint: string; idempotencyKey: string }): Promise<void> }
-export type PlanLookup = { findPublishedSamplePlan(id: string): Promise<{ stableKey: string } | undefined> }
+/** The public request carries a stable key, never a Payload database ID. */
+export type PlanLookup = { findPublishedSamplePlan(stableKey: string): Promise<{ stableKey: string } | undefined> }
 export type EnquiryAudit = { event(name: 'enquiry_rejected' | 'enquiry_sink_write_failed', reason: 'validation' | 'spam' | 'rate' | 'sink'): void }
 
 type Validation = { value?: ValidEnquiry; errors: Record<string, string> }

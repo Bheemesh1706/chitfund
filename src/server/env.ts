@@ -5,6 +5,8 @@ export type RuntimeEnv = {
   databaseUrl: string
   payloadSecret: string
   localMediaDir: string
+  fixturePublicFallbackEnabled: boolean
+  objectStorage: { bucket: string; region: string; endpoint?: string; forcePathStyle: boolean; accessKeyId: string; secretAccessKey: string }
   mockSeedEnabled: boolean
   previewEnquirySinkEnabled: boolean
   enquiryFingerprintSecret: string
@@ -34,17 +36,34 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
   const isProduction = appEnv === 'production'
   const mockSeedEnabled = bool(source.MOCK_SEED_ENABLED, appEnv !== 'production')
   const previewEnquirySinkEnabled = bool(source.PREVIEW_ENQUIRY_SINK_ENABLED, appEnv !== 'production')
+  const fixturePublicFallbackEnabled = bool(source.FIXTURE_PUBLIC_FALLBACK_ENABLED, appEnv !== 'production')
 
   if (isProduction && mockSeedEnabled) throw new Error('MOCK_SEED_ENABLED must be false in production')
   if (isProduction && previewEnquirySinkEnabled) {
     throw new Error('PREVIEW_ENQUIRY_SINK_ENABLED must be false in production')
   }
+  if (isProduction && fixturePublicFallbackEnabled) throw new Error('FIXTURE_PUBLIC_FALLBACK_ENABLED must be false in production')
+
+  const objectStorage = isProduction
+    ? {
+        bucket: required(source.OBJECT_STORAGE_BUCKET, 'OBJECT_STORAGE_BUCKET'),
+        region: required(source.OBJECT_STORAGE_REGION, 'OBJECT_STORAGE_REGION'),
+        ...(source.OBJECT_STORAGE_ENDPOINT?.trim() ? { endpoint: source.OBJECT_STORAGE_ENDPOINT.trim() } : {}),
+        forcePathStyle: bool(source.OBJECT_STORAGE_FORCE_PATH_STYLE, false),
+        accessKeyId: required(source.OBJECT_STORAGE_ACCESS_KEY_ID, 'OBJECT_STORAGE_ACCESS_KEY_ID'),
+        secretAccessKey: required(source.OBJECT_STORAGE_SECRET_ACCESS_KEY, 'OBJECT_STORAGE_SECRET_ACCESS_KEY'),
+      }
+    : undefined
 
   return {
     appEnv,
     databaseUrl: required(source.DATABASE_URL ?? (isProduction ? undefined : 'postgresql://payload:payload@localhost:5432/chit_fund_website'), 'DATABASE_URL'),
     payloadSecret: required(source.PAYLOAD_SECRET ?? (isProduction ? undefined : 'local-development-secret-change-before-preview'), 'PAYLOAD_SECRET'),
     localMediaDir: source.LOCAL_MEDIA_DIR ?? '.local/media',
+    fixturePublicFallbackEnabled,
+    // Local and preview never initialize the cloud adapter. Production must provide
+    // the complete adapter configuration above before Payload can start.
+    objectStorage: objectStorage ?? { bucket: '', region: '', forcePathStyle: false, accessKeyId: '', secretAccessKey: '' },
     mockSeedEnabled,
     previewEnquirySinkEnabled,
     enquiryFingerprintSecret: required(source.ENQUIRY_FINGERPRINT_SECRET ?? (isProduction ? undefined : 'local-preview-fingerprint-secret-rotate-before-preview'), 'ENQUIRY_FINGERPRINT_SECRET'),

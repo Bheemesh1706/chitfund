@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import '@/app/globals.css'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
-import { PublicShell } from '@/components/site/public-shell'
+import { RouteAwarePublicShell } from '@/components/site/route-aware-public-shell'
 import { getSiteShell, type ContentReader, type PublicSiteShell } from '@/server/public-content'
 import { isPublicLocale, type PublicLocale } from '@/server/route-registry'
 
@@ -27,5 +27,5 @@ export default async function LocaleLayout({ children, params }: Readonly<{ chil
   if (!isPublicLocale(rawLocale)) notFound()
   const locale = rawLocale
   const shell = await readShell(locale)
-  return <html lang={locale}><body><PublicShell locale={locale} routeKey="home" shell={shell}>{children}</PublicShell></body></html>
+  return <html lang={locale}><body><RouteAwarePublicShell locale={locale} shell={shell}>{children}</RouteAwarePublicShell></body></html>
 }

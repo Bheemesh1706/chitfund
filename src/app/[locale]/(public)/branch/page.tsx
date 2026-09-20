@@ -1,5 +1,5 @@
 import { BranchPage } from '@/components/public/support-pages'
-import { createPreviewPublicReaders } from '@/server/preview-public-readers'
+import { getPublicReaders } from '@/server/public-readers'
 import { getPublicBranches } from '@/server/public-support'
 import { isPublicLocale } from '@/server/route-registry'
 import { publicPageMetadata } from '@/lib/public-metadata'
@@ -11,6 +11,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function BranchRoute({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isPublicLocale(locale)) notFound()
-  const branches = await getPublicBranches(createPreviewPublicReaders(locale).support, locale)
+  const branches = await getPublicBranches((await getPublicReaders(locale)).support, locale)
   return <BranchPage locale={locale} branches={branches} />
 }

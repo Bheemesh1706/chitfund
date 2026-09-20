@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { postgresAdapter } from '@payloadcms/db-postgres'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { buildConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { Media } from '@/collections/media'
@@ -35,6 +36,18 @@ export default buildConfig({
     push: false,
   }),
   editor: lexicalEditor(),
+  plugins: env.appEnv === 'production' ? [
+    s3Storage({
+      collections: { media: true },
+      bucket: env.objectStorage.bucket,
+      config: {
+        region: env.objectStorage.region,
+        ...(env.objectStorage.endpoint ? { endpoint: env.objectStorage.endpoint } : {}),
+        forcePathStyle: env.objectStorage.forcePathStyle,
+        credentials: { accessKeyId: env.objectStorage.accessKeyId, secretAccessKey: env.objectStorage.secretAccessKey },
+      },
+    }),
+  ] : [],
   localization: {
     locales: [
       { code: 'en', label: 'English' },

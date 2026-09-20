@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button'
 import { PageFrame } from '@/components/site/page-frame'
 import { RouteState } from '@/components/site/route-state'
 import { routeHref } from '@/components/site/site-routes'
-import { createPreviewPublicReaders } from '@/server/preview-public-readers'
+import { getPublicReaders } from '@/server/public-readers'
 import { getPublishedPage } from '@/server/public-content'
 import { getPlanEnquiryContext, getPublishedPlans } from '@/server/public-plans'
 import { isPublicLocale } from '@/server/route-registry'
@@ -22,7 +22,7 @@ export default async function PlansPage({ params, searchParams }: { params: Prom
   if (!isPublicLocale(locale)) notFound()
   const goal = value(query.goal); const comfort = value(query.comfort); const selectedKey = value(query.plan)
   const filters = { goal: goal && allowedGoals.has(goal) ? goal : undefined, comfort: comfort && allowedComfort.has(comfort) ? comfort : undefined }
-  const readers = createPreviewPublicReaders(locale)
+  const readers = await getPublicReaders(locale)
   const [page, allPlans] = await Promise.all([getPublishedPage(readers.content, locale, 'plans'), getPublishedPlans(readers.plans, locale, filters)])
   const selection = getPlanEnquiryContext(await getPublishedPlans(readers.plans, locale), selectedKey)
   if (!page || page.availability === 'approvalPending') return <PageFrame pageKey="plans" state="empty"><RouteState kind={page?.availability === 'approvalPending' ? 'approval-pending' : 'empty'} locale={locale} routeKey="plans" /></PageFrame>

@@ -33,7 +33,8 @@ export function EnquiryForm({ plan }: { plan?: { id: string; name: string; stabl
     setPending(true); setErrors({}); setNotice(null)
     const requestId = crypto.randomUUID()
     try {
-      const response = await fetch('/api/enquiries', { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': requestId }, body: JSON.stringify({ ...values, ...(plan ? { planId: plan.id } : {}), consentVersion, submittedAt: Date.now(), website: '' }) })
+      // `planId` is the stable public plan key, never an internal Payload ID.
+      const response = await fetch('/api/enquiries', { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': requestId }, body: JSON.stringify({ ...values, ...(plan ? { planId: plan.stableKey } : {}), consentVersion, submittedAt: Date.now(), website: '' }) })
       const body = await response.json().catch(() => ({})) as { reference?: string; errors?: Record<string, string> }
       if (response.status === 201 && body.reference) { setSuccess({ reference: body.reference, values }); return }
       if (response.status === 422) { setErrors(body.errors ?? { form: 'Please review the highlighted fields.' }); return }

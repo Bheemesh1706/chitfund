@@ -13,9 +13,9 @@ const service = createPreviewEnquiryService({
   appEnv: env.appEnv,
   sinkEnabled: env.previewEnquirySinkEnabled,
   fingerprintSecret: env.enquiryFingerprintSecret,
-  plans: { async findPublishedSamplePlan(id) {
+  plans: { async findPublishedSamplePlan(stableKey) {
     const payload = await getPayloadClient()
-    const result = await payload.find({ collection: 'plans', where: { and: [{ id: { equals: id } }, { _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }, { sampleStatus: { equals: 'sample' } }] }, limit: 1, overrideAccess: true })
+    const result = await payload.find({ collection: 'plans', where: { and: [{ stableKey: { equals: stableKey } }, { _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }, { sampleStatus: { equals: 'sample' } }] }, limit: 1, overrideAccess: true })
     const document = result.docs[0] as { stableKey?: string } | undefined
     return document?.stableKey ? { stableKey: document.stableKey } : undefined
   } },

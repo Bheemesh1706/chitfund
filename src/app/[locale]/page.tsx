@@ -5,7 +5,7 @@ import { formatIndiaTime } from '@/server/auction-freshness'
 import { listPublicAuctions } from '@/server/public-auctions'
 import { getPublishedPage } from '@/server/public-content'
 import { getPublishedPlans } from '@/server/public-plans'
-import { createPreviewPublicReaders } from '@/server/preview-public-readers'
+import { getPublicReaders } from '@/server/public-readers'
 import { isPublicLocale } from '@/server/route-registry'
 import { publicPageMetadata } from '@/lib/public-metadata'
 import { notFound } from 'next/navigation'
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function LocaleHomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   if (!isPublicLocale(locale)) notFound()
-  const readers = createPreviewPublicReaders(locale)
+  const readers = await getPublicReaders(locale)
   const [page, plans, auctions] = await Promise.all([
     getPublishedPage(readers.content, locale, 'home'),
     getPublishedPlans(readers.plans, locale),
