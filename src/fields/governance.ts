@@ -8,6 +8,7 @@ export const governanceFields: Field[] = [
   { name: 'stableKey', type: 'text', required: true, unique: true, admin: { readOnly: true } },
   { name: 'isMock', type: 'checkbox', defaultValue: true, access: { update: governanceFieldWrite }, admin: { readOnly: true } },
   { name: 'approvedForPreview', type: 'checkbox', defaultValue: false, access: { update: governanceFieldWrite } },
+  { name: 'previewLabel', type: 'text', access: { update: governanceFieldWrite } },
   { name: 'publicationTarget', type: 'select', required: true, defaultValue: 'preview', options: ['preview', 'production'], access: { update: governanceFieldWrite } },
   { name: 'sourceReference', type: 'text', access: { update: governanceFieldWrite } },
   { name: 'owner', type: 'relationship', relationTo: 'users', access: { update: governanceFieldWrite } },
