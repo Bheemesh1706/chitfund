@@ -3,13 +3,14 @@ import { authenticatedStaff, contentWrite } from '@/access/roles'
 import { governanceFields } from '@/fields/governance'
 import { governBeforeChange } from '@/hooks/governance'
 import { PAGE_ROUTE_KEYS } from '@/server/route-registry'
+import { revalidatePublicAfterChange } from '@/hooks/revalidate-public'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
   access: { create: contentWrite, read: authenticatedStaff, update: contentWrite, delete: authenticatedStaff },
   versions: { drafts: true },
   admin: { useAsTitle: 'slug' },
-  hooks: { beforeChange: [governBeforeChange] },
+  hooks: { beforeChange: [governBeforeChange], afterChange: [revalidatePublicAfterChange] },
   fields: [
     { name: 'slug', type: 'select', required: true, unique: true, options: [...PAGE_ROUTE_KEYS] },
     { name: 'title', type: 'text', required: true, localized: true },

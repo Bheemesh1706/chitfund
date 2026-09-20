@@ -12,6 +12,7 @@ import { Faqs } from '@/collections/faqs'
 import { LegalDocuments } from '@/collections/legal-documents'
 import { Pages } from '@/collections/pages'
 import { Users } from '@/collections/users'
+import { EnquirySink } from '@/collections/enquiry-sink'
 import { Navigation } from '@/globals/navigation'
 import { SiteSettings } from '@/globals/site-settings'
 import { env } from '@/server/env'
@@ -26,7 +27,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Pages, Plans, Groups, Auctions, Branches, Faqs, LegalDocuments],
+  collections: [Users, Media, Pages, Plans, Groups, Auctions, Branches, Faqs, LegalDocuments, EnquirySink],
   globals: [SiteSettings, Navigation],
   db: postgresAdapter({
     migrationDir: path.resolve(dirname, 'migrations'),

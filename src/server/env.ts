@@ -7,6 +7,7 @@ export type RuntimeEnv = {
   localMediaDir: string
   mockSeedEnabled: boolean
   previewEnquirySinkEnabled: boolean
+  enquiryFingerprintSecret: string
   seedReferenceTime: string
 }
 
@@ -46,6 +47,7 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
     localMediaDir: source.LOCAL_MEDIA_DIR ?? '.local/media',
     mockSeedEnabled,
     previewEnquirySinkEnabled,
+    enquiryFingerprintSecret: required(source.ENQUIRY_FINGERPRINT_SECRET ?? (isProduction ? undefined : 'local-preview-fingerprint-secret-rotate-before-preview'), 'ENQUIRY_FINGERPRINT_SECRET'),
     seedReferenceTime: source.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z',
   }
 }
