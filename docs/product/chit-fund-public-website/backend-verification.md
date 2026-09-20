@@ -17,14 +17,23 @@ pnpm build
 
 The public reader boundary is CMS-first: route modules call
 `getPublicReaders(locale)`, which first creates narrow Payload Local API
-adapters. The fixture adapter is permitted only in local/preview, is selected
-only after CMS initialization fails, and is rejected by environment parsing in
-production. This lets seeded or edited Payload records drive public routes
-while preserving a safe no-PostgreSQL review fallback.
+adapters. In local/preview, the adapter can read a deliberately marked,
+approved preview fixture even while it remains a Payload draft; every such
+record must be `isMock:true`, `publicationTarget:preview` and
+`approvedForPreview:true`. In production, the query admits only published,
+publisher-approved `publicationTarget:production` records. The fixture adapter
+is a separate local/preview fallback only after CMS initialization fails and is
+rejected by environment parsing in production.
 
 `planId` in the preview enquiry request is a public `plans.stableKey`, never a
 Payload database ID. The API validates it with the same published/approved
 sample constraints before writing the private preview sink.
+
+The enquiry form sends its interaction-start timestamp rather than a timestamp
+created at submit. The server rejects a sub-750ms submission as bot-like while
+the unit contract covers a normal dwell, a rapid bot and an idempotent retry.
+Locale switching carries only the documented public filters (`group`, `from`,
+`to`, `page`, `plan`).
 
 Production media uses Payload's supported S3 storage adapter. It requires
 bucket, region and credential values from the deployment secret manager; local

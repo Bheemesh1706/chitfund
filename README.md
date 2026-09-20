@@ -25,6 +25,11 @@ pnpm dev
 
 Open `http://127.0.0.1:3000/en` for English, `http://127.0.0.1:3000/ta` for the Tamil review state, and `http://127.0.0.1:3000/admin` for Payload Admin. Local/preview records are deliberately labelled mock content; the enquiry form writes only to the protected preview sink and does not contact a real person.
 
+When PostgreSQL is available, `pnpm seed` creates the same deliberately marked
+mock records in Payload. Local/preview public readers can display only fixtures
+that are `isMock:true`, `publicationTarget:preview` and
+`approvedForPreview:true`; production readers cannot query them.
+
 ## Checks
 
 ```sh
