@@ -51,6 +51,7 @@ a:focus-visible, button:focus-visible, [role="dialog"]:focus-visible { outline: 
 .info-card p { margin: 0; color: var(--muted); }
 .status-pill { width: fit-content; padding: var(--s1) var(--s2); border-radius: var(--r-pill); background: var(--gold-soft); color: var(--maroon-deep); font-size: var(--micro); font-weight: var(--semibold); }
 .empty-note { max-width: var(--prose); margin: 0; padding: var(--s4); border-left: var(--rule) solid var(--gold); background: var(--cream); }
+.education-stack { display: grid; max-width: var(--prose); gap: var(--s4); }
 .site-footer { padding-block: var(--s7); background: var(--maroon-deep); color: var(--ivory); }
 .site-footer p { margin: 0 0 var(--s4); color: var(--gold-soft); font-size: var(--small); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--small); }
