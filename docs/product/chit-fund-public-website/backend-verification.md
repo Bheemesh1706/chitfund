@@ -37,7 +37,9 @@ in.
 generated with `pnpm payload:migrate:create initial_public_site` after
 `pnpm exec payload generate:db-schema`. The migration is registered in
 `src/migrations/index.ts`; its colocated contract test checks that it contains
-executable create/drop statements for the principal Payload tables.
+executable create/drop statements for the principal Payload tables and that
+the current collection, snapshot, generated schema and generated Payload types
+agree on the auction-status names.
 
 Source reconciliation also verifies that the CMS's business auction field is
 `auctionStatus` while Payload's draft field remains `_status`. The migration,
