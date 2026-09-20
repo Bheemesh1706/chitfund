@@ -1,0 +1,26 @@
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { PageFrame } from '@/components/site/page-frame'
+import { RouteState } from '@/components/site/route-state'
+import { routeHref } from '@/components/site/site-routes'
+import { createPreviewPublicReaders } from '@/server/preview-public-readers'
+import { getPublishedPage } from '@/server/public-content'
+import { getPlanEnquiryContext, getPublishedPlans } from '@/server/public-plans'
+import { isPublicLocale } from '@/server/route-registry'
+import { notFound } from 'next/navigation'
+
+const value = (input: string | string[] | undefined) => typeof input === 'string' ? input : undefined
+const allowedGoals = new Set(['monthly-savings', 'planned-expense', 'general'])
+const allowedComfort = new Set(['starting', 'regular', 'flexible'])
+
+export default async function PlansPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ locale }, query] = await Promise.all([params, searchParams])
+  if (!isPublicLocale(locale)) notFound()
+  const goal = value(query.goal); const comfort = value(query.comfort); const selectedKey = value(query.plan)
+  const filters = { goal: goal && allowedGoals.has(goal) ? goal : undefined, comfort: comfort && allowedComfort.has(comfort) ? comfort : undefined }
+  const readers = createPreviewPublicReaders(locale)
+  const [page, allPlans] = await Promise.all([getPublishedPage(readers.content, locale, 'plans'), getPublishedPlans(readers.plans, locale, filters)])
+  const selection = getPlanEnquiryContext(await getPublishedPlans(readers.plans, locale), selectedKey)
+  if (!page || page.availability === 'approvalPending') return <PageFrame pageKey="plans" state="empty"><RouteState kind={page?.availability === 'approvalPending' ? 'approval-pending' : 'empty'} locale={locale} routeKey="plans" /></PageFrame>
+  return <PageFrame pageKey="plans"><p className="sample-label">{locale === 'ta' ? 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்' : 'Sample content — preview only'}</p><h1>{page.title}</h1><p className="page-lead">{page.description}</p><form className="filter-form" method="get" data-qa="plans-filter"><label> {locale === 'ta' ? 'நோக்கம்' : 'Display goal'}<select name="goal" defaultValue={filters.goal ?? ''}><option value="">{locale === 'ta' ? 'அனைத்தும்' : 'All sample goals'}</option><option value="monthly-savings">Monthly savings</option><option value="planned-expense">Planned expense</option><option value="general">General planning</option></select></label><label>{locale === 'ta' ? 'வசதிநிலை' : 'Display comfort'}<select name="comfort" defaultValue={filters.comfort ?? ''}><option value="">{locale === 'ta' ? 'அனைத்தும்' : 'All sample categories'}</option><option value="starting">Starting</option><option value="regular">Regular</option><option value="flexible">Flexible</option></select></label><Button type="submit" variant="outline">{locale === 'ta' ? 'பயன்படுத்து' : 'Apply'}</Button><Link className="reset-link" href={routeHref(locale, 'plans')}>{locale === 'ta' ? 'மீட்டமை' : 'Reset'}</Link></form>{selection ? <aside className="context-note" data-qa="plan-context">{locale === 'ta' ? 'தேர்ந்தெடுக்கப்பட்ட மாதிரி திட்டம்: ' : 'Selected sample plan: '}{selection.name}. {locale === 'ta' ? 'இது தகுதி அல்லது பரிந்துரை அல்ல.' : 'This is not eligibility or a recommendation.'}<Button asChild variant="outline"><Link href={`${routeHref(locale, 'contact')}?plan=${encodeURIComponent(selection.stableKey)}`}>{locale === 'ta' ? 'விசாரிக்கவும்' : 'Continue to contact'}</Link></Button></aside> : null}{allPlans.length ? <div className="card-grid">{allPlans.map((plan) => <article className="info-card" key={plan.stableKey}><h2>{plan.name}</h2><p>{plan.goal}</p><p>{plan.disclosureSummary}</p><span className="status-pill">{plan.status}</span><Button asChild variant="outline"><Link href={`${routeHref(locale, 'plans')}?plan=${encodeURIComponent(plan.stableKey)}`}>{locale === 'ta' ? 'இந்த மாதிரியைத் தேர்ந்தெடுக்கவும்' : 'Select this sample'}</Link></Button></article>)}</div> : <RouteState kind="empty" locale={locale} routeKey="plans" />}</PageFrame>
+}
