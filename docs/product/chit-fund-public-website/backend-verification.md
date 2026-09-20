@@ -39,6 +39,12 @@ generated with `pnpm payload:migrate:create initial_public_site` after
 `src/migrations/index.ts`; its colocated contract test checks that it contains
 executable create/drop statements for the principal Payload tables.
 
+Source reconciliation also verifies that the CMS's business auction field is
+`auctionStatus` while Payload's draft field remains `_status`. The migration,
+JSON snapshot, generated database schema, generated Payload types, fixtures and
+public adapter use those names consistently. This avoids a PostgreSQL enum-name
+collision when drafts are enabled; it is not database execution evidence.
+
 This is not a claim that the migration has run. A blank PostgreSQL database was
 not available in this workspace, so the following release gate is pending:
 
