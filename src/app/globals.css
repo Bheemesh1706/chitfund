@@ -55,8 +55,11 @@ a:focus-visible, button:focus-visible, [role="dialog"]:focus-visible { outline: 
 .filter-form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3); margin-bottom: var(--s6); padding: var(--s4); border: var(--stroke) solid var(--line); border-radius: var(--r-card); background: var(--paper); }
 .filter-form label { display: grid; gap: var(--s1); color: var(--maroon-deep); font-size: var(--small); font-weight: var(--semibold); }
 .filter-form select { min-height: var(--target); padding-inline: var(--s2); border: var(--stroke) solid var(--maroon); border-radius: var(--r-control); background: var(--paper); color: var(--ink); font: inherit; }
+.filter-form input { min-height: var(--target); padding-inline: var(--s2); border: var(--stroke) solid var(--maroon); border-radius: var(--r-control); background: var(--paper); color: var(--ink); font: inherit; }
 .reset-link { min-height: var(--target); display: inline-flex; align-items: center; color: var(--maroon); font-weight: var(--semibold); }
 .context-note { display: grid; max-width: var(--prose); gap: var(--s3); margin-bottom: var(--s6); padding: var(--s4); border-left: var(--rule) solid var(--gold); background: var(--cream); }
+.pagination { display: flex; gap: var(--s4); margin-top: var(--s5); }
+.pagination a { color: var(--maroon); font-weight: var(--semibold); }
 .site-footer { padding-block: var(--s7); background: var(--maroon-deep); color: var(--ivory); }
 .site-footer p { margin: 0 0 var(--s4); color: var(--gold-soft); font-size: var(--small); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--small); }

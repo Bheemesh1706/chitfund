@@ -1,0 +1,28 @@
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
+import { RouteState } from '@/components/site/route-state'
+import { routeHref } from '@/components/site/site-routes'
+import { formatIndiaTime } from '@/server/auction-freshness'
+import type { AuctionScope, AuctionResult } from '@/server/public-auctions'
+import type { PublicLocale } from '@/server/route-registry'
+
+const text = {
+  en: { current: 'Current auction notices', upcoming: 'Upcoming auction notices', apply: 'Apply', reset: 'Reset', group: 'Group reference', from: 'From date', to: 'To date', invalid: 'The filters could not be applied. Reset them and try again.', currentHint: 'Current notices are sample statuses only. Confirm any detail with the branch.', upcomingHint: 'Upcoming notices are sample schedules only; they are not a public commitment.', expired: 'A past scheduled notice is not shown as current.', stale: 'This sample notice may no longer be current. Confirm with the branch.', postponed: 'Postponed sample notice. No replacement date is implied.', cancelled: 'Cancelled sample notice. No replacement date is implied.', updates: 'Sample notice updates', previous: 'Previous page', next: 'Next page', unavailable: 'Auction information cannot be confirmed right now.' },
+  ta: { current: 'தற்போதைய ஏல அறிவிப்புகள்', upcoming: 'வரவிருக்கும் ஏல அறிவிப்புகள்', apply: 'பயன்படுத்து', reset: 'மீட்டமை', group: 'குழு குறிப்பு', from: 'தொடக்க தேதி', to: 'முடிவு தேதி', invalid: 'வடிப்பான்களைப் பயன்படுத்த முடியவில்லை. அவற்றை மீட்டமைத்து மீண்டும் முயற்சிக்கவும்.', currentHint: 'தற்போதைய அறிவிப்புகள் மாதிரி நிலைகள் மட்டுமே. எந்த விவரத்தையும் கிளையுடன் உறுதிப்படுத்தவும்.', upcomingHint: 'வரவிருக்கும் அறிவிப்புகள் மாதிரி அட்டவணைகள் மட்டுமே; அவை பொது உறுதிமொழி அல்ல.', expired: 'கடந்த திட்டமிடப்பட்ட அறிவிப்பு தற்போதையதாகக் காட்டப்படாது.', stale: 'இந்த மாதிரி அறிவிப்பு இனி தற்போதையதாக இருக்காமல் இருக்கலாம். கிளையுடன் உறுதிப்படுத்தவும்.', postponed: 'ஒத்திவைக்கப்பட்ட மாதிரி அறிவிப்பு. மாற்றுத் தேதி எதுவும் குறிப்பிடப்படவில்லை.', cancelled: 'ரத்து செய்யப்பட்ட மாதிரி அறிவிப்பு. மாற்றுத் தேதி எதுவும் குறிப்பிடப்படவில்லை.', updates: 'மாதிரி அறிவிப்பு புதுப்பிப்புகள்', previous: 'முந்தைய பக்கம்', next: 'அடுத்த பக்கம்', unavailable: 'ஏலத் தகவலை இப்போது உறுதிப்படுத்த முடியவில்லை.' },
+} as const
+
+function queryLink(locale: PublicLocale, scope: Exclude<AuctionScope, 'overview'>, result: AuctionResult, page: number) {
+  const params = new URLSearchParams()
+  if (result.appliedFilters.group) params.set('group', result.appliedFilters.group)
+  if (result.appliedFilters.from) params.set('from', result.appliedFilters.from)
+  if (result.appliedFilters.to) params.set('to', result.appliedFilters.to)
+  params.set('page', String(page))
+  return routeHref(locale, scope === 'current' ? 'auctions-current' : 'auctions-upcoming', params.toString())
+}
+
+export function AuctionPage({ locale, scope, result, groups, updates }: { locale: PublicLocale; scope: Exclude<AuctionScope, 'overview'>; result: AuctionResult; groups: readonly string[]; updates: AuctionResult }) {
+  const copy = text[locale]
+  const routeKey = scope === 'current' ? 'auctions-current' : 'auctions-upcoming'
+  if (result.availability === 'unavailable') return <RouteState kind="unavailable" locale={locale} routeKey={routeKey} />
+  return <><p className="sample-label">{locale === 'ta' ? 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்' : 'Sample content — preview only'}</p><h1>{copy[scope]}</h1><p className="page-lead">{scope === 'current' ? copy.currentHint : copy.upcomingHint}</p><form className="filter-form" method="get" data-qa="auction-filter"><label>{copy.group}<select name="group" defaultValue={result.appliedFilters.group ?? ''}><option value="">All sample groups</option>{groups.map((group) => <option key={group} value={group}>{group}</option>)}</select></label><label>{copy.from}<input name="from" type="date" defaultValue={result.appliedFilters.from ?? ''} /></label><label>{copy.to}<input name="to" type="date" defaultValue={result.appliedFilters.to ?? ''} /></label><Button type="submit" variant="outline">{copy.apply}</Button><Link className="reset-link" href={routeHref(locale, routeKey)}>{copy.reset}</Link></form>{result.invalidFilters?.length ? <p className="empty-note" data-qa="auction-invalid-filters">{copy.invalid}</p> : null}{result.records.length ? <div className="card-grid">{result.records.map((auction) => <article className="info-card" key={auction.id} data-qa={`auction-${auction.status}`}><h2>{auction.groupReference}</h2><p>{formatIndiaTime(new Date(auction.scheduledAt))}</p><p>{auction.status.replace('_', ' ')}</p><p>{auction.freshness === 'stale' ? copy.stale : auction.venueLabel}</p></article>)}</div> : <RouteState kind="empty" locale={locale} routeKey={routeKey} />}<p className="empty-note" data-qa="auction-expired-copy">{copy.expired}</p>{updates.records.length ? <section className="content-section" aria-labelledby="auction-updates"><h2 id="auction-updates">{copy.updates}</h2><div className="card-grid">{updates.records.map((auction) => <article className="info-card" key={auction.id} data-qa={`auction-${auction.status}`}><h3>{auction.groupReference}</h3><p>{auction.status === 'postponed' ? copy.postponed : copy.cancelled}</p><p>{auction.correction}</p></article>)}</div></section> : null}{result.totalPages > 1 ? <nav className="pagination" aria-label="Auction pages">{result.page > 1 ? <Link href={queryLink(locale, scope, result, result.page - 1)}>{copy.previous}</Link> : null}{result.page < result.totalPages ? <Link href={queryLink(locale, scope, result, result.page + 1)}>{copy.next}</Link> : null}</nav> : null}</>
+}
