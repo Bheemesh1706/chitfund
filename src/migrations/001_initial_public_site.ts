@@ -52,16 +52,18 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   CREATE TYPE "public"."enum__groups_v_version_publisher_approval" AS ENUM('pending', 'approved');
   CREATE TYPE "public"."enum__groups_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__groups_v_published_locale" AS ENUM('en', 'ta');
-  CREATE TYPE "public"."enum_auctions_status" AS ENUM('draft', 'published');
+  CREATE TYPE "public"."enum_auctions_auction_status" AS ENUM('scheduled', 'in_progress', 'completed', 'postponed', 'cancelled');
   CREATE TYPE "public"."enum_auctions_publication_target" AS ENUM('preview', 'production');
   CREATE TYPE "public"."enum_auctions_tamil_review_status" AS ENUM('pending', 'approved');
   CREATE TYPE "public"."enum_auctions_legal_review_status" AS ENUM('pending', 'approved');
   CREATE TYPE "public"."enum_auctions_publisher_approval" AS ENUM('pending', 'approved');
-  CREATE TYPE "public"."enum__auctions_v_version_status" AS ENUM('draft', 'published');
+  CREATE TYPE "public"."enum_auctions_status" AS ENUM('draft', 'published');
+  CREATE TYPE "public"."enum__auctions_v_version_auction_status" AS ENUM('scheduled', 'in_progress', 'completed', 'postponed', 'cancelled');
   CREATE TYPE "public"."enum__auctions_v_version_publication_target" AS ENUM('preview', 'production');
   CREATE TYPE "public"."enum__auctions_v_version_tamil_review_status" AS ENUM('pending', 'approved');
   CREATE TYPE "public"."enum__auctions_v_version_legal_review_status" AS ENUM('pending', 'approved');
   CREATE TYPE "public"."enum__auctions_v_version_publisher_approval" AS ENUM('pending', 'approved');
+  CREATE TYPE "public"."enum__auctions_v_version_status" AS ENUM('draft', 'published');
   CREATE TYPE "public"."enum__auctions_v_published_locale" AS ENUM('en', 'ta');
   CREATE TYPE "public"."enum_branches_directions_status" AS ENUM('pending', 'available');
   CREATE TYPE "public"."enum_branches_contact_status" AS ENUM('pending', 'verified');
@@ -407,7 +409,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	"id" serial PRIMARY KEY NOT NULL,
   	"group_id" integer,
   	"scheduled_at" timestamp(3) with time zone,
-  	"status" "enum_auctions_status",
+  	"auction_status" "enum_auctions_auction_status",
   	"branch_id" integer,
   	"last_updated_at" timestamp(3) with time zone,
   	"original_scheduled_at" timestamp(3) with time zone,
@@ -446,7 +448,7 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	"parent_id" integer,
   	"version_group_id" integer,
   	"version_scheduled_at" timestamp(3) with time zone,
-  	"version_status" "enum__auctions_v_version_status",
+  	"version_auction_status" "enum__auctions_v_version_auction_status",
   	"version_branch_id" integer,
   	"version_last_updated_at" timestamp(3) with time zone,
   	"version_original_scheduled_at" timestamp(3) with time zone,
@@ -1370,16 +1372,18 @@ export async function down({ db }: MigrateDownArgs): Promise<void> {
   DROP TYPE "public"."enum__groups_v_version_publisher_approval";
   DROP TYPE "public"."enum__groups_v_version_status";
   DROP TYPE "public"."enum__groups_v_published_locale";
-  DROP TYPE "public"."enum_auctions_status";
+  DROP TYPE "public"."enum_auctions_auction_status";
   DROP TYPE "public"."enum_auctions_publication_target";
   DROP TYPE "public"."enum_auctions_tamil_review_status";
   DROP TYPE "public"."enum_auctions_legal_review_status";
   DROP TYPE "public"."enum_auctions_publisher_approval";
-  DROP TYPE "public"."enum__auctions_v_version_status";
+  DROP TYPE "public"."enum_auctions_status";
+  DROP TYPE "public"."enum__auctions_v_version_auction_status";
   DROP TYPE "public"."enum__auctions_v_version_publication_target";
   DROP TYPE "public"."enum__auctions_v_version_tamil_review_status";
   DROP TYPE "public"."enum__auctions_v_version_legal_review_status";
   DROP TYPE "public"."enum__auctions_v_version_publisher_approval";
+  DROP TYPE "public"."enum__auctions_v_version_status";
   DROP TYPE "public"."enum__auctions_v_published_locale";
   DROP TYPE "public"."enum_branches_directions_status";
   DROP TYPE "public"."enum_branches_contact_status";

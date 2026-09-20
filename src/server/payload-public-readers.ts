@@ -29,7 +29,7 @@ export async function createPayloadPublicReaders(locale: PublicLocale): Promise<
     },
     plans: { async findPlans() { return find('plans') } },
     auctions: {
-      async findAuctions() { return find('auctions', undefined, 1) },
+      async findAuctions() { return (await find('auctions', undefined, 1)).map((auction) => ({ ...auction, status: auction.auctionStatus })) },
       async findPublicGroupReferences() {
         return (await find('groups')).flatMap((group) => typeof group.publicReference === 'string' ? [group.publicReference] : [])
       },

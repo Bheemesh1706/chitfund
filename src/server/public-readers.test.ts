@@ -19,4 +19,18 @@ describe('public reader port', () => {
     expect(fixtures.createPreviewPublicReaders).toHaveBeenCalledWith('ta')
     expect(readers).toEqual({ fixture: true })
   })
+
+  it('uses the same named public reader port for the locale shell', async () => {
+    const payload = await import('./payload-public-readers')
+    vi.mocked(payload.createPayloadPublicReaders).mockResolvedValue({
+      content: {
+        findPage: vi.fn(),
+        getGlobal: vi.fn(async ({ slug }) => slug === 'site-settings'
+          ? { demoBanner: 'Preview', seoDefaults: { titleSuffix: 'Information' } }
+          : { primaryItems: [{ label: 'Home', routeKey: 'home' }], footerItems: [] }),
+      },
+    } as never)
+    const shell = await (await import('./public-readers')).getPublicSiteShell('en')
+    expect(shell).toMatchObject({ locale: 'en', demoBanner: 'Preview', nav: [{ label: 'Home', routeKey: 'home' }] })
+  })
 })

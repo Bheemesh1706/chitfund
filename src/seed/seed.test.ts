@@ -21,7 +21,7 @@ describe('mock seed', () => {
     expect(fixtures.filter((fixture) => fixture.collection === 'faqs')).toHaveLength(6)
     expect(fixtures.filter((fixture) => fixture.collection === 'plans')).toHaveLength(3)
     expect(fixtures.filter((fixture) => fixture.collection === 'groups')).toHaveLength(3)
-    expect(fixtures.filter((fixture) => fixture.collection === 'auctions').map((fixture) => fixture.data.status)).toEqual(expect.arrayContaining(['scheduled', 'in_progress', 'completed', 'postponed', 'cancelled']))
+    expect(fixtures.filter((fixture) => fixture.collection === 'auctions').map((fixture) => fixture.data.auctionStatus)).toEqual(expect.arrayContaining(['scheduled', 'in_progress', 'completed', 'postponed', 'cancelled']))
     expect(JSON.stringify(fixtures)).not.toContain('[[PLACEHOLDER:')
   })
   it('upserts by stable key and preserves counts and relationship resolution on a second run', async () => {

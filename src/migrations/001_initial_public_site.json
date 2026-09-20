@@ -3307,9 +3307,9 @@
           "primaryKey": false,
           "notNull": false
         },
-        "status": {
-          "name": "status",
-          "type": "enum_auctions_status",
+        "auction_status": {
+          "name": "auction_status",
+          "type": "enum_auctions_auction_status",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
@@ -3774,9 +3774,9 @@
           "primaryKey": false,
           "notNull": false
         },
-        "version_status": {
-          "name": "version_status",
-          "type": "enum__auctions_v_version_status",
+        "version_auction_status": {
+          "name": "version_auction_status",
+          "type": "enum__auctions_v_version_auction_status",
           "typeSchema": "public",
           "primaryKey": false,
           "notNull": false
@@ -10243,12 +10243,15 @@
         "ta"
       ]
     },
-    "public.enum_auctions_status": {
-      "name": "enum_auctions_status",
+    "public.enum_auctions_auction_status": {
+      "name": "enum_auctions_auction_status",
       "schema": "public",
       "values": [
-        "draft",
-        "published"
+        "scheduled",
+        "in_progress",
+        "completed",
+        "postponed",
+        "cancelled"
       ]
     },
     "public.enum_auctions_publication_target": {
@@ -10283,12 +10286,23 @@
         "approved"
       ]
     },
-    "public.enum__auctions_v_version_status": {
-      "name": "enum__auctions_v_version_status",
+    "public.enum_auctions_status": {
+      "name": "enum_auctions_status",
       "schema": "public",
       "values": [
         "draft",
         "published"
+      ]
+    },
+    "public.enum__auctions_v_version_auction_status": {
+      "name": "enum__auctions_v_version_auction_status",
+      "schema": "public",
+      "values": [
+        "scheduled",
+        "in_progress",
+        "completed",
+        "postponed",
+        "cancelled"
       ]
     },
     "public.enum__auctions_v_version_publication_target": {
@@ -10321,6 +10335,14 @@
       "values": [
         "pending",
         "approved"
+      ]
+    },
+    "public.enum__auctions_v_version_status": {
+      "name": "enum__auctions_v_version_status",
+      "schema": "public",
+      "values": [
+        "draft",
+        "published"
       ]
     },
     "public.enum__auctions_v_published_locale": {
@@ -10890,6 +10912,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "cba48c20-a713-486b-bb62-69d94452048d",
+  "id": "bdf93d67-c66d-4c98-a02b-313c9fcfe2b6",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

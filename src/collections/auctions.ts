@@ -8,7 +8,9 @@ export const Auctions: CollectionConfig = {
   slug: 'auctions', access: { create: authenticatedStaff, read: authenticatedStaff, update: authenticatedStaff, delete: authenticatedStaff }, versions: { drafts: true }, hooks: { beforeChange: [governBeforeChange], afterChange: [revalidatePublicAfterChange] }, admin: { useAsTitle: 'stableKey' },
   fields: [
     { name: 'group', type: 'relationship', relationTo: 'groups', required: true }, { name: 'scheduledAt', type: 'date', required: true, index: true },
-    { name: 'status', type: 'select', required: true, options: ['scheduled', 'in_progress', 'completed', 'postponed', 'cancelled'] },
+    // Keep this distinct from Payload's draft `_status` field. `status` would
+    // collide in generated PostgreSQL enum names when drafts are enabled.
+    { name: 'auctionStatus', type: 'select', required: true, options: ['scheduled', 'in_progress', 'completed', 'postponed', 'cancelled'] },
     { name: 'publicVenueLabel', type: 'text', localized: true }, { name: 'branch', type: 'relationship', relationTo: 'branches' },
     { name: 'lastUpdatedAt', type: 'date', required: true }, { name: 'correctionText', type: 'textarea', localized: true }, { name: 'originalScheduledAt', type: 'date' },
     { name: 'freshnessThresholdMinutes', type: 'number', required: true, defaultValue: 60, min: 1 }, { name: 'verifiedContactAvailable', type: 'checkbox', defaultValue: false }, { name: 'publiclyVisibleUntil', type: 'date' }, ...governanceFields,

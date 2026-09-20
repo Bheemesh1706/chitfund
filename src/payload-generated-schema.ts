@@ -253,13 +253,10 @@ export const enum__groups_v_published_locale = pgEnum(
   "enum__groups_v_published_locale",
   ["en", "ta"],
 );
-export const enum_auctions_status = pgEnum("enum_auctions_status", [
-  "scheduled",
-  "in_progress",
-  "completed",
-  "postponed",
-  "cancelled",
-]);
+export const enum_auctions_auction_status = pgEnum(
+  "enum_auctions_auction_status",
+  ["scheduled", "in_progress", "completed", "postponed", "cancelled"],
+);
 export const enum_auctions_publication_target = pgEnum(
   "enum_auctions_publication_target",
   ["preview", "production"],
@@ -276,8 +273,12 @@ export const enum_auctions_publisher_approval = pgEnum(
   "enum_auctions_publisher_approval",
   ["pending", "approved"],
 );
-export const enum__auctions_v_version_status = pgEnum(
-  "enum__auctions_v_version_status",
+export const enum_auctions_status = pgEnum("enum_auctions_status", [
+  "draft",
+  "published",
+]);
+export const enum__auctions_v_version_auction_status = pgEnum(
+  "enum__auctions_v_version_auction_status",
   ["scheduled", "in_progress", "completed", "postponed", "cancelled"],
 );
 export const enum__auctions_v_version_publication_target = pgEnum(
@@ -295,6 +296,10 @@ export const enum__auctions_v_version_legal_review_status = pgEnum(
 export const enum__auctions_v_version_publisher_approval = pgEnum(
   "enum__auctions_v_version_publisher_approval",
   ["pending", "approved"],
+);
+export const enum__auctions_v_version_status = pgEnum(
+  "enum__auctions_v_version_status",
+  ["draft", "published"],
 );
 export const enum__auctions_v_published_locale = pgEnum(
   "enum__auctions_v_published_locale",
@@ -1461,7 +1466,7 @@ export const auctions = pgTable(
       withTimezone: true,
       precision: 3,
     }),
-    status: enum_auctions_status("status"),
+    auctionStatus: enum_auctions_auction_status("auction_status"),
     branch: integer("branch_id").references(() => branches.id, {
       onDelete: "set null",
     }),
@@ -1584,7 +1589,9 @@ export const _auctions_v = pgTable(
       withTimezone: true,
       precision: 3,
     }),
-    version_status: enum__auctions_v_version_status("version_status"),
+    version_auctionStatus: enum__auctions_v_version_auction_status(
+      "version_auction_status",
+    ),
     version_branch: integer("version_branch_id").references(() => branches.id, {
       onDelete: "set null",
     }),
@@ -3961,16 +3968,18 @@ type DatabaseSchema = {
   enum__groups_v_version_publisher_approval: typeof enum__groups_v_version_publisher_approval;
   enum__groups_v_version_status: typeof enum__groups_v_version_status;
   enum__groups_v_published_locale: typeof enum__groups_v_published_locale;
-  enum_auctions_status: typeof enum_auctions_status;
+  enum_auctions_auction_status: typeof enum_auctions_auction_status;
   enum_auctions_publication_target: typeof enum_auctions_publication_target;
   enum_auctions_tamil_review_status: typeof enum_auctions_tamil_review_status;
   enum_auctions_legal_review_status: typeof enum_auctions_legal_review_status;
   enum_auctions_publisher_approval: typeof enum_auctions_publisher_approval;
-  enum__auctions_v_version_status: typeof enum__auctions_v_version_status;
+  enum_auctions_status: typeof enum_auctions_status;
+  enum__auctions_v_version_auction_status: typeof enum__auctions_v_version_auction_status;
   enum__auctions_v_version_publication_target: typeof enum__auctions_v_version_publication_target;
   enum__auctions_v_version_tamil_review_status: typeof enum__auctions_v_version_tamil_review_status;
   enum__auctions_v_version_legal_review_status: typeof enum__auctions_v_version_legal_review_status;
   enum__auctions_v_version_publisher_approval: typeof enum__auctions_v_version_publisher_approval;
+  enum__auctions_v_version_status: typeof enum__auctions_v_version_status;
   enum__auctions_v_published_locale: typeof enum__auctions_v_published_locale;
   enum_branches_directions_status: typeof enum_branches_directions_status;
   enum_branches_contact_status: typeof enum_branches_contact_status;

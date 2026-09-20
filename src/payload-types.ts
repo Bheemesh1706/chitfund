@@ -338,7 +338,7 @@ export interface Auction {
   id: number;
   group: number | Group;
   scheduledAt: string;
-  status: 'scheduled' | 'in_progress' | 'completed' | 'postponed' | 'cancelled';
+  auctionStatus: 'scheduled' | 'in_progress' | 'completed' | 'postponed' | 'cancelled';
   publicVenueLabel?: string | null;
   branch?: (number | null) | Branch;
   lastUpdatedAt: string;
@@ -748,7 +748,7 @@ export interface GroupsSelect<T extends boolean = true> {
 export interface AuctionsSelect<T extends boolean = true> {
   group?: T;
   scheduledAt?: T;
-  status?: T;
+  auctionStatus?: T;
   publicVenueLabel?: T;
   branch?: T;
   lastUpdatedAt?: T;

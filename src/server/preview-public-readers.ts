@@ -29,6 +29,7 @@ function documents(locale: PublicLocale): FixtureDocument[] {
         id: fixture.stableKey,
         stableKey: fixture.stableKey,
         _status: 'published',
+        status: data.auctionStatus,
         publisherApproval: 'approved',
         group: group ? { publicReference: localized(group.data.publicReference, locale) } : undefined,
       },
