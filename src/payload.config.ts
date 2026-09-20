@@ -4,6 +4,12 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { buildConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { Media } from '@/collections/media'
+import { Plans } from '@/collections/plans'
+import { Groups } from '@/collections/groups'
+import { Auctions } from '@/collections/auctions'
+import { Branches } from '@/collections/branches'
+import { Faqs } from '@/collections/faqs'
+import { LegalDocuments } from '@/collections/legal-documents'
 import { Pages } from '@/collections/pages'
 import { Users } from '@/collections/users'
 import { Navigation } from '@/globals/navigation'
@@ -20,7 +26,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Pages],
+  collections: [Users, Media, Pages, Plans, Groups, Auctions, Branches, Faqs, LegalDocuments],
   globals: [SiteSettings, Navigation],
   db: postgresAdapter({
     migrationDir: path.resolve(dirname, 'migrations'),
