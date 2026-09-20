@@ -1,0 +1,2 @@
+import { expect, test } from '@playwright/test'
+test('E2E-UI-03 mobile menu closes with Escape and returns focus', async ({ page }) => { await page.setViewportSize({ width: 320, height: 700 }); await page.goto('/en'); const trigger = page.locator('[data-qa="shell-mobile-menu-trigger"]'); await trigger.click(); await expect(page.locator('[data-qa="shell-mobile-menu"]')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.locator('[data-qa="shell-mobile-menu"]')).toBeHidden(); await expect(trigger).toBeFocused() })

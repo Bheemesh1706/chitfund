@@ -2,6 +2,7 @@
 node_modules/
 .next/
 coverage/
+test-results/
 tsconfig.tsbuildinfo
 
 # local configuration and media
