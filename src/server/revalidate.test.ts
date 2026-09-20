@@ -11,6 +11,7 @@ describe('public revalidation', () => {
     await expect(revalidatePublic('faqs', { id: 'f', updatedAt: 'v1' }, failing)).rejects.toThrow('down')
     const working = { revalidateTag: async () => { calls++ }, revalidatePath: async () => { calls++ } }
     await revalidatePublic('faqs', { id: 'f', updatedAt: 'v1' }, working)
-    expect(calls).toBe(4)
+    // The failed global tag plus the full retry target (3 tags, 2 localized paths).
+    expect(calls).toBe(6)
   })
 })

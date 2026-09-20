@@ -11,8 +11,8 @@ describe('role predicates', () => {
     expect(hasRole({ roles: ['reviewer_publisher'] }, 'reviewer_publisher')).toBe(true)
   })
 
-  it('denies unauthenticated Local API-style staff access', async () => {
-    await expect(authenticatedStaff({ req: { user: null } } as never)).resolves.toBe(false)
-    await expect(authenticatedStaff({ req: { user: { roles: ['content_editor'] } } } as never)).resolves.toBe(true)
+  it('denies unauthenticated Local API-style staff access', () => {
+    expect(authenticatedStaff({ req: { user: null } } as never)).toBe(false)
+    expect(authenticatedStaff({ req: { user: { roles: ['content_editor'] } } } as never)).toBe(true)
   })
 })
