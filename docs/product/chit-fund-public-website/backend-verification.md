@@ -15,19 +15,20 @@ pnpm test
 pnpm build
 ```
 
-The public reader boundary is CMS-first: route modules call
-`getPublicReaders(locale)`, which first creates narrow Payload Local API
-adapters. In local/preview, the adapter can read a deliberately marked,
+The public reader boundary is CMS-only: route modules call
+`getPublicReaders(locale)`, which creates narrow Payload Local API adapters.
+In local/preview, the adapter can read a deliberately marked,
 approved preview fixture even while it remains a Payload draft; every such
 record must be `isMock:true`, `publicationTarget:preview` and
 `approvedForPreview:true`. In production, the query admits only published,
-publisher-approved `publicationTarget:production` records. The fixture adapter
-is a separate local/preview fallback only after CMS initialization fails and is
-rejected by environment parsing in production.
+publisher-approved `publicationTarget:production` records. A CMS read failure
+is returned as an unavailable route state where recovery is supported; it is
+never replaced with synthetic fixture data.
 
 `planId` in the preview enquiry request is a public `plans.stableKey`, never a
-Payload database ID. The API validates it with the same published/approved
-sample constraints before writing the private preview sink.
+Payload database ID. The API validates it at the Payload lookup boundary using
+the same environment-aware visibility predicate before writing the private
+preview sink.
 
 The enquiry form sends its interaction-start timestamp rather than a timestamp
 created at submit. The server rejects a sub-750ms submission as bot-like while
