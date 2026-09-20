@@ -4,7 +4,10 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { buildConfig } from 'payload'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { Media } from '@/collections/media'
+import { Pages } from '@/collections/pages'
 import { Users } from '@/collections/users'
+import { Navigation } from '@/globals/navigation'
+import { SiteSettings } from '@/globals/site-settings'
 import { env } from '@/server/env'
 
 const filename = fileURLToPath(import.meta.url)
@@ -17,7 +20,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Pages],
+  globals: [SiteSettings, Navigation],
   db: postgresAdapter({
     migrationDir: path.resolve(dirname, 'migrations'),
     pool: { connectionString: env.databaseUrl },

@@ -1,8 +1,15 @@
 import type { CollectionConfig } from 'payload'
+import { hasRole } from '@/access/roles'
 
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: true,
+  access: {
+    create: ({ req }) => hasRole(req.user, 'administrator'),
+    read: ({ req }) => hasRole(req.user, 'administrator'),
+    update: ({ req }) => hasRole(req.user, 'administrator'),
+    delete: ({ req }) => hasRole(req.user, 'administrator'),
+  },
   admin: {
     useAsTitle: 'email',
   },
