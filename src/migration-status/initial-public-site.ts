@@ -1,13 +1,12 @@
 /**
  * Migration-generation status for the governed public-site schema.
  *
- * This is deliberately outside Payload's `src/migrations` directory. A
- * generated Payload migration needs a reachable blank PostgreSQL database and
- * has not yet been generated or applied in this workspace. Keeping this
- * status separate prevents a no-op from being mistaken for schema evidence.
+ * `src/migrations/001_initial_public_site.ts` was generated from the current
+ * Payload schema with Node 20.19.5. It is executable SQL, but has not been
+ * applied: blank PostgreSQL rehearsal and rollback remain release gates.
  */
 export const initialPublicSiteMigrationStatus = {
-  generated: false,
+  generated: true,
   applied: false,
-  reason: 'A blank PostgreSQL rehearsal is required before generating the initial Payload migration.',
+  reason: 'A blank PostgreSQL rehearsal and rollback are still required before this generated migration can be accepted for release.',
 } as const

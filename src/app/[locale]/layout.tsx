@@ -18,7 +18,7 @@ async function readShell(locale: PublicLocale): Promise<PublicSiteShell | undefi
   try {
     const { getPayloadClient } = await import('@/lib/payload')
     const payload = await getPayloadClient()
-    const reader: ContentReader = { findPage: async () => null, getGlobal: async ({ slug, locale: requestedLocale }) => payload.findGlobal({ slug, locale: requestedLocale, depth: 0 }) as Promise<Record<string, unknown>> }
+    const reader: ContentReader = { findPage: async () => null, getGlobal: async ({ slug, locale: requestedLocale }) => payload.findGlobal({ slug, locale: requestedLocale, depth: 0 }) as unknown as Promise<Record<string, unknown>> }
     return await getSiteShell(reader, locale)
   } catch { return undefined }
 }

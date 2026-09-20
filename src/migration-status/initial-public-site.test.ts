@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { initialPublicSiteMigrationStatus } from './initial-public-site'
 
 describe('initial public site migration status', () => {
-  it('does not present a no-op marker as a generated or applied migration', () => {
+  it('does not present an unexecuted generated migration as applied', () => {
     expect(initialPublicSiteMigrationStatus).toMatchObject({
-      generated: false,
+      generated: true,
       applied: false,
     })
   })

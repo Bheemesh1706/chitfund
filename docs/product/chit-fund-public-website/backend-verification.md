@@ -1,0 +1,55 @@
+# Backend verification
+
+This record separates source-level proof from PostgreSQL and browser work that
+has not been performed in this workspace.
+
+## Reproducible local checks
+
+Use Node `20.19.5` and pnpm `9.15.9`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+```
+
+The public reader boundary is CMS-first: route modules call
+`getPublicReaders(locale)`, which first creates narrow Payload Local API
+adapters. The fixture adapter is permitted only in local/preview, is selected
+only after CMS initialization fails, and is rejected by environment parsing in
+production. This lets seeded or edited Payload records drive public routes
+while preserving a safe no-PostgreSQL review fallback.
+
+`planId` in the preview enquiry request is a public `plans.stableKey`, never a
+Payload database ID. The API validates it with the same published/approved
+sample constraints before writing the private preview sink.
+
+Production media uses Payload's supported S3 storage adapter. It requires
+bucket, region and credential values from the deployment secret manager; local
+and preview retain ignored filesystem media. No credential values are checked
+in.
+
+## Migration evidence
+
+`src/migrations/001_initial_public_site.ts` and its adjacent JSON snapshot were
+generated with `pnpm payload:migrate:create initial_public_site` after
+`pnpm exec payload generate:db-schema`. The migration is registered in
+`src/migrations/index.ts`; its colocated contract test checks that it contains
+executable create/drop statements for the principal Payload tables.
+
+This is not a claim that the migration has run. A blank PostgreSQL database was
+not available in this workspace, so the following release gate is pending:
+
+```sh
+pnpm payload:migrate
+# record migration status, seed twice, and prove rollback on a disposable DB
+```
+
+## Remaining external gates
+
+- Blank PostgreSQL migration, seed, content-check and rollback rehearsal.
+- A browser-capable environment for Playwright and mobile performance checks.
+- Production secret-manager configuration and object-storage write/read smoke
+  test using a non-production bucket.

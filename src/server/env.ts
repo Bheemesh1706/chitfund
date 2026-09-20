@@ -44,6 +44,11 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
   }
   if (isProduction && fixturePublicFallbackEnabled) throw new Error('FIXTURE_PUBLIC_FALLBACK_ENABLED must be false in production')
 
+  // Fail missing core application configuration before checking the optional
+  // production-only media adapter contract.
+  const databaseUrl = required(source.DATABASE_URL ?? (isProduction ? undefined : 'postgresql://payload:payload@localhost:5432/chit_fund_website'), 'DATABASE_URL')
+  const payloadSecret = required(source.PAYLOAD_SECRET ?? (isProduction ? undefined : 'local-development-secret-change-before-preview'), 'PAYLOAD_SECRET')
+
   const objectStorage = isProduction
     ? {
         bucket: required(source.OBJECT_STORAGE_BUCKET, 'OBJECT_STORAGE_BUCKET'),
@@ -57,8 +62,8 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
 
   return {
     appEnv,
-    databaseUrl: required(source.DATABASE_URL ?? (isProduction ? undefined : 'postgresql://payload:payload@localhost:5432/chit_fund_website'), 'DATABASE_URL'),
-    payloadSecret: required(source.PAYLOAD_SECRET ?? (isProduction ? undefined : 'local-development-secret-change-before-preview'), 'PAYLOAD_SECRET'),
+    databaseUrl,
+    payloadSecret,
     localMediaDir: source.LOCAL_MEDIA_DIR ?? '.local/media',
     fixturePublicFallbackEnabled,
     // Local and preview never initialize the cloud adapter. Production must provide

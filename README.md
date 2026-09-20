@@ -48,4 +48,4 @@ pnpm content-check
 
 Run `pnpm seed` only in `APP_ENV=local` or `APP_ENV=preview`; it is intentionally rejected in production before Payload connects. `pnpm content-check` validates stored records, so its unit tests do not replace a database-backed release check. A real release additionally requires a blank-DB migration rehearsal/rollback, approved non-mock English and Tamil content, verified legal/contact/ownership evidence, configured production media storage, and a separately approved production enquiry design.
 
-Payload is integrated with the Next.js application: its admin route is `/admin` and REST API route is `/api`. Local filesystem media lives under the ignored `.local/media` boundary; production object storage is intentionally a later, explicitly configured release gate.
+Payload is integrated with the Next.js application: its admin route is `/admin` and REST API route is `/api`. Local/preview filesystem media lives under the ignored `.local/media` boundary. Production initializes Payload's S3 adapter only when all declared object-storage values are supplied through the deployment secret manager; an object-storage smoke test remains a release gate.

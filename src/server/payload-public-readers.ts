@@ -17,7 +17,8 @@ const approved = { and: [{ _status: { equals: 'published' } }, { publisherApprov
 export async function createPayloadPublicReaders(locale: PublicLocale): Promise<PublicReaders> {
   const payload = await getPayloadClient()
   const find = async (collection: 'pages' | 'plans' | 'auctions' | 'groups' | 'branches' | 'faqs' | 'legal-documents', extra?: Record<string, unknown>, depth = 0) => {
-    const result = await payload.find({ collection, locale, depth, limit: 200, overrideAccess: true, where: extra ? { and: [...approved.and, extra] } : approved })
+    const where = (extra ? { and: [...approved.and, extra] } : approved) as never
+    const result = await payload.find({ collection, locale, depth, limit: 200, overrideAccess: true, where })
     return result.docs as unknown as Document[]
   }
 
