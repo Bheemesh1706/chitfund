@@ -41,5 +41,6 @@ export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey)
       description: 'Preview content only — verify information before publication.',
       images: [{ url: '/brand/sri-karumari-amman-logo-preview.jpeg', width: 256, height: 256, alt: 'Sri Karumari Amman Chit Funds identity logo' }],
     },
+    icons: { icon: '/brand/sri-karumari-amman-logo-preview.jpeg' },
   }
 }
