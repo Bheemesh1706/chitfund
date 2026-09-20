@@ -1,0 +1,53 @@
+export type AppEnvironment = 'local' | 'preview' | 'production'
+
+export type RuntimeEnv = {
+  appEnv: AppEnvironment
+  databaseUrl: string
+  payloadSecret: string
+  localMediaDir: string
+  mockSeedEnabled: boolean
+  previewEnquirySinkEnabled: boolean
+  seedReferenceTime: string
+}
+
+type EnvSource = Record<string, string | undefined>
+
+const APP_ENVS: readonly AppEnvironment[] = ['local', 'preview', 'production']
+
+function required(value: string | undefined, name: string): string {
+  if (!value?.trim()) throw new Error(`${name} is required`)
+  return value
+}
+
+function bool(value: string | undefined, fallback: boolean): boolean {
+  if (value === undefined) return fallback
+  if (value === 'true') return true
+  if (value === 'false') return false
+  throw new Error(`Expected a boolean value, received ${value}`)
+}
+
+export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
+  const appEnv = (source.APP_ENV ?? 'local') as AppEnvironment
+  if (!APP_ENVS.includes(appEnv)) throw new Error('APP_ENV must be local, preview, or production')
+
+  const isProduction = appEnv === 'production'
+  const mockSeedEnabled = bool(source.MOCK_SEED_ENABLED, appEnv !== 'production')
+  const previewEnquirySinkEnabled = bool(source.PREVIEW_ENQUIRY_SINK_ENABLED, appEnv !== 'production')
+
+  if (isProduction && mockSeedEnabled) throw new Error('MOCK_SEED_ENABLED must be false in production')
+  if (isProduction && previewEnquirySinkEnabled) {
+    throw new Error('PREVIEW_ENQUIRY_SINK_ENABLED must be false in production')
+  }
+
+  return {
+    appEnv,
+    databaseUrl: required(source.DATABASE_URL ?? (isProduction ? undefined : 'postgresql://payload:payload@localhost:5432/chit_fund_website'), 'DATABASE_URL'),
+    payloadSecret: required(source.PAYLOAD_SECRET ?? (isProduction ? undefined : 'local-development-secret-change-before-preview'), 'PAYLOAD_SECRET'),
+    localMediaDir: source.LOCAL_MEDIA_DIR ?? '.local/media',
+    mockSeedEnabled,
+    previewEnquirySinkEnabled,
+    seedReferenceTime: source.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z',
+  }
+}
+
+export const env = parseRuntimeEnv()

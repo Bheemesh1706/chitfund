@@ -1,14 +1,13 @@
+# dependencies and build products
 node_modules/
 .next/
-out/
 coverage/
-playwright-report/
-test-results/
-.env
-.env.*
-!.env.example
-*.log
-.DS_Store
-payload.db
-media/
+tsconfig.tsbuildinfo
 
+# local configuration and media
+.env
+.env.local
+.local/
+
+# editor/system files
+.DS_Store

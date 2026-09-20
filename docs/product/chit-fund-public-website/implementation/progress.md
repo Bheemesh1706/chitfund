@@ -11,8 +11,8 @@ Evidence rule: each row records the implementing commit and a command, test, or 
 
 | Step | Work | Owner | Status | Commit | Evidence |
 |---|---|---|---|---|---|
-| BE-01 | Runtime configuration: env parsing, local/preview/production guards, media, seed and sink settings | Backend | not-started | — | — |
-| BE-02 | Payload/PostgreSQL foundation, localization, drafts/versions, storage adapter, initial migration | Backend | not-started | — | — |
+| BE-01 | Runtime configuration: env parsing, local/preview/production guards, media, seed and sink settings | Backend | implemented-pending-frozen-install-and-build-gates | pending commit | `src/server/env.test.ts` passes with Node 20.19.5; production seed/sink are rejected before client creation. `package.json` now pins Next 16.3.3, while the existing lockfile resolves 16.2.6; regenerate and verify the pnpm 9 lockfile before the frozen install/build gates. |
+| BE-02 | Payload/PostgreSQL foundation, localization, drafts/versions, storage adapter, initial migration | Backend | implemented-pending-frozen-install-build-and-db-rehearsal | pending commit | `src/payload.config.ts`, integrated `(payload)` routes and an explicit migration-status test. No Payload migration has been generated or applied because blank PostgreSQL rehearsal is unavailable; frozen install/build also remain pending lockfile regeneration. |
 | BE-03 | Roles, access predicates, governance fields, transitions and audit events | Backend | not-started | — | — |
 | BE-04 | Site globals, navigation, localized pages and public DTO/locale serializers | Backend | not-started | — | — |
 | BE-05 | Plans/groups, stable keys, goal/comfort filters and enquiry context | Backend | not-started | — | — |
@@ -50,8 +50,8 @@ UI constraints: separate `/en` and `/ta` routes; server components by default; c
 
 ### Backend gates
 
-- [ ] `npm run lint` passes.
-- [ ] `npm run typecheck` passes.
+- [ ] `pnpm lint` passes.
+- [ ] `pnpm typecheck` passes.
 - [ ] `npm test` passes for env, migration, access, DTO, locale, plans, auction clock, support, revalidation, enquiry, seed and content policy tests.
 - [ ] Blank PostgreSQL migration rehearsal and rollback evidence recorded; service-dependent checks are not claimed without services.
 - [ ] Local/preview seed twice produces equal stable-key counts and relations; production seed is rejected before database connection.
@@ -70,7 +70,7 @@ UI constraints: separate `/en` and `/ta` routes; server components by default; c
 - [ ] Enquiry success truthfully says preview sink only; invalid, 422, 429, spam and 503 states preserve correct values and focus.
 - [ ] No public output exposes staff controls, private auction fields, enquiry records or unsupported business claims.
 - [ ] Keyboard navigation, focus visibility, accessible names, contrast, long Tamil wrapping, reduced motion and no horizontal overflow pass.
-- [ ] `npm run build`, bundle review and mobile Lighthouse evidence are recorded; no unresolved `[[PLACEHOLDER:...]]` or `isMock` remains in production candidate content.
+- [ ] `pnpm build`, bundle review and mobile Lighthouse evidence are recorded; no unresolved `[[PLACEHOLDER:...]]` or `isMock` remains in production candidate content.
 
 ## Decision/evidence register
 
@@ -80,3 +80,5 @@ UI constraints: separate `/en` and `/ta` routes; server components by default; c
 | 2026-09-20 | Next.js + integrated Payload/PostgreSQL + shadcn/ui; website is public informational/auction surface | `spec.md`, `blueprint-be.md`, `blueprint.md` | accepted |
 | 2026-09-20 | Mock-first local/preview content; replace only after all routes/states are verified | `spec.md` M12, backend Step 10 | accepted |
 | 2026-09-20 | No production launch claim without real legal, Tamil, contact, ownership and infrastructure evidence | `.state.md`, `spec.md` | accepted |
+| 2026-09-20 | Foundation pins Payload packages to 3.90.1 with Next 16.3.3, matching Payload 3.90.1's declared Next peer range, and uses Payload's integrated Next routes | `package.json`, `node_modules/@payloadcms/next/package.json`, `src/payload.config.ts` | implemented-pending-lockfile-verification |
+| 2026-09-20 | Development media uses ignored filesystem storage; object-storage credentials/configuration remain a production release gate | `src/collections/media.ts`, `.env.example` | accepted |
