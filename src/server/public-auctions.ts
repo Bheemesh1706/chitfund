@@ -13,14 +13,17 @@ const date = (value: unknown) => { const result = value instanceof Date ? value 
 const positive = (value: unknown, fallback: number) => typeof value === 'string' && /^\d+$/.test(value) && Number(value) > 0 ? Number(value) : fallback
 
 export async function listPublicAuctions(reader: AuctionReader, clock: Clock, args: { locale: PublicLocale; scope: AuctionScope; group?: string; from?: string; to?: string; page?: string; pageSize?: number }): Promise<AuctionResult> {
-  const now = clock.now(); const invalidFilters: string[] = []; const groups = await reader.findPublicGroupReferences({ locale: args.locale })
+  const now = clock.now(); const invalidFilters: string[] = []; const unavailable = (): AuctionResult => ({ records: [], page: positive(args.page, 1), pageSize: args.pageSize === undefined ? 2 : Math.min(Math.max(args.pageSize, 1), 2), total: 0, totalPages: 0, appliedFilters: {}, generatedAt: now.toISOString(), availability: 'unavailable' })
+  let groups: string[]
+  try { groups = await reader.findPublicGroupReferences({ locale: args.locale }) } catch { return unavailable() }
   const from = args.from ? date(args.from) : undefined; const to = args.to ? date(args.to) : undefined
   if (args.from && !from) invalidFilters.push('from'); if (args.to && !to) invalidFilters.push('to'); if (from && to && from > to) invalidFilters.push('dateRange')
   if (args.group && !groups.includes(args.group)) invalidFilters.push('group')
   const page = positive(args.page, 1); if (args.page && page === 1 && args.page !== '1') invalidFilters.push('page')
   const pageSize = args.pageSize === undefined ? 2 : Math.min(Math.max(args.pageSize, 1), 2)
   if (invalidFilters.length) return { records: [], page, pageSize, total: 0, totalPages: 0, appliedFilters: {}, generatedAt: now.toISOString(), availability: 'available', invalidFilters }
-  const rows = await reader.findAuctions({ locale: args.locale })
+  let rows: Record<string, unknown>[]
+  try { rows = await reader.findAuctions({ locale: args.locale }) } catch { return unavailable() }
   const records = rows.flatMap((row) => serialize(row, now)).filter((row): row is PublicAuction => Boolean(row)).filter((row) => {
     const scheduledAt = new Date(row.scheduledAt)
     if (args.group && row.groupReference !== args.group) return false

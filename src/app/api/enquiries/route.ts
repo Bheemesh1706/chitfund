@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { getPayloadClient } from '@/lib/payload'
 import { createPreviewEnquiryService } from '@/server/enquiries'
 import { env } from '@/server/env'
+import { createPayloadPlanLookup } from '@/server/payload-plan-lookup'
 
 function clientIdentity(headers: Headers): string {
   // This only trusts the first forwarded value when the deployment platform strips client-supplied forwarding headers.
@@ -13,12 +14,7 @@ const service = createPreviewEnquiryService({
   appEnv: env.appEnv,
   sinkEnabled: env.previewEnquirySinkEnabled,
   fingerprintSecret: env.enquiryFingerprintSecret,
-  plans: { async findPublishedSamplePlan(stableKey) {
-    const payload = await getPayloadClient()
-    const result = await payload.find({ collection: 'plans', where: { and: [{ stableKey: { equals: stableKey } }, { _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }, { sampleStatus: { equals: 'sample' } }] }, limit: 1, overrideAccess: true })
-    const document = result.docs[0] as { stableKey?: string } | undefined
-    return document?.stableKey ? { stableKey: document.stableKey } : undefined
-  } },
+  plans: { async findPublishedSamplePlan(stableKey) { return createPayloadPlanLookup(await getPayloadClient() as never, env.appEnv).findPublishedSamplePlan(stableKey) } },
   writer: { async create(data) { const payload = await getPayloadClient(); await payload.create({ collection: 'enquiry-sink', data, overrideAccess: true }) } },
 })
 

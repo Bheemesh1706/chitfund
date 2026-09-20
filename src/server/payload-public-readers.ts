@@ -28,7 +28,7 @@ export async function createPayloadPublicReaders(locale: PublicLocale): Promise<
   return {
     content: {
       async findPage({ slug }) { return (await find('pages', { slug: { equals: slug } }))[0] ?? null },
-      async getGlobal({ slug, locale: requestedLocale }) { return await payload.findGlobal({ slug, locale: requestedLocale, depth: 0, overrideAccess: true }) as unknown as Document },
+      async getGlobal({ slug, locale: requestedLocale }) { return await payload.findGlobal({ slug, locale: requestedLocale, depth: 0, overrideAccess: true, ...(env.appEnv === 'production' ? {} : { draft: true }) }) as unknown as Document },
     },
     plans: { async findPlans() { return find('plans') } },
     auctions: {

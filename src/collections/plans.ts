@@ -1,11 +1,11 @@
 import type { CollectionConfig } from 'payload'
-import { authenticatedStaff, contentWrite } from '@/access/roles'
+import { authenticatedStaff, contentDelete, contentWrite } from '@/access/roles'
 import { governanceFields } from '@/fields/governance'
 import { governBeforeChange } from '@/hooks/governance'
 import { revalidatePublicAfterChange } from '@/hooks/revalidate-public'
 
 export const Plans: CollectionConfig = {
-  slug: 'plans', access: { create: contentWrite, read: authenticatedStaff, update: contentWrite, delete: authenticatedStaff },
+  slug: 'plans', access: { create: contentWrite, read: authenticatedStaff, update: contentWrite, delete: contentDelete },
   versions: { drafts: true }, hooks: { beforeChange: [governBeforeChange], afterChange: [revalidatePublicAfterChange] }, admin: { useAsTitle: 'stableKey' },
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },

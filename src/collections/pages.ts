@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { authenticatedStaff, contentWrite } from '@/access/roles'
+import { authenticatedStaff, contentDelete, contentWrite } from '@/access/roles'
 import { governanceFields } from '@/fields/governance'
 import { governBeforeChange } from '@/hooks/governance'
 import { PAGE_ROUTE_KEYS } from '@/server/route-registry'
@@ -7,7 +7,7 @@ import { revalidatePublicAfterChange } from '@/hooks/revalidate-public'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
-  access: { create: contentWrite, read: authenticatedStaff, update: contentWrite, delete: authenticatedStaff },
+  access: { create: contentWrite, read: authenticatedStaff, update: contentWrite, delete: contentDelete },
   versions: { drafts: true },
   admin: { useAsTitle: 'slug' },
   hooks: { beforeChange: [governBeforeChange], afterChange: [revalidatePublicAfterChange] },
