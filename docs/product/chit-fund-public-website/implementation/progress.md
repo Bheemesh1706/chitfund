@@ -3,7 +3,7 @@
 Branch: `phase/05-implementation`  
 Integration target: `base`  
 Owner: implementation team  
-Status: `not-started`  
+Status: `implemented-pending-external-service-and-browser-release-gates`
 Scope: backend blueprint Steps 1–11, then UI blueprint Steps 1–14.  
 Evidence rule: each row records the implementing commit and a command, test, or review artifact. Blank fields mean not started; no blank row is accepted as complete.
 
@@ -41,33 +41,33 @@ Backend constraints: local/preview seed only; every fixture `isMock:true`; no se
 | UI-11 | Remaining route modules, M01 matrix, canonical/hreflang, noindex preview and useful 404          | UI    | implemented-pending-browser-gate | `c809663`      | `c809663`: route registry’s 16 route keys now have English/Tamil route modules including auction overview; `publicPageMetadata` emits unique title/description, canonical, hreflang, noindex and social preview; `sitemap.ts` inventories 32 paths; `e2e/ui-11-route-parity.spec.ts` covers the matrix and useful 404. Node 20.19.5 typecheck/lint pass; browser could not bind (`listen EPERM 0.0.0.0:3100`). |
 | UI-12 | Public/staff boundary; no staff, sink, private auction or private field in public output         | UI    | implemented-pending-browser-gate | `d368b36`      | `d368b36`: public shell is explicitly marked `data-qa=public-surface`; no public nav/control targets Admin, staff or enquiry-sink, and DTO fields remain unrendered. `e2e/ui-12-public-boundary.spec.ts` checks representative public routes and safe preview-enquiry output. Node 20.19.5 typecheck/lint pass; browser could not bind (`listen EPERM 0.0.0.0:3100`). |
 | UI-13 | Final theme/font refinement, supplied logo treatment, responsive/accessibility polish            | UI    | implemented-pending-browser-gate | `16ed5d5`      | `16ed5d5`: retained the committed 256×256 optimized logo asset only in header/footer/favicon/social metadata, with adjacent HTML identity text and contained aspect ratio; refined semantic tokens/font stack, focus, reduced motion, Tamil wrapping and 760px form layout. `e2e/ui-13-polish-accessibility.spec.ts` covers 320/760/1280, logo, focus, overflow and motion. Node 20.19.5 typecheck/lint pass; single browser attempt could not bind (`listen EPERM 0.0.0.0:3100`). |
-| UI-14 | Implementation closeout: route inventory, performance review, docs and release evidence          | UI    | not-started                      | —              | build/lint/typecheck plus gate checklist below                                                                                                    |
+| UI-14 | Implementation closeout: route inventory, performance review, docs and release evidence          | UI    | implemented-pending-external-service-and-browser-release-gates | pending closeout commit | Node v20.19.5 / pnpm 9.15.9: frozen install, typecheck, lint, 13 Vitest files/37 tests and `pnpm build` pass. `src/server/route-contract.test.ts` proves the 16-key × 2-locale (32 path) metadata/route contract. Webpack build prints the public route inventory; no browser server can bind in this sandbox and PostgreSQL/Docker are unavailable, so E2E, Lighthouse, seed/migration and DB-backed content-check remain unclaimed. |
 UI constraints: separate `/en` and `/ta` routes; server components by default; client boundaries only for interaction; shadcn components added individually; no hard-coded token values in components; no horizontal mobile tables; no fabricated claims, contacts, legal terms or Tamil translations; final theme/font refinement is intentionally last.
 
 ## Gate checklist
 
 ### Backend gates
 
-- [ ] `pnpm lint` passes.
-- [ ] `pnpm typecheck` passes.
-- [ ] `npm test` passes for env, migration, access, DTO, locale, plans, auction clock, support, revalidation, enquiry, seed and content policy tests.
+- [x] `pnpm lint` passes (Node `v20.19.5`, pnpm `9.15.9`).
+- [x] `pnpm typecheck` passes (Node `v20.19.5`, pnpm `9.15.9`).
+- [x] `pnpm test` passes for env, migration, access, DTO, locale, plans, auction clock, support, revalidation, enquiry, seed and content policy tests (13 files, 37 tests).
 - [ ] Blank PostgreSQL migration rehearsal and rollback evidence recorded; service-dependent checks are not claimed without services.
 - [ ] Local/preview seed twice produces equal stable-key counts and relations; production seed is rejected before database connection.
-- [ ] Public auction serialization contains only the approved allowlist; no subscriber, payment, KYC, staff or private governance fields.
-- [ ] Draft/unapproved content, missing regulated Tamil, mock/placeholder content and expired verification are blocked from production publication.
-- [ ] Enquiry tests prove validation, consent, rate-limit/spam handling, protected sink, idempotent retry and no PII in logs.
+- [x] Public auction serialization contains only the approved allowlist; no subscriber, payment, KYC, staff or private governance fields (unit contract).
+- [x] Draft/unapproved content, missing regulated Tamil, mock/placeholder content and expired verification are blocked from production publication (unit contract).
+- [x] Enquiry tests prove validation, consent, rate-limit/spam handling, protected sink, idempotent retry and no PII in logs (unit contract).
 ### UI gates
 
 - [ ] E2E-UI-01 through E2E-UI-13 pass at 320px, 760px and desktop where applicable.
-- [ ] All M01 route/locale combinations load distinct intended pages; unknown locale/path has useful 404.
-- [ ] Every route has unique title/description, canonical/hreflang, correct `lang`, sitemap entry and preview `noindex`.
+- [ ] All M01 route/locale combinations load distinct intended pages; unknown locale/path has useful 404. Static registry evidence exists, but browser routing remains unrun because the sandbox denies local server binding.
+- [x] The static route contract proves all 32 locale paths have a route mapping plus preview-safe canonical/hreflang/noindex metadata; browser-rendered `lang` and sitemap serving remain pending the browser gate.
 - [ ] Navigation, active route, mobile menu, equivalent locale switch and Enquire CTA work with real links.
 - [ ] Home, education, plans, auctions, support, branch, contact and legal screens show explicit loading/empty/unavailable/error states.
 - [ ] Auction filters are URL-based; current/upcoming, stale/expired, in-progress, postponed, cancelled and unavailable copy is verified at fixed time.
 - [ ] Enquiry success truthfully says preview sink only; invalid, 422, 429, spam and 503 states preserve correct values and focus.
 - [ ] No public output exposes staff controls, private auction fields, enquiry records or unsupported business claims.
 - [ ] Keyboard navigation, focus visibility, accessible names, contrast, long Tamil wrapping, reduced motion and no horizontal overflow pass.
-- [ ] `pnpm build`, bundle review and mobile Lighthouse evidence are recorded; no unresolved `[[PLACEHOLDER:...]]` or `isMock` remains in production candidate content.
+- [ ] `pnpm build` and webpack route inventory pass; mobile Lighthouse and production-candidate database scan remain blocked by unavailable browser/PostgreSQL. Unit policy checks prove mock/placeholder rejection logic but do not certify stored production content.
 ## Decision/evidence register
 
 | Date       | Decision or constraint                                                                                                                                                                                     | Source/evidence                                                                                          | Status                                              |

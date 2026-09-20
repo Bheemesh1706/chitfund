@@ -12,13 +12,40 @@ Work is delivered phase by phase. Each accepted phase is developed on a dedicate
 
 The public website covers company information, chit education, approved plan information, public auction information, branch details, FAQs and enquiries. Login, KYC, payments, subscriber records and bidding are outside this website phase.
 
-## Local development
+## Local development and preview
 
-1. Use Node 20.9 or newer and pnpm 7.25 or newer.
-2. Copy `.env.example` to `.env` and replace the local development secret.
-3. Start PostgreSQL with `docker compose up -d postgres`.
-4. Run `pnpm install`, then `pnpm dev`.
+Use Node `20.19.5` and pnpm `9.15.9` for the verified local toolchain. The project declares compatible minimum versions, but these exact versions were used for the checks below.
 
-Useful checks are `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`.
+```sh
+cp .env.example .env
+docker compose up -d postgres
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-Payload is integrated with the Next.js application: its admin route is `/admin` and REST API route is `/api`. The initial migration is checked in, but must be generated/rehearsed against a blank PostgreSQL service before it is applied. Local filesystem media lives under the ignored `.local/media` boundary; production object storage is intentionally a later, explicitly configured release gate.
+Open `http://127.0.0.1:3000/en` for English, `http://127.0.0.1:3000/ta` for the Tamil review state, and `http://127.0.0.1:3000/admin` for Payload Admin. Local/preview records are deliberately labelled mock content; the enquiry form writes only to the protected preview sink and does not contact a real person.
+
+## Checks
+
+```sh
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm build
+pnpm exec playwright test
+```
+
+`pnpm build` explicitly uses Next's webpack builder. This project imports Payload Admin's SCSS; webpack completed the optimized production build, while Turbopack could not create its helper process in the restricted verification environment. Review the build output for the server-rendered public routes and keep client boundaries limited to the mobile menu, FAQ search and enquiry form.
+
+The following database-dependent commands require PostgreSQL and a configured `.env`:
+
+```sh
+pnpm payload:migrate
+pnpm seed
+pnpm content-check
+```
+
+Run `pnpm seed` only in `APP_ENV=local` or `APP_ENV=preview`; it is intentionally rejected in production before Payload connects. `pnpm content-check` validates stored records, so its unit tests do not replace a database-backed release check. A real release additionally requires a blank-DB migration rehearsal/rollback, approved non-mock English and Tamil content, verified legal/contact/ownership evidence, configured production media storage, and a separately approved production enquiry design.
+
+Payload is integrated with the Next.js application: its admin route is `/admin` and REST API route is `/api`. Local filesystem media lives under the ignored `.local/media` boundary; production object storage is intentionally a later, explicitly configured release gate.
