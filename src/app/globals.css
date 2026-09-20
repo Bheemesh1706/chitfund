@@ -38,6 +38,19 @@ a:focus-visible, button:focus-visible, [role="dialog"]:focus-visible { outline: 
 .mobile-menu-trigger { display: none; }
 .page-frame { min-height: calc(100vh - var(--s12)); padding-block: var(--s10); }
 .page-frame h1 { max-width: var(--prose); margin: 0 0 var(--s6); color: var(--maroon-deep); font-family: var(--font-serif); font-size: var(--h1); line-height: var(--lh-heading); }
+.page-lead { max-width: var(--prose); margin: 0 0 var(--s6); color: var(--muted); font-size: var(--lead); }
+.hero, .content-section { margin-bottom: var(--s10); }
+.education-intro { display: flex; max-width: var(--prose); align-items: center; gap: var(--s4); padding: var(--s5); border: var(--stroke) solid var(--line); border-radius: var(--r-card); background: var(--paper); }
+.education-intro p { flex: 1; margin: 0; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s4); }
+.section-heading h2, .info-card h3 { margin: 0; color: var(--maroon-deep); font-family: var(--font-serif); line-height: var(--lh-heading); }
+.section-heading h2 { font-size: var(--h2); }
+.sample-label, .generated-at { margin: 0; color: var(--muted); font-size: var(--small); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr)); gap: var(--s4); margin-bottom: var(--s4); }
+.info-card { display: grid; gap: var(--s2); padding: var(--s5); border: var(--stroke) solid var(--line); border-radius: var(--r-card); background: var(--paper); }
+.info-card p { margin: 0; color: var(--muted); }
+.status-pill { width: fit-content; padding: var(--s1) var(--s2); border-radius: var(--r-pill); background: var(--gold-soft); color: var(--maroon-deep); font-size: var(--micro); font-weight: var(--semibold); }
+.empty-note { max-width: var(--prose); margin: 0; padding: var(--s4); border-left: var(--rule) solid var(--gold); background: var(--cream); }
 .site-footer { padding-block: var(--s7); background: var(--maroon-deep); color: var(--ivory); }
 .site-footer p { margin: 0 0 var(--s4); color: var(--gold-soft); font-size: var(--small); }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--small); }
