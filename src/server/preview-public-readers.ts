@@ -2,6 +2,7 @@ import { createFixtures } from '@/seed/fixtures'
 import type { AuctionReader } from './public-auctions'
 import type { ContentReader } from './public-content'
 import type { PlanReader } from './public-plans'
+import type { SupportReader } from './public-support'
 import type { PublicLocale } from './route-registry'
 
 type FixtureDocument = { collection: string; stableKey: string; data: Record<string, unknown>; relationKeys?: Record<string, { stableKey: string }> }
@@ -39,7 +40,7 @@ function documents(locale: PublicLocale): FixtureDocument[] {
  * Local/preview-only read adapter. It serializes the same governed fixture fields
  * used by Payload seeding, while making no database or CMS access available to a route.
  */
-export function createPreviewPublicReaders(locale: PublicLocale): { content: ContentReader; plans: PlanReader; auctions: AuctionReader } {
+export function createPreviewPublicReaders(locale: PublicLocale): { content: ContentReader; plans: PlanReader; auctions: AuctionReader; support: SupportReader } {
   const records = documents(locale)
   return {
     content: {
@@ -51,6 +52,10 @@ export function createPreviewPublicReaders(locale: PublicLocale): { content: Con
       findAuctions: async () => records.filter((item) => item.collection === 'auctions').map((item) => item.data),
       findPublicGroupReferences: async () => records.filter((item) => item.collection === 'groups').flatMap((item) => typeof item.data.publicReference === 'string' ? [item.data.publicReference] : []),
     },
+    support: {
+      findBranches: async () => records.filter((item) => item.collection === 'branches').map((item) => item.data),
+      findFaqs: async () => records.filter((item) => item.collection === 'faqs').map((item) => item.data),
+      findLegal: async ({ kind }) => records.find((item) => item.collection === 'legal-documents' && item.data.kind === kind)?.data ?? null,
+    },
   }
 }
-
