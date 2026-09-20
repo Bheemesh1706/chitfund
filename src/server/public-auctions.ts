@@ -1,5 +1,6 @@
 import { auctionFreshness, INDIA_TIMEZONE, type AuctionFreshness, type AuctionStatus, type Clock } from './auction-freshness'
 import type { PublicLocale } from './route-registry'
+import { isPubliclyVisibleDocument } from './public-visibility'
 
 export type AuctionScope = 'current' | 'upcoming' | 'overview'
 export type PublicAuction = { id: string; groupReference: string; scheduledAt: string; timezone: 'Asia/Kolkata'; venueLabel?: string; status: AuctionStatus; lastUpdatedAt: string; freshness: AuctionFreshness; correction?: string; verifiedContactAvailable: boolean }
@@ -33,7 +34,7 @@ export async function listPublicAuctions(reader: AuctionReader, clock: Clock, ar
 }
 
 function serialize(row: Record<string, unknown>, now: Date): PublicAuction | undefined {
-  if (row._status !== 'published' || row.publisherApproval !== 'approved') return undefined
+  if (!isPubliclyVisibleDocument(row)) return undefined
   const id = string(row.stableKey) ?? string(row.id); const group = row.group
   const groupReference = typeof group === 'object' && group ? string((group as Record<string, unknown>).publicReference) : string(row.groupReference)
   const scheduledAt = date(row.scheduledAt); const lastUpdatedAt = date(row.lastUpdatedAt); const status = row.status

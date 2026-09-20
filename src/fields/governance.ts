@@ -21,6 +21,9 @@ export const governanceFields: Field[] = [
   { name: 'approvalNotes', type: 'textarea', access: { update: governanceFieldWrite } },
 ]
 
+/** Globals have a stable Payload slug rather than a user-editable stableKey. */
+export const globalGovernanceFields = governanceFields.filter((field) => 'name' in field && field.name !== 'stableKey')
+
 export const governanceGroup: Field = {
   type: 'group',
   name: 'governance',

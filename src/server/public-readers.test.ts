@@ -26,8 +26,8 @@ describe('public reader port', () => {
       content: {
         findPage: vi.fn(),
         getGlobal: vi.fn(async ({ slug }) => slug === 'site-settings'
-          ? { demoBanner: 'Preview', seoDefaults: { titleSuffix: 'Information' } }
-          : { primaryItems: [{ label: 'Home', routeKey: 'home' }], footerItems: [] }),
+          ? { isMock: true, publicationTarget: 'preview', approvedForPreview: true, demoBanner: 'Preview', seoDefaults: { titleSuffix: 'Information' } }
+          : { isMock: true, publicationTarget: 'preview', approvedForPreview: true, primaryItems: [{ label: 'Home', routeKey: 'home' }], footerItems: [] }),
       },
     } as never)
     const shell = await (await import('./public-readers')).getPublicSiteShell('en')

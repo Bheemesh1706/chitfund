@@ -4,11 +4,13 @@ import type { ContentReader } from './public-content'
 import type { PlanReader } from './public-plans'
 import type { SupportReader } from './public-support'
 import type { PublicLocale } from './route-registry'
+import { env } from './env'
 
 type PublicReaders = { content: ContentReader; plans: PlanReader; auctions: AuctionReader; support: SupportReader }
 type Document = Record<string, unknown>
 
-const approved = { and: [{ _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }] }
+const approvedProduction = { and: [{ _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }, { publicationTarget: { equals: 'production' } }] }
+const approvedPreview = { and: [{ publicationTarget: { equals: 'preview' } }, { isMock: { equals: true } }, { approvedForPreview: { equals: true } }] }
 
 /**
  * The only Payload Local API adapter used by public routes. Public serializers
@@ -16,9 +18,10 @@ const approved = { and: [{ _status: { equals: 'published' } }, { publisherApprov
  */
 export async function createPayloadPublicReaders(locale: PublicLocale): Promise<PublicReaders> {
   const payload = await getPayloadClient()
+  const visibility = env.appEnv === 'production' ? approvedProduction : { or: [approvedProduction, approvedPreview] }
   const find = async (collection: 'pages' | 'plans' | 'auctions' | 'groups' | 'branches' | 'faqs' | 'legal-documents', extra?: Record<string, unknown>, depth = 0) => {
-    const where = (extra ? { and: [...approved.and, extra] } : approved) as never
-    const result = await payload.find({ collection, locale, depth, limit: 200, overrideAccess: true, where })
+    const where = (extra ? { and: [visibility, extra] } : visibility) as never
+    const result = await payload.find({ collection, locale, depth, limit: 200, overrideAccess: true, where, ...(env.appEnv === 'production' ? {} : { draft: true }) })
     return result.docs as unknown as Document[]
   }
 

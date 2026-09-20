@@ -1,20 +1,28 @@
 import type { PublicLocale } from './route-registry'
+import { isPubliclyVisibleDocument } from './public-visibility'
 
-export type PublicPlan = { id: string; stableKey: string; name: string; goal: string; status: 'sample' | 'pending'; disclosureSummary?: string; enquiryContext?: string }
+export type PlanDisclosureKey = 'frequency' | 'duration' | 'groupSize' | 'auctionMethod' | 'commissionCharges' | 'securityEligibility' | 'latePaymentImplications' | 'agreementParticulars'
+export type PublicPlanDisclosure = { state: 'available' | 'pending'; value?: string }
+export type PublicPlan = { id: string; stableKey: string; name: string; goal: string; status: 'sample' | 'pending'; disclosureSummary?: string; disclosures: Record<PlanDisclosureKey, PublicPlanDisclosure>; enquiryContext?: string }
 export type PlanFilters = { goal?: string; comfort?: string }
 export type PlanReader = { findPlans(args: { locale: PublicLocale }): Promise<Record<string, unknown>[]> }
 
 const text = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined
 const matches = (plan: Record<string, unknown>, filters: PlanFilters) => (!filters.goal || plan.goal === filters.goal) && (!filters.comfort || plan.comfort === filters.comfort)
+const disclosureKeys: readonly PlanDisclosureKey[] = ['frequency', 'duration', 'groupSize', 'auctionMethod', 'commissionCharges', 'securityEligibility', 'latePaymentImplications', 'agreementParticulars']
+const disclosures = (plan: Record<string, unknown>): Record<PlanDisclosureKey, PublicPlanDisclosure> => Object.fromEntries(disclosureKeys.map((key) => {
+  const value = text(plan[key])
+  return [key, value ? { state: 'available', value } : { state: 'pending' }]
+})) as Record<PlanDisclosureKey, PublicPlanDisclosure>
 
 export async function getPublishedPlans(reader: PlanReader, locale: PublicLocale, filters: PlanFilters = {}): Promise<PublicPlan[]> {
   const plans = await reader.findPlans({ locale })
   return plans.flatMap((plan) => {
-    if (plan._status !== 'published' || plan.publisherApproval !== 'approved' || !matches(plan, filters)) return []
+    if (!isPubliclyVisibleDocument(plan) || !matches(plan, filters)) return []
     const id = text(plan.id); const stableKey = text(plan.stableKey); const name = text(plan.name); const goal = text(plan.goal)
     if (!id || !stableKey || !name || !goal) return []
     const status = plan.sampleStatus === 'pending' ? 'pending' : 'sample'
-    return [{ id, stableKey, name, goal, status, disclosureSummary: text(plan.summary), enquiryContext: text(plan.enquiryContext) }]
+    return [{ id, stableKey, name, goal, status, disclosureSummary: text(plan.summary), disclosures: disclosures(plan), enquiryContext: text(plan.enquiryContext) }]
   })
 }
 

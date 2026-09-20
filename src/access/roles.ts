@@ -16,3 +16,5 @@ export const authenticatedStaff: Access = ({ req }) => hasAnyRole(req.user, STAF
 export const staffRead: Access = ({ req }) => hasAnyRole(req.user, STAFF_ROLES)
 export const contentWrite: Access = ({ req }) => hasAnyRole(req.user, ['administrator', 'content_editor', 'reviewer_publisher'])
 export const governanceWrite: Access = ({ req }) => hasAnyRole(req.user, ['administrator', 'reviewer_publisher'])
+export const auctionWrite: Access = ({ req }) => hasAnyRole(req.user, ['administrator', 'auction_editor', 'reviewer_publisher'])
+export const legalWrite: Access = ({ req }) => hasAnyRole(req.user, ['administrator', 'legal_reviewer', 'reviewer_publisher'])

@@ -1,11 +1,11 @@
 import type { CollectionConfig } from 'payload'
-import { authenticatedStaff } from '@/access/roles'
+import { authenticatedStaff, auctionWrite } from '@/access/roles'
 import { governanceFields } from '@/fields/governance'
 import { governBeforeChange } from '@/hooks/governance'
 import { revalidatePublicAfterChange } from '@/hooks/revalidate-public'
 
 export const Auctions: CollectionConfig = {
-  slug: 'auctions', access: { create: authenticatedStaff, read: authenticatedStaff, update: authenticatedStaff, delete: authenticatedStaff }, versions: { drafts: true }, hooks: { beforeChange: [governBeforeChange], afterChange: [revalidatePublicAfterChange] }, admin: { useAsTitle: 'stableKey' },
+  slug: 'auctions', access: { create: auctionWrite, read: authenticatedStaff, update: auctionWrite, delete: auctionWrite }, versions: { drafts: true }, hooks: { beforeChange: [governBeforeChange], afterChange: [revalidatePublicAfterChange] }, admin: { useAsTitle: 'stableKey' },
   fields: [
     { name: 'group', type: 'relationship', relationTo: 'groups', required: true }, { name: 'scheduledAt', type: 'date', required: true, index: true },
     // Keep this distinct from Payload's draft `_status` field. `status` would

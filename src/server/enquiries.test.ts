@@ -23,6 +23,14 @@ describe('preview enquiries', () => {
     expect(writes).toHaveLength(1)
     expect(JSON.stringify(writes[0])).not.toContain('203.0.113.1')
   })
+  it('accepts a genuine interaction after the dwell threshold, rejects a rapid bot, and still deduplicates a retry', async () => {
+    const { subject, writes } = service()
+    const genuine = { clientIdentity: '203.0.113.2', requestId: uuid, submittedAt: 250 }
+    expect(await subject.submit(input, genuine)).toMatchObject({ status: 201 })
+    expect(await subject.submit(input, genuine)).toMatchObject({ status: 201 })
+    expect(writes).toHaveLength(1)
+    expect((await subject.submit(input, { clientIdentity: '203.0.113.3', requestId: '123e4567-e89b-42d3-a456-426614174001', submittedAt: 500 })).status).toBe(400)
+  })
   it('maps spam, rate, unknown plan, sink and production to safe result classes', async () => {
     const { subject } = service({ limiter: new MemoryPreviewRateLimiter(1, 60_000, () => 1_000) })
     expect((await subject.submit({ ...input, website: 'trap' }, { clientIdentity: 'x', requestId: uuid, submittedAt: 0 })).status).toBe(400)

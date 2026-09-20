@@ -19,6 +19,7 @@ export function affectedPublicTargets(collection: string, document: PublishedPub
   if (collection === 'branches') return { paths: [...localePaths('/branch'), ...localePaths('/auctions')], tags: ['branches', 'auctions'] }
   if (collection === 'faqs') return localized('/faqs', 'faqs')
   if (collection === 'legal-documents') return localized(`/legal/${document.kind ?? ''}`, `legal:${document.kind ?? document.id}`)
+  if (collection === 'site-settings' || collection === 'navigation') return { paths: localePaths(''), tags: ['site-shell', ...LOCALES.map((locale) => `site-shell:${locale}`)] }
   return { paths: [], tags: [] }
 }
 

@@ -25,6 +25,18 @@ const governed = (stableKey: string) => ({
   approvalNotes: 'Preview fixture only. No legal, financial, Tamil, contact, or publication approval is implied.',
   _status: 'draft',
 })
+const governedGlobal = () => ({
+  isMock: true,
+  approvedForPreview: true,
+  previewLabel: SEED_PREVIEW_LABEL,
+  publicationTarget: 'preview',
+  sourceReference: FIXTURE_SOURCE,
+  tamilReviewStatus: 'pending',
+  legalReviewStatus: 'pending',
+  publisherApproval: 'pending',
+  approvalNotes: 'Preview fixture only. No legal, financial, Tamil, contact, or publication approval is implied.',
+  _status: 'draft',
+})
 
 const pageCopy: Record<PageRouteKey, readonly [string, string, string, string, 'education' | 'trust' | 'regulatory']> = {
   home: ['Welcome to Sri Karumari Amman Chit Funds', 'ஸ்ரீ கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் வரவேற்பு', 'Sample public information for preview.', 'முன்னோட்டத்திற்கான மாதிரி பொது தகவல்.', 'education'],
@@ -73,5 +85,5 @@ export function createFixtures(referenceTime: string): Fixture[] {
 }
 
 export function createGlobalFixtures() {
-  return [{ slug: 'site-settings' as const, data: { businessDisplayName: localized('Sri Karumari Amman Chit Funds — preview', 'ஸ்ரீ கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் — முன்னோட்டம்'), demoBanner: localized('Sample content preview. Contact, legal and Tamil details require approval before launch.', 'மாதிரி உள்ளடக்க முன்னோட்டம். தொடர்பு, சட்ட மற்றும் தமிழ் விவரங்கள் வெளியீட்டிற்கு முன் ஒப்புதல் பெற வேண்டும்.'), defaultLocale: 'en', timezone: 'Asia/Kolkata', previewMode: true, verifiedContactStatus: 'pending', seoDefaults: localized({ titleSuffix: 'Preview', description: 'Sample preview content only.' }, { titleSuffix: 'முன்னோட்டம்', description: 'மாதிரி முன்னோட்ட உள்ளடக்கம் மட்டும்.' }) } }, { slug: 'navigation' as const, data: { primaryItems: localized([{ label: 'Home', routeKey: 'home' }, { label: 'How chits work', routeKey: 'how-chits-work' }, { label: 'Plans', routeKey: 'plans' }, { label: 'Auctions', routeKey: 'auctions' }], [{ label: 'முகப்பு', routeKey: 'home' }, { label: 'சிட் செயல்முறை', routeKey: 'how-chits-work' }, { label: 'திட்டங்கள்', routeKey: 'plans' }, { label: 'ஏலங்கள்', routeKey: 'auctions' }]), helpItems: localized([{ label: 'FAQs', routeKey: 'faqs' }, { label: 'Contact', routeKey: 'contact' }], [{ label: 'கேள்விகள்', routeKey: 'faqs' }, { label: 'தொடர்பு', routeKey: 'contact' }]), footerItems: localized([{ label: 'Privacy', routeKey: 'legal-privacy' }, { label: 'Accessibility', routeKey: 'legal-accessibility' }], [{ label: 'தனியுரிமை', routeKey: 'legal-privacy' }, { label: 'அணுகல்தன்மை', routeKey: 'legal-accessibility' }]) } }]
+  return [{ slug: 'site-settings' as const, data: { businessDisplayName: localized('Sri Karumari Amman Chit Funds — preview', 'ஸ்ரீ கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் — முன்னோட்டம்'), demoBanner: localized('Sample content preview. Contact, legal and Tamil details require approval before launch.', 'மாதிரி உள்ளடக்க முன்னோட்டம். தொடர்பு, சட்ட மற்றும் தமிழ் விவரங்கள் வெளியீட்டிற்கு முன் ஒப்புதல் பெற வேண்டும்.'), defaultLocale: 'en', timezone: 'Asia/Kolkata', previewMode: true, verifiedContactStatus: 'pending', seoDefaults: localized({ titleSuffix: 'Preview', description: 'Sample preview content only.' }, { titleSuffix: 'முன்னோட்டம்', description: 'மாதிரி முன்னோட்ட உள்ளடக்கம் மட்டும்.' }), ...governedGlobal() } }, { slug: 'navigation' as const, data: { primaryItems: localized([{ label: 'Home', routeKey: 'home' }, { label: 'How chits work', routeKey: 'how-chits-work' }, { label: 'Plans', routeKey: 'plans' }, { label: 'Auctions', routeKey: 'auctions' }], [{ label: 'முகப்பு', routeKey: 'home' }, { label: 'சிட் செயல்முறை', routeKey: 'how-chits-work' }, { label: 'திட்டங்கள்', routeKey: 'plans' }, { label: 'ஏலங்கள்', routeKey: 'auctions' }]), helpItems: localized([{ label: 'FAQs', routeKey: 'faqs' }, { label: 'Contact', routeKey: 'contact' }], [{ label: 'கேள்விகள்', routeKey: 'faqs' }, { label: 'தொடர்பு', routeKey: 'contact' }]), footerItems: localized([{ label: 'Privacy', routeKey: 'legal-privacy' }, { label: 'Accessibility', routeKey: 'legal-accessibility' }], [{ label: 'தனியுரிமை', routeKey: 'legal-privacy' }, { label: 'அணுகல்தன்மை', routeKey: 'legal-accessibility' }]), ...governedGlobal() } }]
 }
