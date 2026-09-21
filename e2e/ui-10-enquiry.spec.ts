@@ -2,10 +2,30 @@ import { expect, test } from '@playwright/test'
 
 async function fillValidForm(page: import('@playwright/test').Page) {
   await page.getByLabel('Your name').fill('Preview Visitor')
+  await page.getByLabel('Contact preference').selectOption('phone')
   await page.getByLabel('Phone or WhatsApp number').fill('+91 9876543210')
-  await page.getByLabel('Message (optional)').fill('Please retain this preview message.')
-  await page.getByText('I consent to saving this preview enquiry in the protected test sink.').click()
+  await page.getByLabel('Purpose').selectOption('general')
+  await page.getByRole('button', { name: 'Add optional details' }).click()
+  await page.getByLabel(/Message/).fill('Please retain this preview message.')
+  await page.getByRole('checkbox').check()
 }
+
+test('E2E-UI-10 starts required choices unselected, localizes Tamil, and reveals optional details progressively', async ({ page }) => {
+  await page.goto('/en/contact')
+  await expect(page.getByLabel('Contact preference')).toHaveValue('')
+  await expect(page.getByLabel('Purpose')).toHaveValue('')
+  await expect(page.getByLabel('Preferred language')).toHaveValue('en')
+  await expect(page.getByRole('option', { name: 'Other' })).toBeVisible()
+  await expect(page.locator('[data-qa="enquiry-optional-fields"]')).toHaveCount(0)
+  await page.getByRole('button', { name: 'Add optional details' }).click()
+  await expect(page.locator('[data-qa="enquiry-optional-fields"]')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Privacy notice' })).toHaveAttribute('href', '/en/legal/privacy')
+  await page.goto('/ta/contact')
+  await expect(page.getByRole('heading', { name: 'கிளையை தொடர்புகொள்ளவும்' })).toBeVisible()
+  await expect(page.getByLabel('தொடர்பு விருப்பம்')).toHaveValue('')
+  await expect(page.getByLabel('விருப்ப மொழி')).toHaveValue('ta')
+  await expect(page.getByRole('link', { name: 'தனியுரிமை அறிவிப்பு' })).toHaveAttribute('href', '/ta/legal/privacy')
+})
 
 test('E2E-UI-10 prevents duplicate pending submits and announces protected-sink success', async ({ page }) => {
   let fulfill: (() => void) | undefined
@@ -36,7 +56,7 @@ test('E2E-UI-10 links validation errors and retains values across rate, spam and
   await page.getByRole('button', { name: 'Save preview enquiry' }).click()
   await expect(page.locator('[data-qa="enquiry-rate"]')).toContainText('try again later')
   await expect(page.locator('[data-qa="enquiry-rate"]')).not.toContainText('seconds')
-  await expect(page.getByLabel('Message (optional)')).toHaveValue('Please retain this preview message.')
+  await expect(page.getByLabel(/Message/)).toHaveValue('Please retain this preview message.')
   status = 400
   await page.getByRole('button', { name: 'Save preview enquiry' }).click()
   await expect(page.locator('[data-qa="enquiry-spam"]')).toContainText('could not save')

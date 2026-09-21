@@ -24,3 +24,21 @@ test('E2E-UI-13 exposes an icon and respects reduced motion', async ({ page }) =
   const duration = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--motion-off').trim())
   expect(duration).toBe('0ms')
 })
+
+test('E2E-UI-13 has long Tamil wrapping and a minimum heading contrast assertion', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 })
+  await page.goto('/ta/how-chits-work')
+  await expect(page.locator('main')).toContainText('அங்கீகரிக்கப்பட்ட தமிழ் விளக்க உதாரணம்')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
+  const contrast = await page.locator('h1').evaluate((heading) => {
+    const rgb = (value: string) => value.match(/\d+/g)!.slice(0, 3).map(Number).map((channel) => {
+      const normalized = channel / 255
+      return normalized <= 0.04045 ? normalized / 12.92 : ((normalized + 0.055) / 1.055) ** 2.4
+    })
+    const luminance = (channels: number[]) => channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722
+    const foreground = luminance(rgb(getComputedStyle(heading).color))
+    const background = luminance(rgb(getComputedStyle(document.documentElement).backgroundColor))
+    return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05)
+  })
+  expect(contrast).toBeGreaterThanOrEqual(4.5)
+})
