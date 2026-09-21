@@ -1,4 +1,4 @@
-import type { SeedAdapter } from '../src/seed/seed'
+import { createPayloadSeedAdapter } from '../src/seed/payload-adapter'
 
 const requestedEnvironment = process.env.APP_ENV ?? 'local'
 if (requestedEnvironment !== 'local' && requestedEnvironment !== 'preview' && requestedEnvironment !== 'production') {
@@ -16,24 +16,9 @@ async function main() {
     appEnv: env.appEnv,
     mockSeedEnabled: env.mockSeedEnabled,
     referenceTime: env.seedReferenceTime,
-    getAdapter: async (): Promise<SeedAdapter> => {
+    getAdapter: async () => {
       const payload = await getPayload({ config })
-      return {
-        async findByStableKey(collection, stableKey) {
-          const found = await payload.find({ collection, where: { stableKey: { equals: stableKey } }, limit: 1, overrideAccess: true })
-          const row = found.docs[0] as { id: string; stableKey: string } | undefined
-          return row ? { id: row.id, stableKey: row.stableKey } : null
-        },
-        async create(collection, data) {
-          const row = await payload.create({ collection, data: data as never, overrideAccess: true }) as { id: string; stableKey: string }
-          return { id: row.id, stableKey: row.stableKey }
-        },
-        async update(collection, id, data) {
-          const row = await payload.update({ collection, id, data: data as never, overrideAccess: true }) as { id: string; stableKey: string }
-          return { id: row.id, stableKey: row.stableKey }
-        },
-        async updateGlobal(slug, data) { await payload.updateGlobal({ slug, data: data as never, overrideAccess: true }) },
-      }
+      return createPayloadSeedAdapter(payload as never)
     },
   })
   console.info(JSON.stringify({ event: 'seed_completed', ...result }))

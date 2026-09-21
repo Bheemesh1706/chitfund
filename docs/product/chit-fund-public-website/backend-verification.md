@@ -41,6 +41,11 @@ bucket, region and credential values from the deployment secret manager; local
 and preview retain ignored filesystem media. No credential values are checked
 in.
 
+The mock Media fixture uses a deterministic 1×1 PNG buffer and passes it as
+Payload Local API `file` data on both create and idempotent update. It remains
+preview-targeted/mock with rights and provenance metadata; this source-level
+test proves the executable request shape, not a database upload rehearsal.
+
 ## Migration evidence
 
 `src/migrations/001_initial_public_site.ts` and its adjacent JSON snapshot were

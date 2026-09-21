@@ -8,9 +8,14 @@ export type Fixture = {
   stableKey: string
   data: Record<string, unknown>
   relationKeys?: Record<string, { collection: Fixture['collection']; stableKey: string }>
+  /** Payload Local API upload shape; kept outside document data. */
+  upload?: { data: Buffer; mimetype: 'image/png'; name: string; size: number }
 }
 
 const localized = <T>(en: T, ta: T) => ({ en, ta })
+// A deterministic, valid 1×1 transparent PNG. The media fixture deliberately
+// exercises Payload's upload path without fabricating a business image.
+const previewMediaBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL5aQAAAABJRU5ErkJggg==', 'base64')
 const governed = (stableKey: string) => ({
   stableKey,
   isMock: true,
@@ -76,7 +81,7 @@ export function createFixtures(referenceTime: string): Fixture[] {
   const faqs: Fixture[] = ['What is a chit fund?', 'Why are sample plans shown?', 'Are groups open now?', 'How are auctions listed?', 'How can details be confirmed?', 'Why is Tamil content pending?'].map((question, index) => ({ collection: 'faqs', stableKey: `faq:sample-${index + 1}`, data: { question: localized(question, `மாதிரி கேள்வி ${index + 1}`), answer: localized(`${SEED_PREVIEW_LABEL}. Confirm regulated or financial details with the branch.`, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும். ஒழுங்குமுறை அல்லது நிதி விவரங்களை கிளையுடன் உறுதிப்படுத்தவும்.'), category: localized('Preview', 'முன்னோட்டம்'), sortOrder: index + 1, ...governed(`faq:sample-${index + 1}`) } }))
   const legalKinds = ['privacy', 'terms', 'grievance', 'accessibility', 'regulatory-disclosures'] as const
   const legal: Fixture[] = legalKinds.map((kind) => ({ collection: 'legal-documents', stableKey: `legal:${kind}`, data: { kind, title: localized(`${kind} — preview`, `${kind} — முன்னோட்டம்`), body: localized(`${SEED_PREVIEW_LABEL}. This document is not legally approved and must be replaced before launch.`, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும். இந்த ஆவணம் சட்ட அங்கீகாரம் பெறவில்லை; வெளியீட்டிற்கு முன் மாற்றப்பட வேண்டும்.'), documentStatus: 'pending', ...governed(`legal:${kind}`) } }))
-  const media: Fixture = { collection: 'media', stableKey: 'media:preview-emblem-metadata', data: { stableKey: 'media:preview-emblem-metadata', alt: localized('Sample preview emblem metadata', 'மாதிரி முன்னோட்ட சின்ன விவரங்கள்'), caption: localized(SEED_PREVIEW_LABEL, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்'), isMock: true, approvedForPreview: true, previewLabel: SEED_PREVIEW_LABEL, publicationTarget: 'preview', sourceReference: FIXTURE_SOURCE, publisherApproval: 'pending', rightsStatus: 'pending', storageKey: 'preview-only/no-upload' } }
+  const media: Fixture = { collection: 'media', stableKey: 'media:preview-emblem-metadata', data: { stableKey: 'media:preview-emblem-metadata', alt: localized('Sample preview emblem metadata', 'மாதிரி முன்னோட்ட சின்ன விவரங்கள்'), caption: localized(SEED_PREVIEW_LABEL, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்'), isMock: true, approvedForPreview: true, previewLabel: SEED_PREVIEW_LABEL, publicationTarget: 'preview', sourceReference: FIXTURE_SOURCE, publisherApproval: 'pending', rightsStatus: 'pending' }, upload: { data: previewMediaBytes, mimetype: 'image/png', name: 'preview-media-fixture.png', size: previewMediaBytes.length } }
   const auctionSpec: readonly [string, number, 'scheduled' | 'in_progress' | 'completed' | 'postponed' | 'cancelled', number, string?][] = [
     ['current-scheduled', 30, 'scheduled', 0], ['in-progress', -15, 'in_progress', -5], ['completed', -120, 'completed', -110], ['upcoming-one', 1440, 'scheduled', 0], ['upcoming-two', 2880, 'scheduled', 0], ['postponed', -60, 'postponed', -10, 'Sample postponement notice; contact verification pending.'], ['cancelled', -90, 'cancelled', -15, 'Sample cancellation notice; no replacement date is implied.'], ['expired', -180, 'scheduled', -170],
   ]

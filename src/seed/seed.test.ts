@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { createFixtures } from './fixtures'
 import { seedMockContent, type SeedAdapter } from './seed'
+import { createPayloadSeedAdapter } from './payload-adapter'
 
-function memoryAdapter(): { adapter: SeedAdapter; rows: Map<string, { id: string; stableKey: string; data: Record<string, unknown> }>; globalWrites: string[] } {
-  const rows = new Map<string, { id: string; stableKey: string; data: Record<string, unknown> }>()
+function memoryAdapter(): { adapter: SeedAdapter; rows: Map<string, { id: string; stableKey: string; data: Record<string, unknown>; upload?: { name: string; mimetype: string; size: number; data: Buffer } }>; globalWrites: string[] } {
+  const rows = new Map<string, { id: string; stableKey: string; data: Record<string, unknown>; upload?: { name: string; mimetype: string; size: number; data: Buffer } }>()
   const globalWrites: string[] = []
   return { rows, globalWrites, adapter: {
     async findByStableKey(collection, stableKey) { const row = rows.get(`${collection}:${stableKey}`); return row ? { id: row.id, stableKey: row.stableKey } : null },
-    async create(collection, data) { const stableKey = String(data.stableKey); const row = { id: `${collection}-${stableKey}`, stableKey, data }; rows.set(`${collection}:${stableKey}`, row); return row },
-    async update(collection, id, data) { const stableKey = String(data.stableKey); const row = { id, stableKey, data }; rows.set(`${collection}:${stableKey}`, row); return row },
+    async create(collection, data, upload) { const stableKey = String(data.stableKey); const row = { id: `${collection}-${stableKey}`, stableKey, data, upload }; rows.set(`${collection}:${stableKey}`, row); return row },
+    async update(collection, id, data, upload) { const stableKey = String(data.stableKey); const row = { id, stableKey, data, upload }; rows.set(`${collection}:${stableKey}`, row); return row },
     async updateGlobal(slug) { globalWrites.push(slug) },
   } }
 }
@@ -34,10 +35,33 @@ describe('mock seed', () => {
     expect(second.updated).toBe(first.totalFixtures)
     expect(second.stableKeys).toEqual(first.stableKeys)
     expect(memory.globalWrites).toEqual(['site-settings', 'navigation', 'site-settings', 'navigation'])
+    const media = memory.rows.get('media:media:preview-emblem-metadata')
+    expect(media?.upload).toMatchObject({ name: 'preview-media-fixture.png', mimetype: 'image/png', size: 70 })
+    expect(media?.upload?.data).toBeInstanceOf(Buffer)
+    expect(media?.upload?.data.length).toBe(media?.upload?.size)
   })
   it('rejects production before adapter creation', async () => {
     let requestedAdapter = false
     await expect(seedMockContent({ appEnv: 'production', mockSeedEnabled: false, referenceTime, getAdapter: async () => { requestedAdapter = true; throw new Error('must not run') } })).rejects.toThrow('prohibited')
     expect(requestedAdapter).toBe(false)
+  })
+  it('issues Payload Local API media requests with a valid file on create and repeat update', async () => {
+    const calls: Record<string, unknown>[] = []
+    const payload = {
+      async find() { return { docs: [] } },
+      async create(args: Record<string, unknown>) { calls.push(args); return { id: 'media-1', stableKey: 'media:preview-emblem-metadata' } },
+      async update(args: Record<string, unknown>) { calls.push(args); return { id: 'media-1', stableKey: 'media:preview-emblem-metadata' } },
+      async updateGlobal() {},
+    }
+    const fixture = createFixtures(referenceTime).find((item) => item.collection === 'media')!
+    const adapter = createPayloadSeedAdapter(payload)
+    await adapter.create('media', fixture.data, fixture.upload)
+    await adapter.update('media', 'media-1', fixture.data, fixture.upload)
+    for (const call of calls) {
+      expect(call).toMatchObject({ collection: 'media', overrideAccess: true, file: { name: 'preview-media-fixture.png', mimetype: 'image/png', size: 70 } })
+      const upload = call.file as { data: Buffer; size: number }
+      expect(upload.data).toBeInstanceOf(Buffer)
+      expect(upload.data.length).toBe(upload.size)
+    }
   })
 })
