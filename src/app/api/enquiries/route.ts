@@ -14,6 +14,7 @@ const service = createPreviewEnquiryService({
   appEnv: env.appEnv,
   sinkEnabled: env.previewEnquirySinkEnabled,
   fingerprintSecret: env.enquiryFingerprintSecret,
+  encryption: { key: env.enquiryEncryptionKey, keyId: env.enquiryEncryptionKeyId },
   plans: { async findPublishedSamplePlan(stableKey) { return createPayloadPlanLookup(await getPayloadClient() as never, env.appEnv).findPublishedSamplePlan(stableKey) } },
   writer: { async create(data) { const payload = await getPayloadClient(); await payload.create({ collection: 'enquiry-sink', data, overrideAccess: true }) } },
 })

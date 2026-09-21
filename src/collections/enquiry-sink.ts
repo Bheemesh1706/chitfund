@@ -7,10 +7,10 @@ export const EnquirySink: CollectionConfig = {
   admin: { useAsTitle: 'reference', hidden: true },
   fields: [
     { name: 'reference', type: 'text', required: true, unique: true },
-    { name: 'name', type: 'text', required: true }, { name: 'contactPreference', type: 'text', required: true },
-    { name: 'contactNumber', type: 'text', required: true }, { name: 'preferredLanguage', type: 'text', required: true },
-    { name: 'purpose', type: 'text', required: true }, { name: 'budget', type: 'text' }, { name: 'locality', type: 'text' }, { name: 'message', type: 'textarea' },
-    { name: 'planStableKey', type: 'text' }, { name: 'consentAt', type: 'date', required: true }, { name: 'consentVersion', type: 'text', required: true },
+    // Submitted values are stored only in this authenticated ciphertext. The
+    // key ID permits rotation without putting a secret in the database.
+    { name: 'encryptedPayload', type: 'textarea', required: true }, { name: 'encryptionKeyId', type: 'text', required: true },
+    { name: 'planStableKey', type: 'text' }, { name: 'consentAt', type: 'date', required: true },
     { name: 'mode', type: 'text', required: true, defaultValue: 'preview' }, { name: 'spamDisposition', type: 'text', required: true, defaultValue: 'accepted' },
     { name: 'requestFingerprint', type: 'text', required: true }, { name: 'idempotencyKey', type: 'text', required: true, unique: true },
   ],
