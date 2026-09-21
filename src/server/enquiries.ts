@@ -1,10 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto'
 import type { AppEnvironment } from './env'
+import { encryptEnquiryPayload, type EnquiryEncryption } from './enquiry-crypto'
 import { MemoryPreviewRateLimiter } from './rate-limit'
 
 export type EnquiryInput = Record<string, unknown>
 export type ValidEnquiry = { name: string; contactPreference: 'phone' | 'whatsapp'; contactNumber: string; preferredLanguage: 'en' | 'ta'; purpose: 'general' | 'plan-details' | 'auction-information'; budget?: string; locality?: string; message?: string; planId?: string; consent: true; consentVersion: string }
-export type EnquiryWriter = { create(data: ValidEnquiry & { reference: string; planStableKey?: string; consentAt: string; mode: 'preview'; spamDisposition: 'accepted'; requestFingerprint: string; idempotencyKey: string }): Promise<void> }
+export type EnquiryWriter = { create(data: { reference: string; encryptedPayload: string; encryptionKeyId: string; planStableKey?: string; consentAt: string; mode: 'preview'; spamDisposition: 'accepted'; requestFingerprint: string; idempotencyKey: string }): Promise<void> }
 /** The public request carries a stable key, never a Payload database ID. */
 export type PlanLookup = { findPublishedSamplePlan(stableKey: string): Promise<{ stableKey: string } | undefined> }
 export type EnquiryAudit = { event(name: 'enquiry_rejected' | 'enquiry_sink_write_failed', reason: 'validation' | 'spam' | 'rate' | 'sink'): void }
@@ -44,7 +45,7 @@ export function fingerprintClient(identity: string, rotatedSecret: string): stri
 const validRequestId = (value: string | undefined) => Boolean(value && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value))
 
 export type PreviewEnquiryService = ReturnType<typeof createPreviewEnquiryService>
-export function createPreviewEnquiryService(deps: { appEnv: AppEnvironment; sinkEnabled: boolean; fingerprintSecret: string; plans: PlanLookup; writer: EnquiryWriter; limiter?: MemoryPreviewRateLimiter; audit?: EnquiryAudit; now?: () => Date; reference?: () => string }) {
+export function createPreviewEnquiryService(deps: { appEnv: AppEnvironment; sinkEnabled: boolean; fingerprintSecret: string; encryption: EnquiryEncryption; plans: PlanLookup; writer: EnquiryWriter; limiter?: MemoryPreviewRateLimiter; audit?: EnquiryAudit; now?: () => Date; reference?: () => string }) {
   const limiter = deps.limiter ?? new MemoryPreviewRateLimiter()
   const idem = new Map<string, string>()
   const now = deps.now ?? (() => new Date())
@@ -64,7 +65,18 @@ export function createPreviewEnquiryService(deps: { appEnv: AppEnvironment; sink
       if (checked.value.planId) { planStableKey = (await deps.plans.findPublishedSamplePlan(checked.value.planId))?.stableKey; if (!planStableKey) return { status: 422, errors: { planId: 'planId' } } }
       const enquiryReference = reference()
       try {
-        await deps.writer.create({ ...checked.value, reference: enquiryReference, ...(planStableKey ? { planStableKey } : {}), consentAt: now().toISOString(), mode: 'preview', spamDisposition: 'accepted', requestFingerprint: fingerprint, idempotencyKey })
+        const encrypted = encryptEnquiryPayload({
+          name: checked.value.name,
+          contactPreference: checked.value.contactPreference,
+          contactNumber: checked.value.contactNumber,
+          preferredLanguage: checked.value.preferredLanguage,
+          purpose: checked.value.purpose,
+          ...(checked.value.budget ? { budget: checked.value.budget } : {}),
+          ...(checked.value.locality ? { locality: checked.value.locality } : {}),
+          ...(checked.value.message ? { message: checked.value.message } : {}),
+          consentVersion: checked.value.consentVersion,
+        }, deps.encryption)
+        await deps.writer.create({ reference: enquiryReference, ...encrypted, ...(planStableKey ? { planStableKey } : {}), consentAt: now().toISOString(), mode: 'preview', spamDisposition: 'accepted', requestFingerprint: fingerprint, idempotencyKey })
       } catch { audit.event('enquiry_sink_write_failed', 'sink'); return { status: 503 } }
       idem.set(idempotencyKey, enquiryReference)
       return { status: 201, reference: enquiryReference, mode: 'preview-sink' }

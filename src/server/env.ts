@@ -9,6 +9,8 @@ export type RuntimeEnv = {
   mockSeedEnabled: boolean
   previewEnquirySinkEnabled: boolean
   enquiryFingerprintSecret: string
+  enquiryEncryptionKey: string
+  enquiryEncryptionKeyId: string
   seedReferenceTime: string
 }
 
@@ -68,6 +70,10 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
     mockSeedEnabled,
     previewEnquirySinkEnabled,
     enquiryFingerprintSecret: required(source.ENQUIRY_FINGERPRINT_SECRET ?? (isProduction ? undefined : 'local-preview-fingerprint-secret-rotate-before-preview'), 'ENQUIRY_FINGERPRINT_SECRET'),
+    // Preview deployments must provide a secret from their secret manager. The
+    // local fallback exists solely so a fresh checkout can exercise the sink.
+    enquiryEncryptionKey: isProduction ? (source.ENQUIRY_ENCRYPTION_KEY ?? '') : required(source.ENQUIRY_ENCRYPTION_KEY ?? (appEnv === 'local' ? 'q9F1WW6JTIia6NSWBNIXjBeOqzai4lCFxYR0dH5l8S4=' : undefined), 'ENQUIRY_ENCRYPTION_KEY'),
+    enquiryEncryptionKeyId: source.ENQUIRY_ENCRYPTION_KEY_ID ?? (appEnv === 'local' ? 'local-preview-v1' : 'preview-v1'),
     seedReferenceTime: source.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z',
   }
 }

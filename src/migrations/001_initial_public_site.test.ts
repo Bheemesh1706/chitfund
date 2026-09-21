@@ -61,4 +61,12 @@ describe('001 initial public site migration contract', () => {
     expect(payloadTypes).toContain("publicationTarget: 'preview' | 'production'")
     expect(Media.versions).toEqual(expect.objectContaining({ drafts: true }))
   })
+
+  it('registers the executable preview enquiry encryption migration', async () => {
+    const migration = migrations.find((item) => item.name === '20260922_000000_encrypt_preview_enquiry_sink')
+    expect(migration).toBeDefined()
+    const source = await readFile(new URL('./20260922_000000_encrypt_preview_enquiry_sink.ts', import.meta.url), 'utf8')
+    expect(source).toContain('"encrypted_payload"')
+    expect(source).toContain('DROP COLUMN "contact_number"')
+  })
 })

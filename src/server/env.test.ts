@@ -21,6 +21,10 @@ describe('parseRuntimeEnv', () => {
     })).toThrow('PREVIEW_ENQUIRY_SINK_ENABLED')
   })
 
+  it('requires a deployment-managed encryption key in preview', () => {
+    expect(() => parseRuntimeEnv({ APP_ENV: 'preview' })).toThrow('ENQUIRY_ENCRYPTION_KEY')
+  })
+
   it('requires explicit production secrets and database configuration', () => {
     expect(() => parseRuntimeEnv({ APP_ENV: 'production', MOCK_SEED_ENABLED: 'false', PREVIEW_ENQUIRY_SINK_ENABLED: 'false' })).toThrow('DATABASE_URL')
   })
