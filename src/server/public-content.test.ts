@@ -11,4 +11,8 @@ describe('public content DTOs', () => {
   it('does not serialize drafts', async () => { expect(await getPublishedPage(reader({ _status: 'draft', publisherApproval: 'approved', title: 'Draft' }), 'en', 'home')).toBeNull() })
   it('returns explicit approval pending for missing regulated Tamil', async () => { expect(await getPublishedPage(reader({ _status: 'published', publisherApproval: 'approved', publicationTarget: 'production', contentClassification: 'regulatory', title: '' }), 'ta', 'legal-privacy')).toEqual({ availability: 'approvalPending', routeKey: 'legal-privacy', locale: 'ta' }) })
   it('serializes the site shell from explicit fields only', async () => { expect(await getSiteShell(reader(null), 'en')).toEqual({ locale: 'en', demoBanner: 'Sample', nav: [{ label: 'About', routeKey: 'about' }], footer: [], seo: { titleSuffix: 'Chits', description: undefined } }) })
+  it('does not expose approved preview globals through the production serialization boundary', async () => {
+    expect(await getPublishedPage(reader({ ...visiblePreview, title: 'Preview page' }), 'en', 'home', 'production')).toBeNull()
+    expect(await getSiteShell(reader(null), 'en', 'production')).toEqual({ locale: 'en', demoBanner: undefined, nav: [], footer: [], seo: { titleSuffix: undefined, description: undefined } })
+  })
 })

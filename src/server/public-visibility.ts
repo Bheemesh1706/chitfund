@@ -1,4 +1,4 @@
-import type { AppEnvironment } from './env'
+import { env, type AppEnvironment } from './env'
 
 /** A public serializer may emit only the document class allowed by its environment. */
 export function isProductionPublicDocument(document: Record<string, unknown>): boolean {
@@ -9,6 +9,7 @@ export function isApprovedPreviewDocument(document: Record<string, unknown>): bo
   return document.isMock === true && document.publicationTarget === 'preview' && document.approvedForPreview === true
 }
 
-export function isPubliclyVisibleDocument(document: Record<string, unknown>, appEnv: AppEnvironment = 'local'): boolean {
+/** Runtime readers must pass their environment or use the parsed runtime value; never assume local. */
+export function isPubliclyVisibleDocument(document: Record<string, unknown>, appEnv: AppEnvironment = env.appEnv): boolean {
   return isProductionPublicDocument(document) || (appEnv !== 'production' && isApprovedPreviewDocument(document))
 }

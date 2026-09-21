@@ -1,6 +1,7 @@
 import { auctionFreshness, INDIA_TIMEZONE, type AuctionFreshness, type AuctionStatus, type Clock } from './auction-freshness'
 import type { PublicLocale } from './route-registry'
 import { isPubliclyVisibleDocument } from './public-visibility'
+import { env, type AppEnvironment } from './env'
 
 export type AuctionScope = 'current' | 'upcoming' | 'overview'
 export type PublicAuction = { id: string; groupReference: string; scheduledAt: string; timezone: 'Asia/Kolkata'; venueLabel?: string; status: AuctionStatus; lastUpdatedAt: string; freshness: AuctionFreshness; correction?: string; verifiedContactAvailable: boolean }
@@ -12,7 +13,7 @@ const string = (value: unknown) => typeof value === 'string' && value.trim() ? v
 const date = (value: unknown) => { const result = value instanceof Date ? value : typeof value === 'string' ? new Date(value) : new Date('invalid'); return Number.isNaN(result.getTime()) ? undefined : result }
 const positive = (value: unknown, fallback: number) => typeof value === 'string' && /^\d+$/.test(value) && Number(value) > 0 ? Number(value) : fallback
 
-export async function listPublicAuctions(reader: AuctionReader, clock: Clock, args: { locale: PublicLocale; scope: AuctionScope; group?: string; from?: string; to?: string; page?: string; pageSize?: number }): Promise<AuctionResult> {
+export async function listPublicAuctions(reader: AuctionReader, clock: Clock, args: { locale: PublicLocale; scope: AuctionScope; group?: string; from?: string; to?: string; page?: string; pageSize?: number }, appEnv: AppEnvironment = env.appEnv): Promise<AuctionResult> {
   const now = clock.now(); const invalidFilters: string[] = []; const unavailable = (): AuctionResult => ({ records: [], page: positive(args.page, 1), pageSize: args.pageSize === undefined ? 2 : Math.min(Math.max(args.pageSize, 1), 2), total: 0, totalPages: 0, appliedFilters: {}, generatedAt: now.toISOString(), availability: 'unavailable' })
   let groups: string[]
   try { groups = await reader.findPublicGroupReferences({ locale: args.locale }) } catch { return unavailable() }
@@ -24,7 +25,7 @@ export async function listPublicAuctions(reader: AuctionReader, clock: Clock, ar
   if (invalidFilters.length) return { records: [], page, pageSize, total: 0, totalPages: 0, appliedFilters: {}, generatedAt: now.toISOString(), availability: 'available', invalidFilters }
   let rows: Record<string, unknown>[]
   try { rows = await reader.findAuctions({ locale: args.locale }) } catch { return unavailable() }
-  const records = rows.flatMap((row) => serialize(row, now)).filter((row): row is PublicAuction => Boolean(row)).filter((row) => {
+  const records = rows.flatMap((row) => serialize(row, now, appEnv)).filter((row): row is PublicAuction => Boolean(row)).filter((row) => {
     const scheduledAt = new Date(row.scheduledAt)
     if (args.group && row.groupReference !== args.group) return false
     if (from && scheduledAt < from || to && scheduledAt > to) return false
@@ -36,8 +37,8 @@ export async function listPublicAuctions(reader: AuctionReader, clock: Clock, ar
   return { records: slice, page, pageSize, total, totalPages, appliedFilters: { group: args.group, from: args.from, to: args.to }, generatedAt: now.toISOString(), availability: 'available' }
 }
 
-function serialize(row: Record<string, unknown>, now: Date): PublicAuction | undefined {
-  if (!isPubliclyVisibleDocument(row)) return undefined
+function serialize(row: Record<string, unknown>, now: Date, appEnv: AppEnvironment): PublicAuction | undefined {
+  if (!isPubliclyVisibleDocument(row, appEnv)) return undefined
   const id = string(row.stableKey) ?? string(row.id); const group = row.group
   const groupReference = typeof group === 'object' && group ? string((group as Record<string, unknown>).publicReference) : string(row.groupReference)
   const scheduledAt = date(row.scheduledAt); const lastUpdatedAt = date(row.lastUpdatedAt); const status = row.status

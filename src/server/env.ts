@@ -5,7 +5,6 @@ export type RuntimeEnv = {
   databaseUrl: string
   payloadSecret: string
   localMediaDir: string
-  fixturePublicFallbackEnabled: boolean
   objectStorage: { bucket: string; region: string; endpoint?: string; forcePathStyle: boolean; accessKeyId: string; secretAccessKey: string }
   mockSeedEnabled: boolean
   previewEnquirySinkEnabled: boolean
@@ -36,13 +35,11 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
   const isProduction = appEnv === 'production'
   const mockSeedEnabled = bool(source.MOCK_SEED_ENABLED, appEnv !== 'production')
   const previewEnquirySinkEnabled = bool(source.PREVIEW_ENQUIRY_SINK_ENABLED, appEnv !== 'production')
-  const fixturePublicFallbackEnabled = bool(source.FIXTURE_PUBLIC_FALLBACK_ENABLED, appEnv !== 'production')
 
   if (isProduction && mockSeedEnabled) throw new Error('MOCK_SEED_ENABLED must be false in production')
   if (isProduction && previewEnquirySinkEnabled) {
     throw new Error('PREVIEW_ENQUIRY_SINK_ENABLED must be false in production')
   }
-  if (isProduction && fixturePublicFallbackEnabled) throw new Error('FIXTURE_PUBLIC_FALLBACK_ENABLED must be false in production')
 
   // Fail missing core application configuration before checking the optional
   // production-only media adapter contract.
@@ -65,7 +62,6 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
     databaseUrl,
     payloadSecret,
     localMediaDir: source.LOCAL_MEDIA_DIR ?? '.local/media',
-    fixturePublicFallbackEnabled,
     // Local and preview never initialize the cloud adapter. Production must provide
     // the complete adapter configuration above before Payload can start.
     objectStorage: objectStorage ?? { bucket: '', region: '', forcePathStyle: false, accessKeyId: '', secretAccessKey: '' },

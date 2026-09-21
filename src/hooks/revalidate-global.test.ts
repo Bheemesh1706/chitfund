@@ -6,7 +6,7 @@ describe('global public revalidation', () => {
   it('revalidates approved preview globals and refuses unapproved drafts', async () => {
     resetRevalidationMemoryForTest()
     const paths: string[] = []; const tags: string[] = []
-    const hook = createPublicGlobalRevalidationHook({ revalidatePath: (path) => { paths.push(path) }, revalidateTag: (tag) => { tags.push(tag) } })
+    const hook = createPublicGlobalRevalidationHook({ revalidatePath: (path) => { paths.push(path) }, revalidateTag: (tag) => { tags.push(tag) } }, 'preview')
     const req = { payload: { logger: { error() {} } } }
     await hook({ doc: { isMock: true, publicationTarget: 'preview', approvedForPreview: true }, global: { slug: 'site-settings' }, req })
     expect(paths).toEqual(['/en', '/ta'])
@@ -15,5 +15,15 @@ describe('global public revalidation', () => {
     await hook({ doc: { isMock: true, publicationTarget: 'preview', approvedForPreview: false }, global: { slug: 'navigation' }, req })
     expect(paths).toEqual([])
     expect(tags).toEqual([])
+  })
+
+  it('invalidates a previously visible global when it is withdrawn', async () => {
+    resetRevalidationMemoryForTest()
+    const paths: string[] = []; const tags: string[] = []
+    const hook = createPublicGlobalRevalidationHook({ revalidatePath: (path) => { paths.push(path) }, revalidateTag: (tag) => { tags.push(tag) } }, 'preview')
+    const previousDoc = { isMock: true, publicationTarget: 'preview', approvedForPreview: true, updatedAt: '2026-09-20T00:00:00.000Z' }
+    await hook({ doc: { ...previousDoc, approvedForPreview: false, updatedAt: '2026-09-20T00:01:00.000Z' }, previousDoc, global: { slug: 'navigation' }, req: { payload: { logger: { error() {} } } } })
+    expect(paths).toEqual(['/en', '/ta'])
+    expect(tags).toContain('site-shell')
   })
 })

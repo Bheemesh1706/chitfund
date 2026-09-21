@@ -32,6 +32,7 @@ export default buildConfig({
   globals: [SiteSettings, Navigation],
   db: postgresAdapter({
     migrationDir: path.resolve(dirname, 'migrations'),
+    generateSchemaOutputFile: path.resolve(dirname, 'payload-generated-schema.ts'),
     pool: { connectionString: env.databaseUrl },
     push: false,
   }),

@@ -1,5 +1,6 @@
 import type { PublicLocale } from './route-registry'
 import { isPubliclyVisibleDocument } from './public-visibility'
+import { env, type AppEnvironment } from './env'
 
 export type PlanDisclosureKey = 'frequency' | 'duration' | 'groupSize' | 'auctionMethod' | 'commissionCharges' | 'securityEligibility' | 'latePaymentImplications' | 'agreementParticulars'
 export type PublicPlanDisclosure = { state: 'available' | 'pending'; value?: string }
@@ -15,10 +16,10 @@ const disclosures = (plan: Record<string, unknown>): Record<PlanDisclosureKey, P
   return [key, value ? { state: 'available', value } : { state: 'pending' }]
 })) as Record<PlanDisclosureKey, PublicPlanDisclosure>
 
-export async function getPublishedPlans(reader: PlanReader, locale: PublicLocale, filters: PlanFilters = {}): Promise<PublicPlan[]> {
+export async function getPublishedPlans(reader: PlanReader, locale: PublicLocale, filters: PlanFilters = {}, appEnv: AppEnvironment = env.appEnv): Promise<PublicPlan[]> {
   const plans = await reader.findPlans({ locale })
   return plans.flatMap((plan) => {
-    if (!isPubliclyVisibleDocument(plan) || !matches(plan, filters)) return []
+    if (!isPubliclyVisibleDocument(plan, appEnv) || !matches(plan, filters)) return []
     const id = text(plan.id); const stableKey = text(plan.stableKey); const name = text(plan.name); const goal = text(plan.goal)
     if (!id || !stableKey || !name || !goal) return []
     const status = plan.sampleStatus === 'pending' ? 'pending' : 'sample'

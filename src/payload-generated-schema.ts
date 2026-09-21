@@ -30,18 +30,58 @@ export const enum_users_roles = pgEnum("enum_users_roles", [
   "reviewer_publisher",
   "legal_reviewer",
 ]);
+export const enum_media_rights_status = pgEnum("enum_media_rights_status", [
+  "pending",
+  "approved",
+]);
 export const enum_media_publication_target = pgEnum(
   "enum_media_publication_target",
   ["preview", "production"],
+);
+export const enum_media_tamil_review_status = pgEnum(
+  "enum_media_tamil_review_status",
+  ["pending", "approved"],
+);
+export const enum_media_legal_review_status = pgEnum(
+  "enum_media_legal_review_status",
+  ["pending", "approved"],
 );
 export const enum_media_publisher_approval = pgEnum(
   "enum_media_publisher_approval",
   ["pending", "approved"],
 );
-export const enum_media_rights_status = pgEnum("enum_media_rights_status", [
-  "pending",
-  "approved",
+export const enum_media_status = pgEnum("enum_media_status", [
+  "draft",
+  "published",
 ]);
+export const enum__media_v_version_rights_status = pgEnum(
+  "enum__media_v_version_rights_status",
+  ["pending", "approved"],
+);
+export const enum__media_v_version_publication_target = pgEnum(
+  "enum__media_v_version_publication_target",
+  ["preview", "production"],
+);
+export const enum__media_v_version_tamil_review_status = pgEnum(
+  "enum__media_v_version_tamil_review_status",
+  ["pending", "approved"],
+);
+export const enum__media_v_version_legal_review_status = pgEnum(
+  "enum__media_v_version_legal_review_status",
+  ["pending", "approved"],
+);
+export const enum__media_v_version_publisher_approval = pgEnum(
+  "enum__media_v_version_publisher_approval",
+  ["pending", "approved"],
+);
+export const enum__media_v_version_status = pgEnum(
+  "enum__media_v_version_status",
+  ["draft", "published"],
+);
+export const enum__media_v_published_locale = pgEnum(
+  "enum__media_v_published_locale",
+  ["en", "ta"],
+);
 export const enum_pages_slug = pgEnum("enum_pages_slug", [
   "home",
   "about",
@@ -480,6 +520,22 @@ export const enum_site_settings_verified_contact_status = pgEnum(
   "enum_site_settings_verified_contact_status",
   ["pending", "verified"],
 );
+export const enum_site_settings_publication_target = pgEnum(
+  "enum_site_settings_publication_target",
+  ["preview", "production"],
+);
+export const enum_site_settings_tamil_review_status = pgEnum(
+  "enum_site_settings_tamil_review_status",
+  ["pending", "approved"],
+);
+export const enum_site_settings_legal_review_status = pgEnum(
+  "enum_site_settings_legal_review_status",
+  ["pending", "approved"],
+);
+export const enum_site_settings_publisher_approval = pgEnum(
+  "enum_site_settings_publisher_approval",
+  ["pending", "approved"],
+);
 export const enum_site_settings_status = pgEnum("enum_site_settings_status", [
   "draft",
   "published",
@@ -491,6 +547,22 @@ export const enum__site_settings_v_version_default_locale = pgEnum(
 export const enum__site_settings_v_version_verified_contact_status = pgEnum(
   "enum__site_settings_v_version_verified_contact_status",
   ["pending", "verified"],
+);
+export const enum__site_settings_v_version_publication_target = pgEnum(
+  "enum__site_settings_v_version_publication_target",
+  ["preview", "production"],
+);
+export const enum__site_settings_v_version_tamil_review_status = pgEnum(
+  "enum__site_settings_v_version_tamil_review_status",
+  ["pending", "approved"],
+);
+export const enum__site_settings_v_version_legal_review_status = pgEnum(
+  "enum__site_settings_v_version_legal_review_status",
+  ["pending", "approved"],
+);
+export const enum__site_settings_v_version_publisher_approval = pgEnum(
+  "enum__site_settings_v_version_publisher_approval",
+  ["pending", "approved"],
 );
 export const enum__site_settings_v_version_status = pgEnum(
   "enum__site_settings_v_version_status",
@@ -563,6 +635,22 @@ export const enum_navigation_footer_items_route_key = pgEnum(
     "legal-regulatory-disclosures",
   ],
 );
+export const enum_navigation_publication_target = pgEnum(
+  "enum_navigation_publication_target",
+  ["preview", "production"],
+);
+export const enum_navigation_tamil_review_status = pgEnum(
+  "enum_navigation_tamil_review_status",
+  ["pending", "approved"],
+);
+export const enum_navigation_legal_review_status = pgEnum(
+  "enum_navigation_legal_review_status",
+  ["pending", "approved"],
+);
+export const enum_navigation_publisher_approval = pgEnum(
+  "enum_navigation_publisher_approval",
+  ["pending", "approved"],
+);
 export const enum_navigation_status = pgEnum("enum_navigation_status", [
   "draft",
   "published",
@@ -629,6 +717,22 @@ export const enum__navigation_v_version_footer_items_route_key = pgEnum(
     "legal-accessibility",
     "legal-regulatory-disclosures",
   ],
+);
+export const enum__navigation_v_version_publication_target = pgEnum(
+  "enum__navigation_v_version_publication_target",
+  ["preview", "production"],
+);
+export const enum__navigation_v_version_tamil_review_status = pgEnum(
+  "enum__navigation_v_version_tamil_review_status",
+  ["pending", "approved"],
+);
+export const enum__navigation_v_version_legal_review_status = pgEnum(
+  "enum__navigation_v_version_legal_review_status",
+  ["pending", "approved"],
+);
+export const enum__navigation_v_version_publisher_approval = pgEnum(
+  "enum__navigation_v_version_publisher_approval",
+  ["pending", "approved"],
 );
 export const enum__navigation_v_version_status = pgEnum(
   "enum__navigation_v_version_status",
@@ -738,29 +842,40 @@ export const media = pgTable(
   "media",
   {
     id: serial("id").primaryKey(),
-    stableKey: varchar("stable_key").notNull(),
+    rightsStatus: enum_media_rights_status("rights_status").default("pending"),
+    storageKey: varchar("storage_key"),
+    stableKey: varchar("stable_key"),
     isMock: boolean("is_mock").default(true),
     approvedForPreview: boolean("approved_for_preview").default(false),
     previewLabel: varchar("preview_label"),
-    publicationTarget: enum_media_publication_target("publication_target")
-      .notNull()
-      .default("preview"),
+    publicationTarget:
+      enum_media_publication_target("publication_target").default("preview"),
     sourceReference: varchar("source_reference"),
     owner: integer("owner_id").references(() => users.id, {
       onDelete: "set null",
     }),
-    publisherApproval: enum_media_publisher_approval("publisher_approval")
-      .notNull()
-      .default("pending"),
+    verifiedAt: timestamp("verified_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    verifiedBy: integer("verified_by_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
     expiresAt: timestamp("expires_at", {
       mode: "string",
       withTimezone: true,
       precision: 3,
     }),
-    rightsStatus: enum_media_rights_status("rights_status")
-      .notNull()
-      .default("pending"),
-    storageKey: varchar("storage_key"),
+    tamilReviewStatus: enum_media_tamil_review_status(
+      "tamil_review_status",
+    ).default("pending"),
+    legalReviewStatus: enum_media_legal_review_status(
+      "legal_review_status",
+    ).default("pending"),
+    publisherApproval:
+      enum_media_publisher_approval("publisher_approval").default("pending"),
+    approvalNotes: varchar("approval_notes"),
     updatedAt: timestamp("updated_at", {
       mode: "string",
       withTimezone: true,
@@ -775,6 +890,7 @@ export const media = pgTable(
     })
       .defaultNow()
       .notNull(),
+    _status: enum_media_status("_status").default("draft"),
     url: varchar("url"),
     thumbnailURL: varchar("thumbnail_u_r_l"),
     filename: varchar("filename"),
@@ -788,8 +904,10 @@ export const media = pgTable(
   (columns) => [
     uniqueIndex("media_stable_key_idx").on(columns.stableKey),
     index("media_owner_idx").on(columns.owner),
+    index("media_verified_by_idx").on(columns.verifiedBy),
     index("media_updated_at_idx").on(columns.updatedAt),
     index("media_created_at_idx").on(columns.createdAt),
+    index("media__status_idx").on(columns._status),
     uniqueIndex("media_filename_idx").on(columns.filename),
   ],
 );
@@ -797,7 +915,7 @@ export const media = pgTable(
 export const media_locales = pgTable(
   "media_locales",
   {
-    alt: varchar("alt").notNull(),
+    alt: varchar("alt"),
     caption: varchar("caption"),
     id: serial("id").primaryKey(),
     _locale: enum__locales("_locale").notNull(),
@@ -812,6 +930,142 @@ export const media_locales = pgTable(
       columns: [columns["_parentID"]],
       foreignColumns: [media.id],
       name: "media_locales_parent_id_fk",
+    }).onDelete("cascade"),
+  ],
+);
+
+export const _media_v = pgTable(
+  "_media_v",
+  {
+    id: serial("id").primaryKey(),
+    parent: integer("parent_id").references(() => media.id, {
+      onDelete: "set null",
+    }),
+    version_rightsStatus: enum__media_v_version_rights_status(
+      "version_rights_status",
+    ).default("pending"),
+    version_storageKey: varchar("version_storage_key"),
+    version_stableKey: varchar("version_stable_key"),
+    version_isMock: boolean("version_is_mock").default(true),
+    version_approvedForPreview: boolean("version_approved_for_preview").default(
+      false,
+    ),
+    version_previewLabel: varchar("version_preview_label"),
+    version_publicationTarget: enum__media_v_version_publication_target(
+      "version_publication_target",
+    ).default("preview"),
+    version_sourceReference: varchar("version_source_reference"),
+    version_owner: integer("version_owner_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    version_verifiedAt: timestamp("version_verified_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version_verifiedBy: integer("version_verified_by_id").references(
+      () => users.id,
+      {
+        onDelete: "set null",
+      },
+    ),
+    version_expiresAt: timestamp("version_expires_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version_tamilReviewStatus: enum__media_v_version_tamil_review_status(
+      "version_tamil_review_status",
+    ).default("pending"),
+    version_legalReviewStatus: enum__media_v_version_legal_review_status(
+      "version_legal_review_status",
+    ).default("pending"),
+    version_publisherApproval: enum__media_v_version_publisher_approval(
+      "version_publisher_approval",
+    ).default("pending"),
+    version_approvalNotes: varchar("version_approval_notes"),
+    version_updatedAt: timestamp("version_updated_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version_createdAt: timestamp("version_created_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version__status:
+      enum__media_v_version_status("version__status").default("draft"),
+    version_url: varchar("version_url"),
+    version_thumbnailURL: varchar("version_thumbnail_u_r_l"),
+    version_filename: varchar("version_filename"),
+    version_mimeType: varchar("version_mime_type"),
+    version_filesize: numeric("version_filesize", { mode: "number" }),
+    version_width: numeric("version_width", { mode: "number" }),
+    version_height: numeric("version_height", { mode: "number" }),
+    version_focalX: numeric("version_focal_x", { mode: "number" }),
+    version_focalY: numeric("version_focal_y", { mode: "number" }),
+    createdAt: timestamp("created_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp("updated_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    })
+      .defaultNow()
+      .notNull(),
+    snapshot: boolean("snapshot"),
+    publishedLocale: enum__media_v_published_locale("published_locale"),
+    latest: boolean("latest"),
+  },
+  (columns) => [
+    index("_media_v_parent_idx").on(columns.parent),
+    index("_media_v_version_version_stable_key_idx").on(
+      columns.version_stableKey,
+    ),
+    index("_media_v_version_version_owner_idx").on(columns.version_owner),
+    index("_media_v_version_version_verified_by_idx").on(
+      columns.version_verifiedBy,
+    ),
+    index("_media_v_version_version_updated_at_idx").on(
+      columns.version_updatedAt,
+    ),
+    index("_media_v_version_version_created_at_idx").on(
+      columns.version_createdAt,
+    ),
+    index("_media_v_version_version__status_idx").on(columns.version__status),
+    index("_media_v_version_version_filename_idx").on(columns.version_filename),
+    index("_media_v_created_at_idx").on(columns.createdAt),
+    index("_media_v_updated_at_idx").on(columns.updatedAt),
+    index("_media_v_snapshot_idx").on(columns.snapshot),
+    index("_media_v_published_locale_idx").on(columns.publishedLocale),
+    index("_media_v_latest_idx").on(columns.latest),
+  ],
+);
+
+export const _media_v_locales = pgTable(
+  "_media_v_locales",
+  {
+    version_alt: varchar("version_alt"),
+    version_caption: varchar("version_caption"),
+    id: serial("id").primaryKey(),
+    _locale: enum__locales("_locale").notNull(),
+    _parentID: integer("_parent_id").notNull(),
+  },
+  (columns) => [
+    uniqueIndex("_media_v_locales_locale_parent_id_unique").on(
+      columns._locale,
+      columns._parentID,
+    ),
+    foreignKey({
+      columns: [columns["_parentID"]],
+      foreignColumns: [_media_v.id],
+      name: "_media_v_locales_parent_id_fk",
     }).onDelete("cascade"),
   ],
 );
@@ -2733,6 +2987,41 @@ export const site_settings = pgTable(
     verifiedContactStatus: enum_site_settings_verified_contact_status(
       "verified_contact_status",
     ).default("pending"),
+    isMock: boolean("is_mock").default(true),
+    approvedForPreview: boolean("approved_for_preview").default(false),
+    previewLabel: varchar("preview_label"),
+    publicationTarget:
+      enum_site_settings_publication_target("publication_target").default(
+        "preview",
+      ),
+    sourceReference: varchar("source_reference"),
+    owner: integer("owner_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    verifiedAt: timestamp("verified_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    verifiedBy: integer("verified_by_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    expiresAt: timestamp("expires_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    tamilReviewStatus: enum_site_settings_tamil_review_status(
+      "tamil_review_status",
+    ).default("pending"),
+    legalReviewStatus: enum_site_settings_legal_review_status(
+      "legal_review_status",
+    ).default("pending"),
+    publisherApproval:
+      enum_site_settings_publisher_approval("publisher_approval").default(
+        "pending",
+      ),
+    approvalNotes: varchar("approval_notes"),
     _status: enum_site_settings_status("_status").default("draft"),
     updatedAt: timestamp("updated_at", {
       mode: "string",
@@ -2745,7 +3034,11 @@ export const site_settings = pgTable(
       precision: 3,
     }),
   },
-  (columns) => [index("site_settings__status_idx").on(columns._status)],
+  (columns) => [
+    index("site_settings_owner_idx").on(columns.owner),
+    index("site_settings_verified_by_idx").on(columns.verifiedBy),
+    index("site_settings__status_idx").on(columns._status),
+  ],
 );
 
 export const site_settings_locales = pgTable(
@@ -2785,6 +3078,46 @@ export const _site_settings_v = pgTable(
       enum__site_settings_v_version_verified_contact_status(
         "version_verified_contact_status",
       ).default("pending"),
+    version_isMock: boolean("version_is_mock").default(true),
+    version_approvedForPreview: boolean("version_approved_for_preview").default(
+      false,
+    ),
+    version_previewLabel: varchar("version_preview_label"),
+    version_publicationTarget: enum__site_settings_v_version_publication_target(
+      "version_publication_target",
+    ).default("preview"),
+    version_sourceReference: varchar("version_source_reference"),
+    version_owner: integer("version_owner_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    version_verifiedAt: timestamp("version_verified_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version_verifiedBy: integer("version_verified_by_id").references(
+      () => users.id,
+      {
+        onDelete: "set null",
+      },
+    ),
+    version_expiresAt: timestamp("version_expires_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version_tamilReviewStatus:
+      enum__site_settings_v_version_tamil_review_status(
+        "version_tamil_review_status",
+      ).default("pending"),
+    version_legalReviewStatus:
+      enum__site_settings_v_version_legal_review_status(
+        "version_legal_review_status",
+      ).default("pending"),
+    version_publisherApproval: enum__site_settings_v_version_publisher_approval(
+      "version_publisher_approval",
+    ).default("pending"),
+    version_approvalNotes: varchar("version_approval_notes"),
     version__status:
       enum__site_settings_v_version_status("version__status").default("draft"),
     version_updatedAt: timestamp("version_updated_at", {
@@ -2816,6 +3149,12 @@ export const _site_settings_v = pgTable(
     latest: boolean("latest"),
   },
   (columns) => [
+    index("_site_settings_v_version_version_owner_idx").on(
+      columns.version_owner,
+    ),
+    index("_site_settings_v_version_version_verified_by_idx").on(
+      columns.version_verifiedBy,
+    ),
     index("_site_settings_v_version_version__status_idx").on(
       columns.version__status,
     ),
@@ -2979,6 +3318,41 @@ export const navigation = pgTable(
   "navigation",
   {
     id: serial("id").primaryKey(),
+    isMock: boolean("is_mock").default(true),
+    approvedForPreview: boolean("approved_for_preview").default(false),
+    previewLabel: varchar("preview_label"),
+    publicationTarget:
+      enum_navigation_publication_target("publication_target").default(
+        "preview",
+      ),
+    sourceReference: varchar("source_reference"),
+    owner: integer("owner_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    verifiedAt: timestamp("verified_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    verifiedBy: integer("verified_by_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    expiresAt: timestamp("expires_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    tamilReviewStatus: enum_navigation_tamil_review_status(
+      "tamil_review_status",
+    ).default("pending"),
+    legalReviewStatus: enum_navigation_legal_review_status(
+      "legal_review_status",
+    ).default("pending"),
+    publisherApproval:
+      enum_navigation_publisher_approval("publisher_approval").default(
+        "pending",
+      ),
+    approvalNotes: varchar("approval_notes"),
     _status: enum_navigation_status("_status").default("draft"),
     updatedAt: timestamp("updated_at", {
       mode: "string",
@@ -2991,7 +3365,11 @@ export const navigation = pgTable(
       precision: 3,
     }),
   },
-  (columns) => [index("navigation__status_idx").on(columns._status)],
+  (columns) => [
+    index("navigation_owner_idx").on(columns.owner),
+    index("navigation_verified_by_idx").on(columns.verifiedBy),
+    index("navigation__status_idx").on(columns._status),
+  ],
 );
 
 export const _navigation_v_version_primary_items = pgTable(
@@ -3124,6 +3502,44 @@ export const _navigation_v = pgTable(
   "_navigation_v",
   {
     id: serial("id").primaryKey(),
+    version_isMock: boolean("version_is_mock").default(true),
+    version_approvedForPreview: boolean("version_approved_for_preview").default(
+      false,
+    ),
+    version_previewLabel: varchar("version_preview_label"),
+    version_publicationTarget: enum__navigation_v_version_publication_target(
+      "version_publication_target",
+    ).default("preview"),
+    version_sourceReference: varchar("version_source_reference"),
+    version_owner: integer("version_owner_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    version_verifiedAt: timestamp("version_verified_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version_verifiedBy: integer("version_verified_by_id").references(
+      () => users.id,
+      {
+        onDelete: "set null",
+      },
+    ),
+    version_expiresAt: timestamp("version_expires_at", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
+    version_tamilReviewStatus: enum__navigation_v_version_tamil_review_status(
+      "version_tamil_review_status",
+    ).default("pending"),
+    version_legalReviewStatus: enum__navigation_v_version_legal_review_status(
+      "version_legal_review_status",
+    ).default("pending"),
+    version_publisherApproval: enum__navigation_v_version_publisher_approval(
+      "version_publisher_approval",
+    ).default("pending"),
+    version_approvalNotes: varchar("version_approval_notes"),
     version__status:
       enum__navigation_v_version_status("version__status").default("draft"),
     version_updatedAt: timestamp("version_updated_at", {
@@ -3155,6 +3571,10 @@ export const _navigation_v = pgTable(
     latest: boolean("latest"),
   },
   (columns) => [
+    index("_navigation_v_version_version_owner_idx").on(columns.version_owner),
+    index("_navigation_v_version_version_verified_by_idx").on(
+      columns.version_verifiedBy,
+    ),
     index("_navigation_v_version_version__status_idx").on(
       columns.version__status,
     ),
@@ -3204,7 +3624,42 @@ export const relations_media = relations(media, ({ one, many }) => ({
     references: [users.id],
     relationName: "owner",
   }),
+  verifiedBy: one(users, {
+    fields: [media.verifiedBy],
+    references: [users.id],
+    relationName: "verifiedBy",
+  }),
   _locales: many(media_locales, {
+    relationName: "_locales",
+  }),
+}));
+export const relations__media_v_locales = relations(
+  _media_v_locales,
+  ({ one }) => ({
+    _parentID: one(_media_v, {
+      fields: [_media_v_locales._parentID],
+      references: [_media_v.id],
+      relationName: "_locales",
+    }),
+  }),
+);
+export const relations__media_v = relations(_media_v, ({ one, many }) => ({
+  parent: one(media, {
+    fields: [_media_v.parent],
+    references: [media.id],
+    relationName: "parent",
+  }),
+  version_owner: one(users, {
+    fields: [_media_v.version_owner],
+    references: [users.id],
+    relationName: "version_owner",
+  }),
+  version_verifiedBy: one(users, {
+    fields: [_media_v.version_verifiedBy],
+    references: [users.id],
+    relationName: "version_verifiedBy",
+  }),
+  _locales: many(_media_v_locales, {
     relationName: "_locales",
   }),
 }));
@@ -3733,11 +4188,24 @@ export const relations_site_settings_locales = relations(
     }),
   }),
 );
-export const relations_site_settings = relations(site_settings, ({ many }) => ({
-  _locales: many(site_settings_locales, {
-    relationName: "_locales",
+export const relations_site_settings = relations(
+  site_settings,
+  ({ one, many }) => ({
+    owner: one(users, {
+      fields: [site_settings.owner],
+      references: [users.id],
+      relationName: "owner",
+    }),
+    verifiedBy: one(users, {
+      fields: [site_settings.verifiedBy],
+      references: [users.id],
+      relationName: "verifiedBy",
+    }),
+    _locales: many(site_settings_locales, {
+      relationName: "_locales",
+    }),
   }),
-}));
+);
 export const relations__site_settings_v_locales = relations(
   _site_settings_v_locales,
   ({ one }) => ({
@@ -3750,7 +4218,17 @@ export const relations__site_settings_v_locales = relations(
 );
 export const relations__site_settings_v = relations(
   _site_settings_v,
-  ({ many }) => ({
+  ({ one, many }) => ({
+    version_owner: one(users, {
+      fields: [_site_settings_v.version_owner],
+      references: [users.id],
+      relationName: "version_owner",
+    }),
+    version_verifiedBy: one(users, {
+      fields: [_site_settings_v.version_verifiedBy],
+      references: [users.id],
+      relationName: "version_verifiedBy",
+    }),
     _locales: many(_site_settings_v_locales, {
       relationName: "_locales",
     }),
@@ -3825,7 +4303,7 @@ export const relations_navigation_footer_items = relations(
     }),
   }),
 );
-export const relations_navigation = relations(navigation, ({ many }) => ({
+export const relations_navigation = relations(navigation, ({ one, many }) => ({
   primaryItems: many(navigation_primary_items, {
     relationName: "primaryItems",
   }),
@@ -3834,6 +4312,16 @@ export const relations_navigation = relations(navigation, ({ many }) => ({
   }),
   footerItems: many(navigation_footer_items, {
     relationName: "footerItems",
+  }),
+  owner: one(users, {
+    fields: [navigation.owner],
+    references: [users.id],
+    relationName: "owner",
+  }),
+  verifiedBy: one(users, {
+    fields: [navigation.verifiedBy],
+    references: [users.id],
+    relationName: "verifiedBy",
   }),
 }));
 export const relations__navigation_v_version_primary_items_locales = relations(
@@ -3905,24 +4393,47 @@ export const relations__navigation_v_version_footer_items = relations(
     }),
   }),
 );
-export const relations__navigation_v = relations(_navigation_v, ({ many }) => ({
-  version_primaryItems: many(_navigation_v_version_primary_items, {
-    relationName: "version_primaryItems",
+export const relations__navigation_v = relations(
+  _navigation_v,
+  ({ one, many }) => ({
+    version_primaryItems: many(_navigation_v_version_primary_items, {
+      relationName: "version_primaryItems",
+    }),
+    version_helpItems: many(_navigation_v_version_help_items, {
+      relationName: "version_helpItems",
+    }),
+    version_footerItems: many(_navigation_v_version_footer_items, {
+      relationName: "version_footerItems",
+    }),
+    version_owner: one(users, {
+      fields: [_navigation_v.version_owner],
+      references: [users.id],
+      relationName: "version_owner",
+    }),
+    version_verifiedBy: one(users, {
+      fields: [_navigation_v.version_verifiedBy],
+      references: [users.id],
+      relationName: "version_verifiedBy",
+    }),
   }),
-  version_helpItems: many(_navigation_v_version_help_items, {
-    relationName: "version_helpItems",
-  }),
-  version_footerItems: many(_navigation_v_version_footer_items, {
-    relationName: "version_footerItems",
-  }),
-}));
+);
 
 type DatabaseSchema = {
   enum__locales: typeof enum__locales;
   enum_users_roles: typeof enum_users_roles;
-  enum_media_publication_target: typeof enum_media_publication_target;
-  enum_media_publisher_approval: typeof enum_media_publisher_approval;
   enum_media_rights_status: typeof enum_media_rights_status;
+  enum_media_publication_target: typeof enum_media_publication_target;
+  enum_media_tamil_review_status: typeof enum_media_tamil_review_status;
+  enum_media_legal_review_status: typeof enum_media_legal_review_status;
+  enum_media_publisher_approval: typeof enum_media_publisher_approval;
+  enum_media_status: typeof enum_media_status;
+  enum__media_v_version_rights_status: typeof enum__media_v_version_rights_status;
+  enum__media_v_version_publication_target: typeof enum__media_v_version_publication_target;
+  enum__media_v_version_tamil_review_status: typeof enum__media_v_version_tamil_review_status;
+  enum__media_v_version_legal_review_status: typeof enum__media_v_version_legal_review_status;
+  enum__media_v_version_publisher_approval: typeof enum__media_v_version_publisher_approval;
+  enum__media_v_version_status: typeof enum__media_v_version_status;
+  enum__media_v_published_locale: typeof enum__media_v_published_locale;
   enum_pages_slug: typeof enum_pages_slug;
   enum_pages_content_classification: typeof enum_pages_content_classification;
   enum_pages_publication_target: typeof enum_pages_publication_target;
@@ -4024,18 +4535,34 @@ type DatabaseSchema = {
   enum__legal_documents_v_published_locale: typeof enum__legal_documents_v_published_locale;
   enum_site_settings_default_locale: typeof enum_site_settings_default_locale;
   enum_site_settings_verified_contact_status: typeof enum_site_settings_verified_contact_status;
+  enum_site_settings_publication_target: typeof enum_site_settings_publication_target;
+  enum_site_settings_tamil_review_status: typeof enum_site_settings_tamil_review_status;
+  enum_site_settings_legal_review_status: typeof enum_site_settings_legal_review_status;
+  enum_site_settings_publisher_approval: typeof enum_site_settings_publisher_approval;
   enum_site_settings_status: typeof enum_site_settings_status;
   enum__site_settings_v_version_default_locale: typeof enum__site_settings_v_version_default_locale;
   enum__site_settings_v_version_verified_contact_status: typeof enum__site_settings_v_version_verified_contact_status;
+  enum__site_settings_v_version_publication_target: typeof enum__site_settings_v_version_publication_target;
+  enum__site_settings_v_version_tamil_review_status: typeof enum__site_settings_v_version_tamil_review_status;
+  enum__site_settings_v_version_legal_review_status: typeof enum__site_settings_v_version_legal_review_status;
+  enum__site_settings_v_version_publisher_approval: typeof enum__site_settings_v_version_publisher_approval;
   enum__site_settings_v_version_status: typeof enum__site_settings_v_version_status;
   enum__site_settings_v_published_locale: typeof enum__site_settings_v_published_locale;
   enum_navigation_primary_items_route_key: typeof enum_navigation_primary_items_route_key;
   enum_navigation_help_items_route_key: typeof enum_navigation_help_items_route_key;
   enum_navigation_footer_items_route_key: typeof enum_navigation_footer_items_route_key;
+  enum_navigation_publication_target: typeof enum_navigation_publication_target;
+  enum_navigation_tamil_review_status: typeof enum_navigation_tamil_review_status;
+  enum_navigation_legal_review_status: typeof enum_navigation_legal_review_status;
+  enum_navigation_publisher_approval: typeof enum_navigation_publisher_approval;
   enum_navigation_status: typeof enum_navigation_status;
   enum__navigation_v_version_primary_items_route_key: typeof enum__navigation_v_version_primary_items_route_key;
   enum__navigation_v_version_help_items_route_key: typeof enum__navigation_v_version_help_items_route_key;
   enum__navigation_v_version_footer_items_route_key: typeof enum__navigation_v_version_footer_items_route_key;
+  enum__navigation_v_version_publication_target: typeof enum__navigation_v_version_publication_target;
+  enum__navigation_v_version_tamil_review_status: typeof enum__navigation_v_version_tamil_review_status;
+  enum__navigation_v_version_legal_review_status: typeof enum__navigation_v_version_legal_review_status;
+  enum__navigation_v_version_publisher_approval: typeof enum__navigation_v_version_publisher_approval;
   enum__navigation_v_version_status: typeof enum__navigation_v_version_status;
   enum__navigation_v_published_locale: typeof enum__navigation_v_published_locale;
   users_roles: typeof users_roles;
@@ -4043,6 +4570,8 @@ type DatabaseSchema = {
   users: typeof users;
   media: typeof media;
   media_locales: typeof media_locales;
+  _media_v: typeof _media_v;
+  _media_v_locales: typeof _media_v_locales;
   pages: typeof pages;
   pages_locales: typeof pages_locales;
   _pages_v: typeof _pages_v;
@@ -4101,6 +4630,8 @@ type DatabaseSchema = {
   relations_users: typeof relations_users;
   relations_media_locales: typeof relations_media_locales;
   relations_media: typeof relations_media;
+  relations__media_v_locales: typeof relations__media_v_locales;
+  relations__media_v: typeof relations__media_v;
   relations_pages_locales: typeof relations_pages_locales;
   relations_pages: typeof relations_pages;
   relations__pages_v_locales: typeof relations__pages_v_locales;

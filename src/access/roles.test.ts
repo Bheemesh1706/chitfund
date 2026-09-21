@@ -7,6 +7,7 @@ import { Plans } from '@/collections/plans'
 import { Groups } from '@/collections/groups'
 import { Branches } from '@/collections/branches'
 import { Faqs } from '@/collections/faqs'
+import { Media } from '@/collections/media'
 import { Navigation } from '@/globals/navigation'
 import { SiteSettings } from '@/globals/site-settings'
 
@@ -41,11 +42,14 @@ describe('role predicates', () => {
 
   it('keeps every collection edit and deletion boundary least-privilege', () => {
     const access = (rule: typeof contentWrite, roles: string[]) => rule({ req: { user: { roles } } } as never)
-    for (const collection of [Pages, Plans, Groups, Branches, Faqs]) {
+    for (const collection of [Pages, Plans, Groups, Branches, Faqs, Media]) {
       expect(access(collection.access?.update as typeof contentWrite, ['auction_editor'])).toBe(false)
       expect(access(collection.access?.delete as typeof contentDelete, ['content_editor'])).toBe(false)
       expect(access(collection.access?.delete as typeof contentDelete, ['reviewer_publisher'])).toBe(true)
     }
+    expect(access(Media.access?.create as typeof contentWrite, ['content_editor'])).toBe(true)
+    expect(access(Media.access?.delete as typeof contentDelete, ['content_editor'])).toBe(false)
+    expect((Media.access?.read as typeof authenticatedStaff)({ req: { user: null } } as never)).toBe(false)
     expect(access(Auctions.access?.update as typeof auctionWrite, ['legal_reviewer'])).toBe(false)
     expect(access(Auctions.access?.delete as typeof auctionDelete, ['auction_editor'])).toBe(false)
     expect(access(LegalDocuments.access?.update as typeof legalWrite, ['auction_editor'])).toBe(false)

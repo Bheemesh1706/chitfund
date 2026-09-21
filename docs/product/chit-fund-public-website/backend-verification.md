@@ -51,6 +51,14 @@ executable create/drop statements for the principal Payload tables and that
 the current collection, snapshot, generated schema and generated Payload types
 agree on the auction-status names.
 
+The generated `20260921_150428_reconcile_global_media_governance` migration
+and snapshot reconcile the later shared governance fields on Site Settings and
+Navigation, and add Media drafts/versions plus source, owner, verification,
+review and approval provenance. `pnpm exec payload generate:db-schema` and
+`pnpm payload generate:types` regenerated the checked-in schema and types from
+the same configuration; the migration contract test checks the resulting
+global/media identifiers in all three artifacts.
+
 Source reconciliation also verifies that the CMS's business auction field is
 `auctionStatus` while Payload's draft field remains `_status`. The migration,
 JSON snapshot, generated database schema, generated Payload types, fixtures and

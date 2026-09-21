@@ -28,7 +28,7 @@ describe('parseRuntimeEnv', () => {
   it('checks required production object storage only after core database and secret configuration is present', () => {
     expect(() => parseRuntimeEnv({
       APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', ENQUIRY_FINGERPRINT_SECRET: 'fingerprint-secret',
-      MOCK_SEED_ENABLED: 'false', PREVIEW_ENQUIRY_SINK_ENABLED: 'false', FIXTURE_PUBLIC_FALLBACK_ENABLED: 'false',
+      MOCK_SEED_ENABLED: 'false', PREVIEW_ENQUIRY_SINK_ENABLED: 'false',
     })).toThrow('OBJECT_STORAGE_BUCKET')
   })
 })

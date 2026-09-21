@@ -9,7 +9,7 @@ import { env } from './env'
 type PublicReaders = { content: ContentReader; plans: PlanReader; auctions: AuctionReader; support: SupportReader }
 type Document = Record<string, unknown>
 
-const approvedProduction = { and: [{ _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }, { publicationTarget: { equals: 'production' } }] }
+const approvedProduction = { and: [{ _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }, { publicationTarget: { equals: 'production' } }, { isMock: { not_equals: true } }] }
 const approvedPreview = { and: [{ publicationTarget: { equals: 'preview' } }, { isMock: { equals: true } }, { approvedForPreview: { equals: true } }] }
 
 /**
