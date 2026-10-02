@@ -4,7 +4,7 @@ import { encryptEnquiryPayload, type EnquiryEncryption } from './enquiry-crypto'
 import { MemoryPreviewRateLimiter } from './rate-limit'
 
 export type EnquiryInput = Record<string, unknown>
-export type ValidEnquiry = { name: string; contactPreference: 'phone' | 'whatsapp'; contactNumber: string; preferredLanguage: 'en' | 'ta'; purpose: 'general' | 'plan-details' | 'auction-information'; budget?: string; locality?: string; message?: string; planId?: string; consent: true; consentVersion: string }
+export type ValidEnquiry = { name: string; contactPreference: 'phone' | 'whatsapp'; contactNumber: string; preferredLanguage: 'en' | 'ta'; purpose: 'general' | 'plan-details' | 'auction-information' | 'other'; budget?: string; locality?: string; message?: string; planId?: string; consent: true; consentVersion: string }
 export type EnquiryWriter = { create(data: { reference: string; encryptedPayload: string; encryptionKeyId: string; planStableKey?: string; consentAt: string; mode: 'preview'; spamDisposition: 'accepted'; requestFingerprint: string; idempotencyKey: string }): Promise<void> }
 /** The public request carries a stable key, never a Payload database ID. */
 export type PlanLookup = { findPublishedSamplePlan(stableKey: string): Promise<{ stableKey: string } | undefined> }
@@ -25,7 +25,7 @@ export function validatePreviewEnquiry(input: EnquiryInput): Validation {
   if (!contactPreference) errors.contactPreference = 'contactPreference'
   const preferredLanguage = enumValue(input.preferredLanguage, ['en', 'ta'] as const)
   if (!preferredLanguage) errors.preferredLanguage = 'preferredLanguage'
-  const purpose = enumValue(input.purpose, ['general', 'plan-details', 'auction-information'] as const)
+  const purpose = enumValue(input.purpose, ['general', 'plan-details', 'auction-information', 'other'] as const)
   if (!purpose) errors.purpose = 'purpose'
   const budget = optionalText(input.budget, 120); if (budget === null) errors.budget = 'budget'
   const locality = optionalText(input.locality, 120); if (locality === null) errors.locality = 'locality'

@@ -9,7 +9,7 @@ export type EnquirySecretPayload = {
   contactPreference: 'phone' | 'whatsapp'
   contactNumber: string
   preferredLanguage: 'en' | 'ta'
-  purpose: 'general' | 'plan-details' | 'auction-information'
+  purpose: 'general' | 'plan-details' | 'auction-information' | 'other'
   budget?: string
   locality?: string
   message?: string
