@@ -469,17 +469,10 @@ export interface LegalDocument {
 export interface EnquirySink {
   id: number;
   reference: string;
-  name: string;
-  contactPreference: string;
-  contactNumber: string;
-  preferredLanguage: string;
-  purpose: string;
-  budget?: string | null;
-  locality?: string | null;
-  message?: string | null;
+  encryptedPayload: string;
+  encryptionKeyId: string;
   planStableKey?: string | null;
   consentAt: string;
-  consentVersion: string;
   mode: string;
   spamDisposition: string;
   requestFingerprint: string;
@@ -881,17 +874,10 @@ export interface LegalDocumentsSelect<T extends boolean = true> {
  */
 export interface EnquirySinkSelect<T extends boolean = true> {
   reference?: T;
-  name?: T;
-  contactPreference?: T;
-  contactNumber?: T;
-  preferredLanguage?: T;
-  purpose?: T;
-  budget?: T;
-  locality?: T;
-  message?: T;
+  encryptedPayload?: T;
+  encryptionKeyId?: T;
   planStableKey?: T;
   consentAt?: T;
-  consentVersion?: T;
   mode?: T;
   spamDisposition?: T;
   requestFingerprint?: T;

@@ -1,5 +1,4 @@
 'use client'
 
-import { PageFrame } from '@/components/site/page-frame'
-import { RouteState } from '@/components/site/route-state'
-export default function Error() { return <PageFrame pageKey="home"><RouteState kind="error" locale="en" routeKey="home" /></PageFrame> }
+import { RouteRecoveryState } from '@/components/site/route-recovery-state'
+export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) { return <RouteRecoveryState kind="error" reset={reset} /> }

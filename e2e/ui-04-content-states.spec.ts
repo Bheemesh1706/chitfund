@@ -9,3 +9,12 @@ test('E2E-UI-04 reaches a Tamil approval-pending state without English regulated
   await expect(page.locator('body')).not.toContainText('[[PLACEHOLDER:')
   await expect(page.locator('body')).not.toContainText('Privacy notice')
 })
+
+test('E2E-UI-04 pins empty and unavailable recovery state regions without replacing the locale shell', async ({ page }) => {
+  await page.goto('/en/plans?goal=monthly-savings&comfort=flexible')
+  await expect(page.locator('[data-qa="screen-plans-state"]')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await page.goto('/ta/not-a-public-route')
+  await expect(page.locator('[data-qa="screen-not-found-state"]')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ta')
+})

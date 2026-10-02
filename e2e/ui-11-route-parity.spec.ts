@@ -19,13 +19,15 @@ test('E2E-UI-11 exposes the complete 32 route and locale preview matrix with dis
       titles.add(title)
     }
   }
-  expect(titles.size).toBe(routes.length)
+  expect(titles.size).toBe(routes.length * 2)
 })
 
 test('E2E-UI-11 has useful unknown-locale and unknown-path recovery', async ({ page }) => {
   await page.goto('/en/not-a-public-route')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
   await expect(page.getByText('Information is temporarily unavailable')).toBeVisible()
+  await page.goto('/ta/not-a-public-route')
+  await expect(page.getByRole('heading', { name: 'பக்கம் கிடைக்கவில்லை' })).toBeVisible()
   await page.goto('/not-a-locale')
   await expect(page.getByText('Not Found')).toBeVisible()
 })

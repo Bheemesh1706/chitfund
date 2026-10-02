@@ -1,5 +1,6 @@
 import * as migration_001_initial_public_site from './001_initial_public_site';
 import * as migration_20260921_150428_reconcile_global_media_governance from './20260921_150428_reconcile_global_media_governance';
+import * as migration_20260922_000000_encrypt_preview_enquiry_sink from './20260922_000000_encrypt_preview_enquiry_sink';
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: migration_20260921_150428_reconcile_global_media_governance.up,
     down: migration_20260921_150428_reconcile_global_media_governance.down,
     name: '20260921_150428_reconcile_global_media_governance'
+  },
+  {
+    up: migration_20260922_000000_encrypt_preview_enquiry_sink.up,
+    down: migration_20260922_000000_encrypt_preview_enquiry_sink.down,
+    name: '20260922_000000_encrypt_preview_enquiry_sink'
   },
 ];

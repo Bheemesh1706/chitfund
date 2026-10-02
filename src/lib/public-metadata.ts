@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { routePaths } from '@/components/site/site-routes'
 import type { PageRouteKey, PublicLocale } from '@/server/route-registry'
 
-const labels: Record<PageRouteKey, string> = {
+const labels: Record<PublicLocale, Record<PageRouteKey, string>> = {
+en: {
   home: 'Public information',
   about: 'About',
   'how-chits-work': 'How chits work',
@@ -19,6 +20,10 @@ const labels: Record<PageRouteKey, string> = {
   'legal-grievance': 'Grievance information',
   'legal-accessibility': 'Accessibility',
   'legal-regulatory-disclosures': 'Regulatory disclosures',
+},
+ta: {
+  home: 'பொது தகவல்', about: 'நிறுவனம்', 'how-chits-work': 'சிட் செயல்முறை', plans: 'மாதிரி திட்டங்கள்', 'why-us': 'ஏன் எங்களுடன் பேச வேண்டும்', auctions: 'ஏல அறிவிப்புகள்', 'auctions-current': 'தற்போதைய ஏல அறிவிப்புகள்', 'auctions-upcoming': 'வரவிருக்கும் ஏல அறிவிப்புகள்', branch: 'கிளை தகவல்', faqs: 'அடிக்கடி கேட்கப்படும் கேள்விகள்', contact: 'முன்னோட்ட விசாரணை', 'legal-privacy': 'தனியுரிமை அறிவிப்பு', 'legal-terms': 'விதிமுறைகள்', 'legal-grievance': 'குறைதீர் தகவல்', 'legal-accessibility': 'அணுகல்தன்மை', 'legal-regulatory-disclosures': 'ஒழுங்குமுறை வெளிப்படுத்தல்கள்',
+},
 }
 
 function publicPath(locale: PublicLocale, routeKey: PageRouteKey) {
@@ -27,10 +32,12 @@ function publicPath(locale: PublicLocale, routeKey: PageRouteKey) {
 
 /** Preview-only metadata. Production publication and origin remain release gates. */
 export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey): Metadata {
-  const title = `${labels[routeKey]} | Sri Karumari Amman Chit Funds`
+  const label = labels[locale][routeKey]
+  const identity = locale === 'ta' ? 'ஸ்ரீ கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Karumari Amman Chit Funds'
+  const title = `${label} | ${identity}`
   return {
     title,
-    description: `Preview: ${labels[routeKey].toLowerCase()} for Sri Karumari Amman Chit Funds. Verify information before publication.`,
+    description: locale === 'ta' ? `முன்னோட்டம்: ${label}. வெளியீட்டிற்கு முன் தகவலைச் சரிபார்க்கவும்.` : `Preview: ${label.toLowerCase()} for Sri Karumari Amman Chit Funds. Verify information before publication.`,
     robots: { index: false, follow: false },
     alternates: {
       canonical: publicPath(locale, routeKey),
@@ -38,7 +45,7 @@ export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey)
     },
     openGraph: {
       title,
-      description: 'Preview content only — verify information before publication.',
+      description: locale === 'ta' ? 'முன்னோட்ட உள்ளடக்கம் மட்டும் — வெளியீட்டிற்கு முன் சரிபார்க்கவும்.' : 'Preview content only — verify information before publication.',
       images: [{ url: '/brand/sri-karumari-amman-logo-preview.jpeg', width: 256, height: 256, alt: 'Sri Karumari Amman Chit Funds identity logo' }],
     },
     icons: { icon: '/brand/sri-karumari-amman-logo-preview.jpeg' },
