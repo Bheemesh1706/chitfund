@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { PageFrame } from '@/components/site/page-frame'
 import { RouteState } from '@/components/site/route-state'
+import { AuctionRecovery } from '@/components/site/preview-state-harness'
 import { routeHref } from '@/components/site/site-routes'
 import { publicPageMetadata } from '@/lib/public-metadata'
 import { isPublicLocale, type PublicLocale } from '@/server/route-registry'
@@ -24,6 +25,6 @@ export default async function AuctionsOverviewPage({ params }: { params: Promise
 
 function AuctionOverview({ locale, result }: { locale: PublicLocale; result: AuctionResult }) {
   if (locale === 'ta') return <PageFrame pageKey="auctions" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="auctions" /></PageFrame>
-  if (result.availability === 'unavailable') return <PageFrame pageKey="auctions" state="unavailable"><RouteState kind="unavailable" locale={locale} routeKey="auctions" /></PageFrame>
+  if (result.availability === 'unavailable') return <PageFrame pageKey="auctions" state="unavailable"><RouteState kind="unavailable" locale={locale} routeKey="auctions"><AuctionRecovery locale={locale} /></RouteState></PageFrame>
   return <PageFrame pageKey="auctions"><p className="sample-label">Sample content — preview only</p><h1>Auction notices</h1><p className="page-lead">View current and upcoming sample notices separately. No detail is a public commitment.</p><p className="empty-note" data-qa="auction-overview-count">{result.total ? `${result.total} sample notices are currently available for review.` : 'No sample auction notices are available right now.'}</p><div className="card-grid"><Link className="info-card" href={routeHref(locale, 'auctions-current')}><h2>Current notices</h2><p>View current status and corrections.</p></Link><Link className="info-card" href={routeHref(locale, 'auctions-upcoming')}><h2>Upcoming notices</h2><p>View sample schedules.</p></Link></div></PageFrame>
 }
