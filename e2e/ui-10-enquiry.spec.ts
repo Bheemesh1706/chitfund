@@ -10,6 +10,20 @@ async function fillValidForm(page: import('@playwright/test').Page) {
   await page.getByRole('checkbox').check()
 }
 
+test('E2E-UI-10 preserves Other purpose in the enquiry request', async ({ page }) => {
+  let requestBody: { purpose?: string } | undefined
+  await page.route('**/api/enquiries', async (route) => {
+    requestBody = route.request().postDataJSON() as { purpose?: string }
+    await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ reference: 'PV-E2E-OTHER', mode: 'preview-sink' }) })
+  })
+  await page.goto('/en/contact')
+  await fillValidForm(page)
+  await page.getByLabel('Purpose').selectOption('other')
+  await page.getByRole('button', { name: 'Save preview enquiry' }).click()
+  await expect(page.locator('[data-qa="enquiry-success"]')).toBeVisible()
+  expect(requestBody?.purpose).toBe('other')
+})
+
 test('E2E-UI-10 starts required choices unselected, localizes Tamil, and reveals optional details progressively', async ({ page }) => {
   await page.goto('/en/contact')
   await expect(page.getByLabel('Contact preference')).toHaveValue('')

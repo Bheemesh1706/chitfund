@@ -31,9 +31,7 @@ export function EnquiryForm({ locale, plan }: { locale: PublicLocale; plan?: { i
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (pending) return; setPending(true); setErrors({}); setNotice(null)
     const requestId = crypto.randomUUID()
-    // Existing API intentionally has no dedicated `other` enum. The UI records it
-    // in the established general-purpose bucket without changing the public DTO.
-    const apiValues = { ...values, contactPreference: values.contactPreference || undefined, purpose: values.purpose === 'other' ? 'general' : values.purpose || undefined }
+    const apiValues = { ...values, contactPreference: values.contactPreference || undefined, purpose: values.purpose || undefined }
     try {
       const response = await fetch('/api/enquiries', { method: 'POST', headers: { 'content-type': 'application/json', 'idempotency-key': requestId }, body: JSON.stringify({ ...apiValues, ...(plan ? { planId: plan.stableKey } : {}), consentVersion: 'preview-v1', submittedAt: formStartedAt.current ?? Date.now(), website: '' }) })
       const body = await response.json().catch(() => ({})) as { reference?: string; errors?: Record<string, string> }
