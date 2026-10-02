@@ -13,8 +13,10 @@ function service(overrides: Partial<Parameters<typeof createPreviewEnquiryServic
 describe('preview enquiries', () => {
   it('normalizes and validates its small allowed input shape', () => {
     expect(validatePreviewEnquiry(input).value?.contactNumber).toBe('+919876543210')
+    expect(validatePreviewEnquiry({ ...input, purpose: 'other' }).value?.purpose).toBe('other')
     expect(validatePreviewEnquiry({ ...input, name: ' ' }).errors.name).toBe('name')
     expect(validatePreviewEnquiry({ ...input, preferredLanguage: 'xx' }).errors.preferredLanguage).toBe('preferredLanguage')
+    expect(validatePreviewEnquiry({ ...input, purpose: 'unknown' }).errors.purpose).toBe('purpose')
   })
   it('writes only a preview record and deduplicates retries', async () => {
     const { subject, writes } = service()
@@ -27,6 +29,13 @@ describe('preview enquiries', () => {
     expect(JSON.stringify(stored)).not.toContain('+919876543210')
     expect(JSON.stringify(stored)).not.toContain('203.0.113.1')
     expect(decryptEnquiryPayload(stored.encryptedPayload, stored.encryptionKeyId, { key: 'q9F1WW6JTIia6NSWBNIXjBeOqzai4lCFxYR0dH5l8S4=', keyId: 'preview-test-v1' })).toMatchObject({ name: 'Meena Kumar', contactNumber: '+919876543210' })
+  })
+  it('retains an allowed other purpose inside the encrypted preview payload', async () => {
+    const { subject, writes } = service()
+    expect(await subject.submit({ ...input, purpose: 'other' }, { clientIdentity: '203.0.113.5', requestId: uuid, submittedAt: 0 })).toMatchObject({ status: 201 })
+    const stored = writes[0] as { encryptedPayload: string; encryptionKeyId: string }
+    expect(JSON.stringify(stored)).not.toContain('"other"')
+    expect(decryptEnquiryPayload(stored.encryptedPayload, stored.encryptionKeyId, { key: 'q9F1WW6JTIia6NSWBNIXjBeOqzai4lCFxYR0dH5l8S4=', keyId: 'preview-test-v1' })).toMatchObject({ purpose: 'other' })
   })
   it('accepts a genuine interaction after the dwell threshold, rejects a rapid bot, and still deduplicates a retry', async () => {
     const { subject, writes } = service()
