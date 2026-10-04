@@ -33,11 +33,11 @@ function publicPath(locale: PublicLocale, routeKey: PageRouteKey) {
 /** Preview-only metadata. Production publication and origin remain release gates. */
 export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey): Metadata {
   const label = labels[locale][routeKey]
-  const identity = locale === 'ta' ? 'ஸ்ரீ கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Karumari Amman Chit Funds'
+  const identity = locale === 'ta' ? 'ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Devi Karumari Amman Chit Funds'
   const title = `${label} | ${identity}`
   return {
     title,
-    description: locale === 'ta' ? `முன்னோட்டம்: ${label}. வெளியீட்டிற்கு முன் தகவலைச் சரிபார்க்கவும்.` : `Preview: ${label.toLowerCase()} for Sri Karumari Amman Chit Funds. Verify information before publication.`,
+    description: locale === 'ta' ? `முன்னோட்டம்: ${label}. வெளியீட்டிற்கு முன் தகவலைச் சரிபார்க்கவும்.` : `Preview: ${label.toLowerCase()} for Sri Devi Karumari Amman Chit Funds. Verify information before publication.`,
     robots: { index: false, follow: false },
     alternates: {
       canonical: publicPath(locale, routeKey),
@@ -46,7 +46,7 @@ export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey)
     openGraph: {
       title,
       description: locale === 'ta' ? 'முன்னோட்ட உள்ளடக்கம் மட்டும் — வெளியீட்டிற்கு முன் சரிபார்க்கவும்.' : 'Preview content only — verify information before publication.',
-      images: [{ url: '/brand/sri-karumari-amman-logo-preview.jpeg', width: 256, height: 256, alt: 'Sri Karumari Amman Chit Funds identity logo' }],
+      images: [{ url: '/brand/sri-karumari-amman-logo-preview.jpeg', width: 256, height: 256, alt: 'Sri Devi Karumari Amman Chit Funds identity logo' }],
     },
     icons: { icon: '/brand/sri-karumari-amman-logo-preview.jpeg' },
   }

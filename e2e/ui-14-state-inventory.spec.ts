@@ -62,7 +62,7 @@ test('E2E-UI-14 uses the locale error boundary reset callback and keeps home rec
   await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Go to home' })).toHaveAttribute('href', '/en')
   await page.getByRole('button', { name: 'Retry' }).click()
-  await expect(page.getByRole('heading', { name: 'Welcome to Sri Karumari Amman Chit Funds' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Welcome to Sri Devi Karumari Amman Chit Funds' })).toBeVisible()
 })
 
 test('E2E-UI-14 keeps staff review and enquiry-sink scenarios outside the public surface', async ({ page }) => {
