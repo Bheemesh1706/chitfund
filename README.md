@@ -1,6 +1,6 @@
-# Sri Karumari Amman Chit Funds website
+# Sri Devi Karumari Amman Chit Funds website
 
-Bilingual public website for Sri Karumari Amman Chit Funds Pvt Ltd, implemented with Next.js, Payload CMS, PostgreSQL and shadcn/ui.
+Bilingual public website for Sri Devi Karumari Amman Chit Funds Pvt Ltd, implemented with Next.js, Payload CMS, PostgreSQL and shadcn/ui.
 
 ## Delivery status
 

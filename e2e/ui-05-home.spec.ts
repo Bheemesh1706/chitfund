@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('E2E-UI-05 home puts education before sample plan and auction previews', async ({ page }) => {
   await page.goto('/en')
-  await expect(page.getByRole('heading', { name: 'Welcome to Sri Karumari Amman Chit Funds' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Welcome to Sri Devi Karumari Amman Chit Funds' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'How chits work' })).toHaveAttribute('href', '/en/how-chits-work')
   await expect(page.getByText('Sample content — preview only').first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Sample plan categories' })).toBeVisible()

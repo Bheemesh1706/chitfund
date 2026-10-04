@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isPublicLocale(locale)) return {}
   const shell = await readShell(locale)
-  const base = locale === 'ta' ? 'ஸ்ரீ கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Karumari Amman Chit Funds'
+  const base = locale === 'ta' ? 'ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Devi Karumari Amman Chit Funds'
   return { title: shell?.seo.titleSuffix ? `${base} | ${shell.seo.titleSuffix}` : base, description: shell?.seo.description || 'Public information website preview.', robots: { index: false, follow: false } }
 }
 async function readShell(locale: PublicLocale): Promise<PublicSiteShell | undefined> {

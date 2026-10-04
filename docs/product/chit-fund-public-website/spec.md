@@ -1,6 +1,6 @@
 # Problem & Goal
 
-Build the first complete bilingual public website slice for Sri Karumari Amman Chit Funds, Thiruverkadu: a locally runnable, reviewable mock implementation of education, plan discovery, public auction information and enquiries with a governed CMS. Completion means all routes and workflows below work with safe sample content and documented acceptance evidence. Public launch remains gated on approved business/Tamil/legal content and operations readiness.
+Build the first complete bilingual public website slice for Sri Devi Karumari Amman Chit Funds, Thiruverkadu: a locally runnable, reviewable mock implementation of education, plan discovery, public auction information and enquiries with a governed CMS. Completion means all routes and workflows below work with safe sample content and documented acceptance evidence. Public launch remains gated on approved business/Tamil/legal content and operations readiness.
 
 Underlying problem: people currently lack one clear, local source to understand the service, assess supplied evidence, check public auction updates and request branch help. The aim is informed contact and dependable information, not online financial participation. The riskiest assumption is that the business can supply approved bilingual information and keep auction data current.
 
