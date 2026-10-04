@@ -57,11 +57,30 @@ describe('mock seed', () => {
     const adapter = createPayloadSeedAdapter(payload)
     await adapter.create('media', fixture.data, fixture.upload)
     await adapter.update('media', 'media-1', fixture.data, fixture.upload)
-    for (const call of calls) {
-      expect(call).toMatchObject({ collection: 'media', overrideAccess: true, file: { name: 'preview-media-fixture.png', mimetype: 'image/png', size: 70 } })
+    expect(calls).toHaveLength(4)
+    expect(calls.map((call) => call.locale)).toEqual(['en', 'ta', 'en', 'ta'])
+    const uploadCalls = calls.filter((call) => call.file)
+    expect(uploadCalls).toHaveLength(2)
+    for (const call of uploadCalls) {
+      expect(call).toMatchObject({ collection: 'media', context: { skipPublicRevalidation: true }, draft: true, locale: 'en', overrideAccess: true, file: { name: 'preview-media-fixture.png', mimetype: 'image/png', size: 70 } })
       const upload = call.file as { data: Buffer; size: number }
       expect(upload.data).toBeInstanceOf(Buffer)
       expect(upload.data.length).toBe(upload.size)
     }
+  })
+
+  it('writes localized array values one locale at a time', async () => {
+    const calls: Record<string, unknown>[] = []
+    const payload = {
+      async find() { return { docs: [] } },
+      async create(args: Record<string, unknown>) { calls.push(args); return { id: 'branch-1', stableKey: 'branch:thiruverkadu-preview' } },
+      async update(args: Record<string, unknown>) { calls.push(args); return { id: 'branch-1', stableKey: 'branch:thiruverkadu-preview' } },
+      async updateGlobal() {},
+    }
+    const fixture = createFixtures(referenceTime).find((item) => item.collection === 'branches')!
+    await createPayloadSeedAdapter(payload).create('branches', fixture.data)
+    expect(calls).toHaveLength(2)
+    expect(calls[0]).toMatchObject({ locale: 'en', data: { addressLines: [{ line: 'Sample address — verify before launch' }] } })
+    expect(calls[1]).toMatchObject({ locale: 'ta', data: { addressLines: [{ line: 'மாதிரி முகவரி — வெளியீட்டிற்கு முன் சரிபார்க்கவும்' }] } })
   })
 })

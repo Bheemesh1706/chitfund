@@ -26,4 +26,11 @@ describe('global public revalidation', () => {
     expect(paths).toEqual(['/en', '/ta'])
     expect(tags).toContain('site-shell')
   })
+
+  it('skips Next cache invalidation for controlled seed writes', async () => {
+    const calls: string[] = []
+    const hook = createPublicGlobalRevalidationHook({ revalidatePath: (path) => { calls.push(path) }, revalidateTag: (tag) => { calls.push(tag) } }, 'preview')
+    await hook({ doc: { isMock: true, publicationTarget: 'preview', approvedForPreview: true }, global: { slug: 'site-settings' }, req: { context: { skipPublicRevalidation: true } } })
+    expect(calls).toEqual([])
+  })
 })

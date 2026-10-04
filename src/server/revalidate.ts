@@ -40,5 +40,5 @@ export function resetRevalidationMemoryForTest() { completedKeys.clear() }
 
 export const nextRevalidationPort: RevalidationPort = {
   async revalidatePath(path) { const cache = await import('next/cache'); (cache.revalidatePath as (value: string) => void)(path) },
-  async revalidateTag(tag) { const cache = await import('next/cache'); (cache.revalidateTag as unknown as (value: string) => void)(tag) },
+  async revalidateTag(tag) { const cache = await import('next/cache'); (cache.revalidateTag as unknown as (value: string, profile: 'max') => void)(tag, 'max') },
 }
