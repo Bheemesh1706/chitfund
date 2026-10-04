@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises'
 import { describe, expect, it } from 'vitest'
 import { Auctions } from '@/collections/auctions'
 import { Media } from '@/collections/media'
-import { migrations } from './index'
+import { migrations } from '../migrations/index'
 
 describe('001 initial public site migration contract', () => {
   it('is the generated executable initial schema migration registered by Payload', async () => {
@@ -10,7 +10,7 @@ describe('001 initial public site migration contract', () => {
     expect(migration).toBeDefined()
     expect(typeof migration?.up).toBe('function')
     expect(typeof migration?.down).toBe('function')
-    const source = await readFile(new URL('./001_initial_public_site.ts', import.meta.url), 'utf8')
+    const source = await readFile(new URL('../migrations/001_initial_public_site.ts', import.meta.url), 'utf8')
     expect(source).toContain('CREATE TABLE "users"')
     expect(source).toContain('CREATE TABLE "pages"')
     expect(source).toContain('CREATE TABLE "plans"')
@@ -25,8 +25,8 @@ describe('001 initial public site migration contract', () => {
     expect(fieldNames).not.toContain('status')
 
     const [migration, snapshotSource, generatedSchema, payloadTypes] = await Promise.all([
-      readFile(new URL('./001_initial_public_site.ts', import.meta.url), 'utf8'),
-      readFile(new URL('./001_initial_public_site.json', import.meta.url), 'utf8'),
+      readFile(new URL('../migrations/001_initial_public_site.ts', import.meta.url), 'utf8'),
+      readFile(new URL('../migrations/001_initial_public_site.json', import.meta.url), 'utf8'),
       readFile(new URL('../payload-generated-schema.ts', import.meta.url), 'utf8'),
       readFile(new URL('../payload-types.ts', import.meta.url), 'utf8'),
     ])
@@ -44,8 +44,8 @@ describe('001 initial public site migration contract', () => {
     const migration = migrations.find((item) => item.name === '20260921_150428_reconcile_global_media_governance')
     expect(migration).toBeDefined()
     const [source, snapshotSource, generatedSchema, payloadTypes] = await Promise.all([
-      readFile(new URL('./20260921_150428_reconcile_global_media_governance.ts', import.meta.url), 'utf8'),
-      readFile(new URL('./20260921_150428_reconcile_global_media_governance.json', import.meta.url), 'utf8'),
+      readFile(new URL('../migrations/20260921_150428_reconcile_global_media_governance.ts', import.meta.url), 'utf8'),
+      readFile(new URL('../migrations/20260921_150428_reconcile_global_media_governance.json', import.meta.url), 'utf8'),
       readFile(new URL('../payload-generated-schema.ts', import.meta.url), 'utf8'),
       readFile(new URL('../payload-types.ts', import.meta.url), 'utf8'),
     ])
@@ -65,7 +65,7 @@ describe('001 initial public site migration contract', () => {
   it('registers the executable preview enquiry encryption migration', async () => {
     const migration = migrations.find((item) => item.name === '20260922_000000_encrypt_preview_enquiry_sink')
     expect(migration).toBeDefined()
-    const source = await readFile(new URL('./20260922_000000_encrypt_preview_enquiry_sink.ts', import.meta.url), 'utf8')
+    const source = await readFile(new URL('../migrations/20260922_000000_encrypt_preview_enquiry_sink.ts', import.meta.url), 'utf8')
     expect(source).toContain('"encrypted_payload"')
     expect(source).toContain('DROP COLUMN "contact_number"')
   })

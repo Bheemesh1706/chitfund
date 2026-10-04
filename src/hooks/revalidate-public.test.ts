@@ -15,4 +15,12 @@ describe('collection public revalidation', () => {
     await hook({ doc: { ...draft, updatedAt: '2026-09-20T00:01:00.000Z', approvedForPreview: false }, previousDoc: draft, collection: { slug: 'plans' }, req })
     expect(tags).toContain('plans')
   })
+
+  it('skips Next cache invalidation for controlled seed writes', async () => {
+    const calls: string[] = []
+    const hook = createPublicRevalidationHook({ revalidatePath: (path) => { calls.push(path) }, revalidateTag: (tag) => { calls.push(tag) } })
+    const doc = { id: 'seed-plan', isMock: true, publicationTarget: 'preview', approvedForPreview: true, _status: 'draft' }
+    await hook({ doc, collection: { slug: 'plans' }, req: { context: { skipPublicRevalidation: true } } })
+    expect(calls).toEqual([])
+  })
 })

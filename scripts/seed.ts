@@ -12,16 +12,24 @@ async function main() {
   const [{ default: config }, { getPayload }, { env }, { seedMockContent }] = await Promise.all([
     import(`${process.cwd()}/src/payload.config.ts`), import('payload'), import(`${process.cwd()}/src/server/env.ts`), import(`${process.cwd()}/src/seed/seed.ts`),
   ])
-  const result = await seedMockContent({
-    appEnv: env.appEnv,
-    mockSeedEnabled: env.mockSeedEnabled,
-    referenceTime: env.seedReferenceTime,
-    getAdapter: async () => {
-      const payload = await getPayload({ config })
-      return createPayloadSeedAdapter(payload as never)
-    },
-  })
-  console.info(JSON.stringify({ event: 'seed_completed', ...result }))
+  const payload = await getPayload({ config })
+  try {
+    const result = await seedMockContent({
+      appEnv: env.appEnv,
+      mockSeedEnabled: env.mockSeedEnabled,
+      referenceTime: env.seedReferenceTime,
+      getAdapter: async () => createPayloadSeedAdapter(payload as never),
+    })
+    console.info(JSON.stringify({ event: 'seed_completed', ...result }))
+  } finally {
+    await payload.destroy()
+  }
 }
 
-main().catch((error: unknown) => { console.error(error instanceof Error ? error.message : 'seed failed'); process.exitCode = 1 })
+try {
+  await main()
+  process.exit(0)
+} catch (error) {
+  console.error(error instanceof Error ? error.message : 'seed failed')
+  process.exit(1)
+}
