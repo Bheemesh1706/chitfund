@@ -7,7 +7,7 @@ Done when every public route, critical state, locale behavior and staff publicat
 ## Direction and evidence
 
 P1/P2 need understanding before enquiry; P3 needs a fast, current public notice; P4 needs controlled publication. The home offers education first, while Auctions stays in primary navigation.
-Use a restrained temple-inspired identity: ivory canvas, maroon headings/actions, gold rules and a small abstract arch medallion. The original religious logo is visual evidence only; do not redraw its deity or infer licensed identity from its lettering.
+Use a restrained temple-inspired identity derived from the corrected logo: warm-ivory canvas, deep-brown headings, bronze actions and gold rules. The religious logo is visual evidence only; do not redraw its deity or infer licensed identity from its lettering.
 Direct reference: `chennai-chit-homepage.html` lines 2, 6–26, 34–79 supplies colors, 1120px shell, 44px actions, serif headings and content grouping. Its promotional claims and payment/account concepts are excluded.
 The preview wrapper's blue/system defaults are presentation chrome, not the brand. No production app exists; the effective reference scale below is deliberately normalized into explicit implementation tokens.
 Homepage reference exceptions (11/13/17/18/22/27/35px, oversized gradients and ornamental panels) consolidate to a 4px spacing grid; this is a design decision, not a claim those source values were tokens.
@@ -22,11 +22,11 @@ All mockup spacing, size and color declarations use these tokens. CSS reset zero
 | Body type | 16px base; 14px small; 12px micro; 18px lead | `--text`, `--small`, `--micro`, `--lead`; Arial/system UI, Tamil system sans; source Arial .85rem/1.07rem adapted for reading |
 | Heading type | 20, 28, 40, 56px | `--h3`, `--h2`, `--h1`, `--display`; Georgia/system serif; source h3 1.12rem, h2 up to 2.55rem, h1 up to 4.5rem normalized |
 | Line height / weight | 1.2 heading, 1.5 body, 1.75 Tamil; 400/600/700 | `--lh-heading`, `--lh-body`, `--lh-ta`; `--regular`, `--semibold`, `--bold`; no Tamil letter spacing |
-| Color | #701b29 / #46101a | `--maroon`, `--maroon-deep`; direct source tokens |
-| Color | #bb8120 / #f2dfb3 / #fffaf0 | `--gold`, `--gold-soft`, `--ivory`; direct source tokens; gold is decoration, not small text |
-| Color | #291d1d / #655756 / #dfcdb2 / #385b41 | `--ink`, `--muted`, `--line`, `--leaf`; direct source tokens |
-| Surface / state | #ffffff / #f5e8ca / #fff6e6 / #a12632 / #eef4ef | `--paper`, `--sand`, `--cream`, `--danger`, `--success-bg`; source surfaces plus deliberate error/success additions |
-| Radii | 4px / 8px / 999px | `--r-control`, `--r-card`, `--r-pill`; source CTA 4px, source pill 99px normalized |
+| Color | #6b431b / #3b2817 | `--bronze`, `--brown-deep`; accessible action/heading variants of the corrected logo's sampled bronze and deep brown |
+| Color | #a66a0b / #e7b455 / #f7e3ae / #fbf4e2 | `--gold`, `--gold-bright`, `--gold-soft`, `--ivory`; logo-derived gold/ivory family; gold remains decoration, border or focus rather than small text |
+| Color | #2c2318 / #665744 / #d8bd86 / #426044 | `--ink`, `--muted`, `--line`, `--leaf`; warm neutral and state tokens tuned to the new identity |
+| Surface / state | #fffdf8 / #f1ddb0 / #fff8e8 / #9a2e2e / #edf3e8 | `--paper`, `--sand`, `--cream`, `--danger`, `--success-bg`; warm logo-matched surfaces plus deliberate error/success additions |
+| Radii | 6px / 12px / 999px | `--r-control`, `--r-card`, `--r-pill`; softened controls/cards echo the circular seal without making content ornamental |
 | Borders / focus | 1px / 2px / 3px | `--stroke`, `--rule`, `--focus`; source hairline and gold seal; 3px focus outline offset 4px |
 | Controls / logo | 44px minimum target; 48px input/crest; 96px textarea | `--target`, `--control`, `--textarea`; source 44px CTA, 48px seal, input 46px normalized |
 | Layout | 1120px shell; 720px prose; 280px annotation rail; 240px minimum card | `--shell`, `--prose`, `--rail`, `--card-min`; source shell 1120, remaining deliberate readable layout choices |
@@ -42,7 +42,7 @@ Keep body 16px in both locales; Tamil line height 1.75 and content-driven height
 Public routes are separate pages, not one long landing page. A mockup review toolbar selects one labeled screen frame, locale and scenario; toolbar is explicitly “Design review controls” and is not shipped product UI.
 Use offline hash links encoding route and locale, for example `#/en/plans`; route registry contains all 32 combinations. Browser back/forward and equivalent-page language switching must work. Preserve filters and selected plan where relevant. Real application URLs are listed on each frame.
 Shared shell: skip link, persistent “Demonstration website — sample content; no live applications” strip, compact identity/location, Home / How chits work / Plans / Auctions / About / Help menu, language switch, Enquire link; active page marked. Help exposes Branch, FAQs, Contact and Why us. Footer links all five legal pages plus all main pages.
-Only the page's main action is a filled maroon button. Header Enquire is an outlined/text link on all pages; secondary actions are text or outline. Public shell never exposes staff access as a customer CTA.
+Only the page's main action is a filled bronze button. Header Enquire is an outlined/text link on all pages; secondary actions are text or outline. Public shell never exposes staff access as a customer CTA.
 For Tamil, change `html[lang]` to `ta`, localize navigation/headings/actions, preserve current route, and retain a visible native-review-pending label. Missing regulated Tamil renders a Tamil approval-pending panel, never silent English fallback. Explicit paired glossary terms may contain English with `lang="en"`.
 
 | Frame / path after locale | Title EN / provisional TA | Component regions (suffixes of `screen-{key}-…`) | Default layout / one primary action |
@@ -129,7 +129,7 @@ Each visible callout badge points to its annotation. IDs are unique in the entir
 | --- | --- | --- |
 | 1 | `shell-demo-banner` / persistent sample status | P1/P2 error prevention; preview never looks like live availability |
 | 2 | `shell-navigation` + `shell-language-switch` / equivalent routes | Jakob: familiar navigation; no language-switch detour through home |
-| 3 | `screen-home-hero` / education-first action | Hick: one clear first step; maroon button is the Von Restorff emphasis |
+| 3 | `screen-home-hero` / education-first action | Hick: one clear first step; bronze button is the Von Restorff emphasis |
 | 4 | `screen-how-obligations` + `screen-how-worked-example` / risks next to example | Miller/chunking: four process steps and paired terms; no promised benefit |
 | 5 | `screen-plans-comparison` / three demo goals and complete pending terms | Tesler: system carries chosen context; no eligibility calculation |
 | 6 | `screen-current-freshness` / status and freshness together (also upcoming) | P3 recognizes when a visit requires branch confirmation |
@@ -147,7 +147,7 @@ Annotation rail is desktop side panel or mobile disclosure below review toolbar;
 Efficiency pass: home→explainer is 1 click; home→plans→select→enquiry is 3 clicks with plan context carried. Header Auctions→Current is 2 clicks; group filter+Apply is 2 inputs/actions, date range optional. FAQ answer is 1 disclosure action after reaching FAQs. Locale switch is 1 click on same page.
 Enquiry required work: name, preference, number, purpose (4 inputs), language defaulted, consent (1 check), submit (1 action); no OTP/account step. Optional details add one disclosure action. Staff draft→request review is one action after required fields; irreversible live publish is outside demo.
 Keyboard order: skip→identity/nav→locale→main content→form/actions→footer; review toolbar clearly precedes product shell and may be skipped. Mobile menu toggles with button/aria-expanded and closes on Escape; focus returns to toggle. No focus traps or hover-only actions.
-Contrast: use ink/maroon/muted on ivory/paper; white/ivory on maroon for actions; gold only borders/decorative fills with dark text. Verify contrast in implementation, especially status states; do not claim measured compliance from this design.
+Contrast: use ink/bronze/muted on ivory/paper; ivory on bronze or deep brown for actions and footer; gold only for borders, focus and decorative fills with dark text. Verify contrast in implementation, especially status states; do not claim measured compliance from this design.
 Use one h1 per displayed page, headings in order, fieldsets/legends for grouped inputs, explicit form labels, `aria-current`, live polite result/status region and alert error summary. Skeletons are aria-hidden with separate loading status. Focus visible 3px outline with offset.
 Respect reduced motion, browser zoom, 320px viewport and long Tamil wrapping. Content height is never capped; buttons can wrap. No status uses color alone. Disabled contact controls include adjacent reason text.
 Downstream acceptance: 32 routes, 16 unique page designs, all five base states, all auction/status/filter variants, all enquiry outcomes, Tamil pending behavior, staff gates, keyboard path and no external requests. Mock behavior is a design simulation; app/API/security/SEO checks remain implementation work.
@@ -158,7 +158,7 @@ Downstream acceptance: 32 routes, 16 unique page designs, all five base states, 
 | --- | --- | --- |
 | Learnability | 4 | Education-first home, separate pages and plain status labels; financial terminology still needs customer comprehension testing |
 | Efficiency | 4 | Contextual three-click enquiry path and persistent auction access; secondary pages require Help menu on small screens |
-| Memorability | 4 | Stable maroon/ivory shell and consistent recovery/navigation; bilingual terminology remains provisional |
+| Memorability | 4 | Stable bronze/gold/ivory shell and consistent recovery/navigation; bilingual terminology remains provisional |
 | Error prevention | 4 | Mock labels, explicit freshness, consent and publication gates; UI cannot establish backend enforcement |
 | Satisfaction | 3 | Calm local visual identity and truthful completion; approved Tamil, real contact details and confidence-building evidence are missing |
 
