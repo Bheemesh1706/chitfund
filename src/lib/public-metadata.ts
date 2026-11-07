@@ -46,8 +46,8 @@ export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey)
     openGraph: {
       title,
       description: locale === 'ta' ? 'முன்னோட்ட உள்ளடக்கம் மட்டும் — வெளியீட்டிற்கு முன் சரிபார்க்கவும்.' : 'Preview content only — verify information before publication.',
-      images: [{ url: '/brand/sri-karumari-amman-logo-preview.jpeg', width: 256, height: 256, alt: 'Sri Devi Karumari Amman Chit Funds identity logo' }],
+      images: [{ url: '/brand/sri-devi-karumari-amman-logo.jpeg', width: 256, height: 256, alt: 'Sri Devi Karumari Amman Chit Funds identity logo' }],
     },
-    icons: { icon: '/brand/sri-karumari-amman-logo-preview.jpeg' },
+    icons: { icon: '/brand/sri-devi-karumari-amman-logo.jpeg' },
   }
 }
