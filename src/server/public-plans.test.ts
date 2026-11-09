@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getPlanEnquiryContext, getPublishedPlans } from './public-plans'
-const reader = { findPlans: async () => [{ id: '1', stableKey: 'p-1', _status: 'published', publisherApproval: 'approved', publicationTarget: 'production', name: 'Sample plan', goal: 'monthly-savings', comfort: 'starting', sampleStatus: 'sample', summary: 'Pending verification', frequency: 'Monthly', enquiryContext: 'Sample context', owner: 'private' }, { id: '2', stableKey: 'draft', _status: 'draft', publisherApproval: 'approved', name: 'No', goal: 'general' }] }
+const reader = { findPlans: async () => [{ id: 1, stableKey: 'p-1', _status: 'published', publisherApproval: 'approved', publicationTarget: 'production', name: 'Sample plan', goal: 'monthly-savings', comfort: 'starting', sampleStatus: 'sample', summary: 'Pending verification', frequency: 'Monthly', enquiryContext: 'Sample context', owner: 'private' }, { id: 2, stableKey: 'draft', _status: 'draft', publisherApproval: 'approved', name: 'No', goal: 'general' }] }
 describe('public plans', () => {
   it('filters display only and emits only explicit public disclosures', async () => {
     const [plan] = await getPublishedPlans(reader, 'en', { goal: 'monthly-savings' })

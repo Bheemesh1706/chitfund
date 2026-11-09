@@ -2,6 +2,8 @@ import type { PageRouteKey } from '@/server/route-registry'
 
 export const SEED_PREVIEW_LABEL = 'Sample content — preview only'
 export const FIXTURE_SOURCE = 'internal preview fixture; replace before launch'
+export const OWNER_DRAFT_SOURCE = 'owner-supplied business draft dated 8 November 2026; supporting evidence and publication approval pending'
+export const INCORPORATION_SOURCE = 'owner-supplied MCA Certificate of Incorporation dated 8 December 2025; inspected 9 November 2026; not a sector licence'
 
 export type Fixture = {
   collection: 'pages' | 'plans' | 'groups' | 'auctions' | 'branches' | 'faqs' | 'legal-documents' | 'media'
@@ -44,15 +46,15 @@ const governedGlobal = () => ({
 })
 
 const pageCopy: Record<PageRouteKey, readonly [string, string, string, string, 'education' | 'trust' | 'regulatory']> = {
-  home: ['Welcome to Sri Devi Karumari Amman Chit Funds', 'ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் வரவேற்பு', 'Sample public information for preview.', 'முன்னோட்டத்திற்கான மாதிரி பொது தகவல்.', 'education'],
-  about: ['About our branch', 'எங்கள் கிளையைப் பற்றி', 'Sample branch history and values for preview.', 'முன்னோட்டத்திற்கான மாதிரி கிளை வரலாறும் மதிப்புகளும்.', 'trust'],
+  home: ['Welcome to Sri Devi Karumari Amman Chit Funds', 'ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் வரவேற்பு', 'Learn about our Thiruverkadu services and confirm current group information with the branch.', 'திருவேற்காடு சேவைகளைப் பற்றி அறிந்து, தற்போதைய குழு விவரங்களை கிளையுடன் உறுதிப்படுத்தவும்.', 'education'],
+  about: ['About our company', 'எங்கள் நிறுவனத்தைப் பற்றி', 'Verified company-registration facts and owner-provided history are shown separately.', 'சரிபார்க்கப்பட்ட நிறுவனப் பதிவு தகவலும் உரிமையாளர் வழங்கிய வரலாறும் தனித்தனியாகக் காட்டப்படுகின்றன.', 'trust'],
   'how-chits-work': ['How chits work', 'சிட் எவ்வாறு செயல்படுகிறது', 'A sample educational explanation; confirm terms at the branch.', 'மாதிரி கல்வி விளக்கம்; விதிமுறைகளை கிளையில் உறுதிப்படுத்தவும்.', 'education'],
-  plans: ['Sample plan categories', 'மாதிரி திட்ட வகைகள்', 'Examples only. No group is open for subscription.', 'உதாரணங்கள் மட்டுமே. எந்தக் குழுவும் சந்தாவிற்கு திறக்கப்படவில்லை.', 'education'],
-  'why-us': ['Why speak with us', 'ஏன் எங்களிடம் பேச வேண்டும்', 'Sample trust information pending verification.', 'சரிபார்ப்புக்காக காத்திருக்கும் மாதிரி நம்பிக்கைத் தகவல்.', 'trust'],
+  plans: ['Owner-supplied plan examples', 'உரிமையாளர் வழங்கிய திட்ட உதாரணங்கள்', 'Draft monthly contribution and stated chit-value combinations. No group is shown as open for subscription.', 'வரைவு மாதாந்திர பங்களிப்பு மற்றும் குறிப்பிடப்பட்ட சீட்டு மதிப்பு சேர்க்கைகள். எந்தக் குழுவும் சந்தாவிற்கு திறந்ததாகக் காட்டப்படவில்லை.', 'education'],
+  'why-us': ['What to verify before choosing us', 'எங்களைத் தேர்வு செய்வதற்கு முன் சரிபார்க்க வேண்டியவை', 'Registration evidence is separated from owner-provided service claims that still require verification.', 'பதிவு ஆதாரம் மற்றும் இன்னும் சரிபார்க்க வேண்டிய உரிமையாளர் சேவை கூற்றுகள் தனித்தனியாகக் காட்டப்படுகின்றன.', 'trust'],
   auctions: ['Auction information', 'ஏலத் தகவல்', 'Sample auction notices for preview; confirm with the branch.', 'முன்னோட்டத்திற்கான மாதிரி ஏல அறிவிப்புகள்; கிளையுடன் உறுதிப்படுத்தவும்.', 'education'],
   'auctions-current': ['Current auction notices', 'தற்போதைய ஏல அறிவிப்புகள்', 'Sample status only; confirm any details with the branch.', 'மாதிரி நிலை மட்டும்; விவரங்களை கிளையுடன் உறுதிப்படுத்தவும்.', 'education'],
   'auctions-upcoming': ['Upcoming auction notices', 'வரவிருக்கும் ஏல அறிவிப்புகள்', 'Sample schedule only; not a confirmed public commitment.', 'மாதிரி அட்டவணை மட்டும்; உறுதிப்படுத்தப்பட்ட பொது உறுதிமொழி அல்ல.', 'education'],
-  branch: ['Thiruverkadu branch', 'திருவேற்காடு கிளை', 'Sample branch details. Contact and directions remain pending verification.', 'மாதிரி கிளை விவரங்கள். தொடர்பும் வழிகாட்டுதலும் சரிபார்ப்புக்காக காத்திருக்கின்றன.', 'trust'],
+  branch: ['Thiruverkadu registered office', 'திருவேற்காடு பதிவு அலுவலகம்', 'The incorporation record confirms the registered address. Visitor access, contact details and directions remain pending verification.', 'நிறுவனப் பதிவு ஆவணம் பதிவு முகவரியை உறுதிப்படுத்துகிறது. பார்வையாளர் அணுகல், தொடர்பு விவரங்கள் மற்றும் வழிகாட்டுதல் இன்னும் சரிபார்க்கப்பட வேண்டும்.', 'trust'],
   faqs: ['Frequently asked questions', 'அடிக்கடி கேட்கப்படும் கேள்விகள்', 'Sample answers for preview; speak with the branch for confirmed details.', 'முன்னோட்டத்திற்கான மாதிரி பதில்கள்; உறுதிப்படுத்தப்பட்ட விவரங்களுக்கு கிளையுடன் பேசவும்.', 'education'],
   contact: ['Contact the branch', 'கிளையை தொடர்புகொள்ளவும்', 'Contact details are pending verification; this preview has no outbound contact action.', 'தொடர்பு விவரங்கள் சரிபார்ப்புக்காக காத்திருக்கின்றன; இந்த முன்னோட்டத்தில் வெளிப்புற தொடர்பு நடவடிக்கை இல்லை.', 'trust'],
   'legal-privacy': ['Privacy notice', 'தனியுரிமை அறிவிப்பு', 'Sample legal placeholder-free preview copy pending legal review.', 'சட்ட மதிப்பாய்வுக்காக காத்திருக்கும் மாதிரி சட்ட முன்னோட்ட உரை.', 'regulatory'],
@@ -62,6 +64,57 @@ const pageCopy: Record<PageRouteKey, readonly [string, string, string, string, '
   'legal-regulatory-disclosures': ['Regulatory disclosures', 'ஒழுங்குமுறை வெளிப்படுத்தல்கள்', 'Sample regulatory preview copy pending legal and Tamil review.', 'சட்ட மற்றும் தமிழ் மதிப்பாய்வுக்காக காத்திருக்கும் மாதிரி ஒழுங்குமுறை முன்னோட்ட உரை.', 'regulatory'],
 }
 
+type PageBlockCopy = { en: string[]; ta: string[]; sourceReference: string }
+const pageBlocks: Partial<Record<PageRouteKey, PageBlockCopy>> = {
+  home: {
+    en: ['Company registration is verified from the incorporation certificate. Current services, groups and availability still require branch confirmation.'],
+    ta: ['நிறுவனப் பதிவு, நிறுவனச் சான்றிதழிலிருந்து சரிபார்க்கப்பட்டது. தற்போதைய சேவைகள், குழுக்கள் மற்றும் கிடைப்பை கிளையுடன் உறுதிப்படுத்த வேண்டும்.'],
+    sourceReference: INCORPORATION_SOURCE,
+  },
+  about: {
+    en: [
+      'Verified registration: Sri Devi Karumari Amman Chit Funds Private Limited was incorporated on 8 December 2025 under the Companies Act, 2013. CIN: U64990TN2025PTC186839.',
+      'Owner-provided history draft: informal chit activity is stated to have begun in January 2001 among friends and relatives with ₹1,000 monthly contributions over 20 months for a stated ₹20,000 chit value.',
+      'The owners report more than 10 batches, more than 500 customers and support for entrepreneurs and homemakers. These figures require supporting records and approval before production publication.',
+    ],
+    ta: [
+      'சரிபார்க்கப்பட்ட பதிவு: ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் பிரைவேட் லிமிடெட் நிறுவனம் 8 டிசம்பர் 2025 அன்று நிறுவனங்கள் சட்டம், 2013-ன் கீழ் பதிவு செய்யப்பட்டது. CIN: U64990TN2025PTC186839.',
+      'உரிமையாளர் வழங்கிய வரலாற்று வரைவு: நண்பர்கள் மற்றும் உறவினர்களுடன் ஜனவரி 2001-ல் மாதம் ₹1,000 வீதம் 20 மாதங்களுக்கு ₹20,000 எனக் குறிப்பிடப்பட்ட சீட்டு மதிப்புடன் முறைசாரா செயல்பாடு தொடங்கியதாக தெரிவிக்கப்பட்டுள்ளது.',
+      '10-க்கும் மேற்பட்ட தொகுதிகள், 500-க்கும் மேற்பட்ட வாடிக்கையாளர்கள் மற்றும் தொழில் முனைவோர், இல்லத்தரசிகளுக்கு ஆதரவு வழங்கியதாக உரிமையாளர்கள் தெரிவித்துள்ளனர். உற்பத்தி வெளியீட்டிற்கு முன் ஆதாரப் பதிவுகளும் ஒப்புதலும் தேவை.',
+    ],
+    sourceReference: `${INCORPORATION_SOURCE}; ${OWNER_DRAFT_SOURCE}`,
+  },
+  plans: {
+    en: ['The plan figures below are owner-supplied drafts for content review. They are not open-group notices, offers or complete terms. Auction method, charges, security, eligibility, late-payment implications and agreement particulars remain pending.'],
+    ta: ['கீழே உள்ள திட்ட எண்கள் உள்ளடக்க மதிப்பாய்விற்காக உரிமையாளர் வழங்கிய வரைவுகள். இவை திறந்த குழு அறிவிப்புகள், சலுகைகள் அல்லது முழுமையான விதிமுறைகள் அல்ல. ஏல முறை, கட்டணங்கள், பாதுகாப்பு, தகுதி, தாமதப் பணம் மற்றும் ஒப்பந்த விவரங்கள் இன்னும் நிலுவையில் உள்ளன.'],
+    sourceReference: OWNER_DRAFT_SOURCE,
+  },
+  'why-us': {
+    en: [
+      'Owner-provided claims awaiting evidence: more than 25 years of experience, settlement within two weeks, no defaulters and transparent auctions. These statements are not approved as public performance claims yet.',
+      'The incorporation certificate confirms company formation only. It explicitly does not constitute a licence or permission to conduct sector-regulated business or solicit funds from the public.',
+    ],
+    ta: [
+      'ஆதாரம் நிலுவையில் உள்ள உரிமையாளர் கூற்றுகள்: 25 ஆண்டுகளுக்கு மேற்பட்ட அனுபவம், இரண்டு வாரங்களுக்குள் தொகை வழங்குதல், தவறுபவர்கள் இல்லை மற்றும் வெளிப்படையான ஏலங்கள். இவை இன்னும் பொது செயல்திறன் கூற்றுகளாக அங்கீகரிக்கப்படவில்லை.',
+      'நிறுவனச் சான்றிதழ் நிறுவன உருவாக்கத்தை மட்டும் உறுதிப்படுத்துகிறது. துறை ஒழுங்குமுறை வணிகத்தை நடத்த அல்லது பொதுமக்களிடமிருந்து நிதி கோருவதற்கான உரிமம் அல்லது அனுமதி அல்ல என்று அது தெளிவாகக் குறிப்பிடுகிறது.',
+    ],
+    sourceReference: `${INCORPORATION_SOURCE}; ${OWNER_DRAFT_SOURCE}`,
+  },
+}
+
+const planDrafts = [
+  { monthly: '₹5,000', value: '₹1 lakh', taValue: '₹1 லட்சம்', goal: 'monthly-savings', comfort: 'starting' },
+  { monthly: '₹10,000', value: '₹2 lakh', taValue: '₹2 லட்சம்', goal: 'monthly-savings', comfort: 'starting' },
+  { monthly: '₹15,000', value: '₹3 lakh', taValue: '₹3 லட்சம்', goal: 'planned-expense', comfort: 'regular' },
+  { monthly: '₹20,000', value: '₹4 lakh', taValue: '₹4 லட்சம்', goal: 'planned-expense', comfort: 'regular' },
+  { monthly: '₹25,000', value: '₹5 lakh', taValue: '₹5 லட்சம்', goal: 'planned-expense', comfort: 'regular' },
+  { monthly: '₹40,000', value: '₹8 lakh', taValue: '₹8 லட்சம்', goal: 'general', comfort: 'flexible' },
+  { monthly: '₹50,000', value: '₹10 lakh', taValue: '₹10 லட்சம்', goal: 'general', comfort: 'flexible' },
+  { monthly: '₹60,000', value: '₹12 lakh', taValue: '₹12 லட்சம்', goal: 'general', comfort: 'flexible' },
+  { monthly: '₹70,000', value: '₹14 lakh', taValue: '₹14 லட்சம்', goal: 'general', comfort: 'flexible' },
+  { monthly: '₹1,00,000', value: '₹20 lakh', taValue: '₹20 லட்சம்', goal: 'general', comfort: 'flexible' },
+] as const
+
 export function createFixtures(referenceTime: string): Fixture[] {
   const reference = new Date(referenceTime)
   if (Number.isNaN(reference.getTime())) throw new Error('SEED_REFERENCE_TIME must be a valid ISO date')
@@ -69,16 +122,20 @@ export function createFixtures(referenceTime: string): Fixture[] {
   const pages = (Object.entries(pageCopy) as [PageRouteKey, (typeof pageCopy)[PageRouteKey]][]).map(([slug, [enTitle, taTitle, enDescription, taDescription, contentClassification]]) => ({
     collection: 'pages' as const,
     stableKey: `page:${slug}`,
-    data: { slug, title: localized(enTitle, taTitle), description: localized(enDescription, taDescription), contentClassification, blocks: localized([{ type: 'notice', text: SEED_PREVIEW_LABEL }], [{ type: 'notice', text: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்' }]), seo: localized({ title: enTitle, description: enDescription }, { title: taTitle, description: taDescription }), ...governed(`page:${slug}`) },
+    data: { slug, title: localized(enTitle, taTitle), description: localized(enDescription, taDescription), contentClassification, blocks: localized((pageBlocks[slug]?.en ?? [SEED_PREVIEW_LABEL]).map((text) => ({ type: 'notice', text })), (pageBlocks[slug]?.ta ?? ['மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்']).map((text) => ({ type: 'notice', text }))), seo: localized({ title: enTitle, description: enDescription }, { title: taTitle, description: taDescription }), ...governed(`page:${slug}`), sourceReference: pageBlocks[slug]?.sourceReference ?? FIXTURE_SOURCE },
   }))
-  const plans: Fixture[] = [
-    ['monthly-savings', 'starting', 'Monthly savings sample', 'மாதாந்திர சேமிப்பு மாதிரி'],
-    ['planned-expense', 'regular', 'Planned expense sample', 'திட்டமிட்ட செலவு மாதிரி'],
-    ['general', 'flexible', 'General planning sample', 'பொது திட்டமிடல் மாதிரி'],
-  ].map(([goal, comfort, en, ta], index) => ({ collection: 'plans', stableKey: `plan:sample-${index + 1}`, data: { name: localized(en, ta), goal, comfort, summary: localized(`${SEED_PREVIEW_LABEL}. Illustrative only; no subscription is open.`, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும். விளக்கத்திற்காக மட்டும்; சந்தா திறக்கப்படவில்லை.'), sampleStatus: 'sample', frequency: localized('Illustrative monthly cycle', 'விளக்கத்திற்கான மாதாந்திர சுழற்சி'), duration: localized('Pending verification', 'சரிபார்ப்புக்காக காத்திருக்கிறது'), enquiryContext: localized('Sample plan context', 'மாதிரி திட்ட சூழல்'), ...governed(`plan:sample-${index + 1}`) } }))
+  const plans: Fixture[] = planDrafts.map(({ monthly, value, taValue, goal, comfort }, index) => ({ collection: 'plans', stableKey: `plan:sample-${index + 1}`, data: { name: localized(`${value} chit — owner draft`, `${taValue} சீட்டு — உரிமையாளர் வரைவு`), goal, comfort, summary: localized(`${monthly} per month for 20 months; stated chit value ${value}. Owner-supplied draft only; no subscription is open.`, `20 மாதங்களுக்கு மாதம் ${monthly}; குறிப்பிடப்பட்ட சீட்டு மதிப்பு ${taValue}. உரிமையாளர் வழங்கிய வரைவு மட்டும்; சந்தா திறக்கப்படவில்லை.`), sampleStatus: 'pending', frequency: localized(`${monthly} monthly — draft`, `மாதம் ${monthly} — வரைவு`), duration: localized('20 months — draft', '20 மாதங்கள் — வரைவு'), enquiryContext: localized(`Owner-supplied ${value} draft; branch verification required`, `உரிமையாளர் வழங்கிய ${taValue} வரைவு; கிளை சரிபார்ப்பு தேவை`), ...governed(`plan:sample-${index + 1}`), sourceReference: OWNER_DRAFT_SOURCE, approvalNotes: 'Owner-supplied figures only. No open group, auction method, charges, security, eligibility or agreement terms are approved for publication.' } }))
   const groups: Fixture[] = plans.map((plan, index) => ({ collection: 'groups', stableKey: `group:sample-${index + 1}`, relationKeys: { plan: { collection: 'plans', stableKey: plan.stableKey } }, data: { publicReference: `SAMPLE-GROUP-${index + 1}`, publicStatus: 'sample', displayAttributes: localized({ label: SEED_PREVIEW_LABEL }, { label: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்' }), ...governed(`group:sample-${index + 1}`) } }))
-  const branch: Fixture = { collection: 'branches', stableKey: 'branch:thiruverkadu-preview', data: { name: localized('Thiruverkadu branch — preview', 'திருவேற்காடு கிளை — முன்னோட்டம்'), locality: localized('Thiruverkadu, Chennai', 'திருவேற்காடு, சென்னை'), addressLines: localized([{ line: 'Sample address — verify before launch' }], [{ line: 'மாதிரி முகவரி — வெளியீட்டிற்கு முன் சரிபார்க்கவும்' }]), directionsStatus: 'pending', contactStatus: 'pending', ...governed('branch:thiruverkadu-preview') } }
-  const faqs: Fixture[] = ['What is a chit fund?', 'Why are sample plans shown?', 'Are groups open now?', 'How are auctions listed?', 'How can details be confirmed?', 'Why is Tamil content pending?'].map((question, index) => ({ collection: 'faqs', stableKey: `faq:sample-${index + 1}`, data: { question: localized(question, `மாதிரி கேள்வி ${index + 1}`), answer: localized(`${SEED_PREVIEW_LABEL}. Confirm regulated or financial details with the branch.`, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும். ஒழுங்குமுறை அல்லது நிதி விவரங்களை கிளையுடன் உறுதிப்படுத்தவும்.'), category: localized('Preview', 'முன்னோட்டம்'), sortOrder: index + 1, ...governed(`faq:sample-${index + 1}`) } }))
+  const branch: Fixture = { collection: 'branches', stableKey: 'branch:thiruverkadu-preview', data: { name: localized('Thiruverkadu registered office — preview', 'திருவேற்காடு பதிவு அலுவலகம் — முன்னோட்டம்'), locality: localized('Thiruverkadu, Tiruvallur 600077', 'திருவேற்காடு, திருவள்ளூர் 600077'), addressLines: localized([{ line: 'A105, VGN Temple Town' }, { line: 'Sivan Koil Street, Thiruverkadu' }, { line: 'Poonamallee, Tiruvallur — 600077, Tamil Nadu' }], [{ line: 'A105, VGN Temple Town' }, { line: 'சிவன் கோவில் தெரு, திருவேற்காடு' }, { line: 'பூந்தமல்லி, திருவள்ளூர் — 600077, தமிழ்நாடு' }]), directionsStatus: 'pending', contactStatus: 'pending', ...governed('branch:thiruverkadu-preview'), sourceReference: INCORPORATION_SOURCE, approvalNotes: 'Registered address verified from incorporation record. Confirm this is a visitor-facing branch before enabling directions or contact actions.' } }
+  const faqDrafts = [
+    ['When was the company incorporated?', 'நிறுவனம் எப்போது பதிவு செய்யப்பட்டது?', 'The MCA incorporation certificate records 8 December 2025. This confirms company formation, not a chit-fund sector licence.', 'MCA நிறுவனச் சான்றிதழ் 8 டிசம்பர் 2025 எனப் பதிவு செய்கிறது. இது நிறுவன உருவாக்கத்தை உறுதிப்படுத்துகிறது; சீட்டு நிதித் துறை உரிமம் அல்ல.', INCORPORATION_SOURCE],
+    ['Did the business begin in 2001?', 'வணிகம் 2001-ல் தொடங்கியதா?', 'The owners state that informal activity began in January 2001 among friends and relatives. Supporting records and publication approval are pending.', 'நண்பர்கள் மற்றும் உறவினர்களுடன் ஜனவரி 2001-ல் முறைசாரா செயல்பாடு தொடங்கியதாக உரிமையாளர்கள் தெரிவித்துள்ளனர். ஆதாரப் பதிவுகளும் வெளியீட்டு ஒப்புதலும் நிலுவையில் உள்ளன.', OWNER_DRAFT_SOURCE],
+    ['Are the displayed plan figures open for subscription?', 'காட்டப்படும் திட்ட எண்கள் சந்தாவிற்கு திறந்தவையா?', 'No. They are owner-supplied draft combinations for content review. A group must not be treated as open until its verified agreement, sanction and publication details are supplied.', 'இல்லை. அவை உள்ளடக்க மதிப்பாய்விற்காக உரிமையாளர் வழங்கிய வரைவு சேர்க்கைகள். சரிபார்க்கப்பட்ட ஒப்பந்தம், அனுமதி மற்றும் வெளியீட்டு விவரங்கள் வழங்கப்படும் வரை எந்தக் குழுவும் திறந்ததாகக் கருதப்படக்கூடாது.', OWNER_DRAFT_SOURCE],
+    ['Is the incorporation certificate the chit licence?', 'நிறுவனச் சான்றிதழே சீட்டு உரிமமா?', 'No. The certificate itself says it is neither a licence nor permission to conduct regulated business or solicit funds. Separate sector evidence is still required.', 'இல்லை. ஒழுங்குமுறை வணிகம் நடத்த அல்லது பொதுமக்களிடமிருந்து நிதி கோருவதற்கான உரிமம் அல்லது அனுமதி அல்ல என்று சான்றிதழே குறிப்பிடுகிறது. தனியான துறை ஆதாரம் இன்னும் தேவை.', INCORPORATION_SOURCE],
+    ['How will auction information be published?', 'ஏலத் தகவல் எவ்வாறு வெளியிடப்படும்?', 'Only dated, source-backed notices should be published after a named staff member verifies them. The final operating workflow is still pending.', 'பெயரிடப்பட்ட பணியாளர் சரிபார்த்த பிறகு தேதி மற்றும் ஆதாரத்துடன் கூடிய அறிவிப்புகள் மட்டுமே வெளியிடப்பட வேண்டும். இறுதி செயல்பாட்டு நடைமுறை இன்னும் நிலுவையில் உள்ளது.', OWNER_DRAFT_SOURCE],
+    ['Are settlement and no-default claims approved?', 'தொகை வழங்கல் மற்றும் தவறுபவர்கள் இல்லை என்ற கூற்றுகள் அங்கீகரிக்கப்பட்டவையா?', 'Not yet. The two-week settlement and no-defaulter statements remain owner-provided claims until records, scope and legal wording are reviewed.', 'இன்னும் இல்லை. இரண்டு வாரங்களுக்குள் தொகை வழங்குதல் மற்றும் தவறுபவர்கள் இல்லை என்ற கூற்றுகள் பதிவுகள், வரம்பு மற்றும் சட்ட மொழி மதிப்பாய்வு செய்யப்படும் வரை உரிமையாளர் கூற்றுகளாகவே இருக்கும்.', OWNER_DRAFT_SOURCE],
+  ] as const
+  const faqs: Fixture[] = faqDrafts.map(([question, taQuestion, answer, taAnswer, sourceReference], index) => ({ collection: 'faqs', stableKey: `faq:sample-${index + 1}`, data: { question: localized(question, taQuestion), answer: localized(answer, taAnswer), category: localized('Content review', 'உள்ளடக்க மதிப்பாய்வு'), sortOrder: index + 1, ...governed(`faq:sample-${index + 1}`), sourceReference } }))
   const legalKinds = ['privacy', 'terms', 'grievance', 'accessibility', 'regulatory-disclosures'] as const
   const legal: Fixture[] = legalKinds.map((kind) => ({ collection: 'legal-documents', stableKey: `legal:${kind}`, data: { kind, title: localized(`${kind} — preview`, `${kind} — முன்னோட்டம்`), body: localized(`${SEED_PREVIEW_LABEL}. This document is not legally approved and must be replaced before launch.`, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும். இந்த ஆவணம் சட்ட அங்கீகாரம் பெறவில்லை; வெளியீட்டிற்கு முன் மாற்றப்பட வேண்டும்.'), documentStatus: 'pending', ...governed(`legal:${kind}`) } }))
   const media: Fixture = { collection: 'media', stableKey: 'media:preview-emblem-metadata', data: { stableKey: 'media:preview-emblem-metadata', alt: localized('Sample preview emblem metadata', 'மாதிரி முன்னோட்ட சின்ன விவரங்கள்'), caption: localized(SEED_PREVIEW_LABEL, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்'), isMock: true, approvedForPreview: true, previewLabel: SEED_PREVIEW_LABEL, publicationTarget: 'preview', sourceReference: FIXTURE_SOURCE, publisherApproval: 'pending', rightsStatus: 'pending' }, upload: { data: previewMediaBytes, mimetype: 'image/png', name: 'preview-media-fixture.png', size: previewMediaBytes.length } }

@@ -50,6 +50,7 @@ a:focus-visible, button:focus-visible, [role="dialog"]:focus-visible { outline: 
 .section-heading h2 { font-size: var(--h2); }
 .sample-label, .generated-at { margin: 0; color: var(--muted); font-size: var(--small); }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--card-min), 1fr)); gap: var(--s4); margin-bottom: var(--s4); }
+.plan-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .info-card { display: grid; gap: var(--s2); padding: var(--s5); border: var(--stroke) solid var(--line); border-radius: var(--r-card); background: var(--paper); box-shadow: 0 var(--s1) var(--s4) color-mix(in srgb, var(--brown-deep) 6%, transparent); }
 .info-card p { margin: 0; color: var(--muted); }
 .status-pill { width: fit-content; padding: var(--s1) var(--s2); border-radius: var(--r-pill); background: var(--gold-soft); color: var(--maroon-deep); font-size: var(--micro); font-weight: var(--semibold); }

@@ -11,7 +11,7 @@ test('E2E-UI-06 How keeps a four-step process, obligations, glossary and the app
 test('E2E-UI-06 uses distinct CMS-backed About and Why structures with honest recovery content', async ({ page }) => {
   await page.goto('/en/about')
   await expect(page.locator('[data-qa="education-about"]')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Identity and evidence register' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Verified incorporation evidence' })).toBeVisible()
   await expect(page.locator('[data-qa="cms-page-blocks"]')).toBeVisible()
   await page.goto('/en/why-us')
   await expect(page.locator('[data-qa="education-why"]')).toBeVisible()
