@@ -9,6 +9,7 @@ export type PlanFilters = { goal?: string; comfort?: string }
 export type PlanReader = { findPlans(args: { locale: PublicLocale }): Promise<Record<string, unknown>[]> }
 
 const text = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined
+const identifier = (value: unknown) => typeof value === 'number' && Number.isFinite(value) ? String(value) : text(value)
 const matches = (plan: Record<string, unknown>, filters: PlanFilters) => (!filters.goal || plan.goal === filters.goal) && (!filters.comfort || plan.comfort === filters.comfort)
 const disclosureKeys: readonly PlanDisclosureKey[] = ['frequency', 'duration', 'groupSize', 'auctionMethod', 'commissionCharges', 'securityEligibility', 'latePaymentImplications', 'agreementParticulars']
 const disclosures = (plan: Record<string, unknown>): Record<PlanDisclosureKey, PublicPlanDisclosure> => Object.fromEntries(disclosureKeys.map((key) => {
@@ -18,13 +19,14 @@ const disclosures = (plan: Record<string, unknown>): Record<PlanDisclosureKey, P
 
 export async function getPublishedPlans(reader: PlanReader, locale: PublicLocale, filters: PlanFilters = {}, appEnv: AppEnvironment = env.appEnv): Promise<PublicPlan[]> {
   const plans = await reader.findPlans({ locale })
-  return plans.flatMap((plan) => {
+  const visiblePlans: PublicPlan[] = plans.flatMap((plan) => {
     if (!isPubliclyVisibleDocument(plan, appEnv) || !matches(plan, filters)) return []
-    const id = text(plan.id); const stableKey = text(plan.stableKey); const name = text(plan.name); const goal = text(plan.goal)
+    const id = identifier(plan.id); const stableKey = text(plan.stableKey); const name = text(plan.name); const goal = text(plan.goal)
     if (!id || !stableKey || !name || !goal) return []
     const status = plan.sampleStatus === 'pending' ? 'pending' : 'sample'
     return [{ id, stableKey, name, goal, status, disclosureSummary: text(plan.summary), disclosures: disclosures(plan), enquiryContext: text(plan.enquiryContext) }]
   })
+  return visiblePlans.sort((left, right) => left.stableKey.localeCompare(right.stableKey, 'en', { numeric: true }))
 }
 
 /** Safe selection context only; it never derives suitability, eligibility or a recommendation. */
