@@ -6,14 +6,15 @@ import { RouteAwarePublicShell } from '@/components/site/route-aware-public-shel
 import { getPublicSiteShell } from '@/server/public-readers'
 import type { PublicSiteShell } from '@/server/public-content'
 import { isPublicLocale, type PublicLocale } from '@/server/route-registry'
+import { env } from '@/server/env'
 
 export const dynamic = 'force-dynamic'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
-  if (!isPublicLocale(locale)) return {}
+  if (!isPublicLocale(locale)) return { metadataBase: new URL(env.siteUrl) }
   const shell = await readShell(locale)
   const base = locale === 'ta' ? 'ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Devi Karumari Amman Chit Funds'
-  return { title: shell?.seo.titleSuffix ? `${base} | ${shell.seo.titleSuffix}` : base, description: shell?.seo.description || 'Public information website preview.', robots: { index: false, follow: false } }
+  return { metadataBase: new URL(env.siteUrl), title: shell?.seo.titleSuffix ? `${base} | ${shell.seo.titleSuffix}` : base, description: shell?.seo.description || 'Public information website preview.', robots: { index: false, follow: false } }
 }
 async function readShell(locale: PublicLocale): Promise<PublicSiteShell | undefined> {
   try {

@@ -30,7 +30,7 @@ function publicPath(locale: PublicLocale, routeKey: PageRouteKey) {
   return `/${locale}${routePaths[routeKey]}`
 }
 
-/** Preview-only metadata. Production publication and origin remain release gates. */
+/** Preview-only metadata. Relative paths resolve against metadataBase (SITE_URL, default https://chits.fund); production publication stays a release gate. */
 export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey): Metadata {
   const label = labels[locale][routeKey]
   const identity = locale === 'ta' ? 'ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Devi Karumari Amman Chit Funds'

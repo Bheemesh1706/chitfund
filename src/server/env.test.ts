@@ -9,6 +9,12 @@ describe('parseRuntimeEnv', () => {
     expect(result.previewEnquirySinkEnabled).toBe(true)
   })
 
+  it('defaults the public site origin to the production domain and validates overrides', () => {
+    expect(parseRuntimeEnv({ APP_ENV: 'local' }).siteUrl).toBe('https://chits.fund')
+    expect(parseRuntimeEnv({ APP_ENV: 'local', SITE_URL: 'https://chits.fund/' }).siteUrl).toBe('https://chits.fund')
+    expect(() => parseRuntimeEnv({ APP_ENV: 'local', SITE_URL: 'chits.fund' })).toThrow('SITE_URL')
+  })
+
   it('rejects preview fixture seeding before any production database use', () => {
     expect(() => parseRuntimeEnv({
       APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', MOCK_SEED_ENABLED: 'true', PREVIEW_ENQUIRY_SINK_ENABLED: 'false',
