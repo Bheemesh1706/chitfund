@@ -47,7 +47,7 @@ Updated: 2026-11-19 (owner-confirmed facts applied in phase `phase/08-owner-conf
 | R01 | Incorporated 8 December 2025 under the Companies Act, 2013 | May appear in About/FAQ with the licence limitation beside it | Verified preview - E1 |
 | R02 | CIN U64990TN2025PTC186839 | May appear in the registration evidence section | Verified preview - E1 |
 | R03 | Registered office per MCA: A105, VGN Temple Town, Sivan Koil Street, Thiruverkadu, Poonamallee, Tiruvallur 600077, Tamil Nadu | Evidence only; not shown on the public site. Distinct from the branch office in R05 | Verified preview - E1 |
-| R05 | Branch office: Shop No. 6, Commercial Building, VGN Temple Town, Sivan Kovil Street, Thiruverkadu, Chennai – 600077. Tamil (signboard): கடை எண்.6, வணிக வளாகம், VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு, திருவேற்காடு, சென்னை – 600077 | Public branch address on Branch and Contact pages. Directions/map link stays pending: no map destination supplied | Owner-confirmed - E3. Native Tamil review of surrounding labels pending |
+| R05 | Branch office: Shop No. 6, Commercial Building, VGN Temple Town, Sivan Kovil Street, Thiruverkadu, Chennai – 600077. Tamil (signboard): கடை எண்.6, வணிக வளாகம், VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு, திருவேற்காடு, சென்னை – 600077 | Public branch address on Branch and Contact pages. Directions use K06 | Owner-confirmed - E3. Native Tamil review of surrounding labels pending |
 | R06 | Office open to walk-ins Monday to Saturday 10:00-19:00; closed Sunday | Shown as office hours with a walk-in note. Tamil wording is assistant-written | Owner-confirmed - E3; Tamil needs native review |
 | R04 | PAN and TAN shown on E1 | Do not copy to the public website | Private/unnecessary for the current public information purpose |
 
@@ -60,6 +60,7 @@ Updated: 2026-11-19 (owner-confirmed facts applied in phase `phase/08-owner-conf
 | K03 | Email devikarumariamman.chit@gmail.com | Shown with a `mailto:` link | Owner-confirmed - E3 |
 | K04 | Enquiries are kept in Payload admin only; no email or WhatsApp delivery; P Balamurugan responds | Contact page says the preview form sends no email or WhatsApp message. The responder name is internal and is not published (no staff slot exists). Production enquiry writes stay refused (D-051) | Owner-confirmed - E3; retention and rate-limit design pending |
 | K05 | Production domain https://chits.fund | `SITE_URL` default, metadataBase, canonical URLs and sitemap. Pages stay noindex until launch | Owner-confirmed - E3; hosting is the owner's |
+| K06 | Map link https://maps.app.goo.gl/WvPpFNKZD6A5xLAB7 | "Get directions" new-tab link on Branch and Contact pages (D-054). **TEMPORARY**: the owner's Google Business listing is under review. Follow-up: replace with the approved listing link and re-check the destination. Not opened by the assistant, so the destination is unverified. Tamil label (வழிகாட்டுதல் பெறுக (புதிய தாவலில் திறக்கும்)) needs native review | Owner-confirmed - E3; temporary |
 
 ## Owner-supplied plan combinations
 
@@ -96,7 +97,7 @@ P Balamurugan is the internal enquiry responder (E3); the name is not published.
 ## Required next inputs
 
 1. ~~Chit-fund licence/registration documents~~ - Owner-declined (E4). "Licensed", "no defaulters", "two-week settlement" stay blocked.
-2. Google Maps destination if a directions link is wanted (visiting-office address itself is confirmed).
+2. Replace the temporary directions link (K06) with the real link after Google Business approval.
 3. Group-level agreement particulars, commencement dates and availability for each plan.
 4. Evidence and approved scope for experience, batch/customer counts and default-history claims.
 5. Native Tamil review (list above), legal review and named publisher approval.
