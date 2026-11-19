@@ -388,6 +388,7 @@ export interface Branch {
   phone?: string | null;
   email?: string | null;
   openingHours?: string | null;
+  directionsUrl?: string | null;
   directionsStatus: 'pending' | 'available';
   contactStatus: 'pending' | 'verified';
   stableKey: string;
@@ -799,6 +800,7 @@ export interface BranchesSelect<T extends boolean = true> {
   phone?: T;
   email?: T;
   openingHours?: T;
+  directionsUrl?: T;
   directionsStatus?: T;
   contactStatus?: T;
   stableKey?: T;

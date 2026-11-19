@@ -87,7 +87,7 @@ describe('mock seed', () => {
   it('applies the owner-confirmed contact, plan-term and privacy facts', () => {
     const fixtures = createFixtures(referenceTime)
     const branch = fixtures.find((item) => item.collection === 'branches')!.data as Record<string, unknown>
-    expect(branch).toMatchObject({ phone: '+91 97901 93052', email: 'devikarumariamman.chit@gmail.com', contactStatus: 'verified', directionsStatus: 'pending' })
+    expect(branch).toMatchObject({ phone: '+91 97901 93052', email: 'devikarumariamman.chit@gmail.com', contactStatus: 'verified', directionsStatus: 'available', directionsUrl: 'https://maps.app.goo.gl/WvPpFNKZD6A5xLAB7' })
     expect(JSON.stringify(branch.openingHours)).toContain('Monday to Saturday, 10:00 am to 7:00 pm; closed on Sunday')
     for (const plan of fixtures.filter((item) => item.collection === 'plans')) {
       const data = plan.data as Record<string, { en: string }>

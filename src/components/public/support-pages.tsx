@@ -27,6 +27,14 @@ export function ContactDetails({ locale, branch }: { locale: PublicLocale; branc
   </dl>
 }
 
+const directionsText = { en: 'Get directions (opens in a new tab)', ta: 'வழிகாட்டுதல் பெறுக (புதிய தாவலில் திறக்கும்)' } as const
+
+/** Owner-supplied map link; rendered only when the serializer approved the URL and status. */
+export function DirectionsLink({ locale, branch }: { locale: PublicLocale; branch: PublicBranch }) {
+  if (!branch.directionsUrl) return null
+  return <div className="support-actions"><Button asChild variant="outline"><a href={branch.directionsUrl} target="_blank" rel="noopener noreferrer" data-qa="branch-directions-link">{directionsText[locale]}</a></Button></div>
+}
+
 export function FaqPage({ locale, faqs }: { locale: PublicLocale; faqs: PublicFaq[] }) {
   if (locale === 'ta') return <PageFrame pageKey="faqs" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="faqs" /></PageFrame>
   return <PageFrame pageKey="faqs"><p className="sample-label">{sample}</p><h1>Frequently asked questions</h1><p className="page-lead">These are preview questions only. Confirm regulated or financial details with the branch.</p><FaqSearch faqs={faqs} /></PageFrame>
@@ -34,7 +42,7 @@ export function FaqPage({ locale, faqs }: { locale: PublicLocale; faqs: PublicFa
 
 export function BranchPage({ locale, branches }: { locale: PublicLocale; branches: PublicBranch[] }) {
   if (locale === 'ta') return <PageFrame pageKey="branch" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="branch" /></PageFrame>
-  return <PageFrame pageKey="branch"><p className="sample-label">{sample}</p><h1>Branch information</h1>{branches.length ? branches.map((branch) => <section className="info-card" key={`${branch.name}-${branch.locality}`}><h2>{branch.name}</h2><p>{branch.locality}</p>{branch.addressLines?.map((line) => <p key={line}>{line}</p>)}{branch.verifiedContactAvailable ? <ContactDetails locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-contact-status">Contact details pending verification</Button></div><p id="branch-contact-status" className="support-reason">No phone, email or message link is available until it is verified.</p></>}<div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-directions-status">Directions pending verification</Button></div><p id="branch-directions-status" className="support-reason">No map or directions link is available until it is verified.</p></section>) : <RouteState kind="empty" locale={locale} routeKey="branch" />}<Link className="reset-link" href={routeHref(locale, 'faqs')}>View sample FAQs</Link></PageFrame>
+  return <PageFrame pageKey="branch"><p className="sample-label">{sample}</p><h1>Branch information</h1>{branches.length ? branches.map((branch) => <section className="info-card" key={`${branch.name}-${branch.locality}`}><h2>{branch.name}</h2><p>{branch.locality}</p>{branch.addressLines?.map((line) => <p key={line}>{line}</p>)}{branch.verifiedContactAvailable ? <ContactDetails locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-contact-status">Contact details pending verification</Button></div><p id="branch-contact-status" className="support-reason">No phone, email or message link is available until it is verified.</p></>}{branch.directionsUrl ? <DirectionsLink locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-directions-status">Directions pending verification</Button></div><p id="branch-directions-status" className="support-reason">No map or directions link is available until it is verified.</p></>}</section>) : <RouteState kind="empty" locale={locale} routeKey="branch" />}<Link className="reset-link" href={routeHref(locale, 'faqs')}>View sample FAQs</Link></PageFrame>
 }
 
 export function LegalPage({ locale, kind, document }: { locale: PublicLocale; kind: string; document: PublicLegalDocument | { status: 'pending'; kind: string } | null }) {

@@ -11,4 +11,13 @@ describe('public branch contact', () => {
     expect((await getPublicBranches(branchReader('verified'), 'en'))[0]).toMatchObject({ verifiedContactAvailable: true, ...contact })
     expect((await getPublicBranches(branchReader('pending'), 'en'))[0]).not.toHaveProperty('phone')
   })
+
+  it('exposes a directions link only when available and on an allowed Google Maps https URL', async () => {
+    const withUrl = (directionsStatus: string, directionsUrl: string) => ({ ...reader, findBranches: async () => [{ ...production, name: 'Branch', locality: 'Thiruverkadu', directionsStatus, directionsUrl, contactStatus: 'pending' }] })
+    expect((await getPublicBranches(withUrl('available', 'https://maps.app.goo.gl/abc'), 'en'))[0]).toMatchObject({ directionsStatus: 'available', directionsUrl: 'https://maps.app.goo.gl/abc' })
+    for (const bad of [withUrl('pending', 'https://maps.app.goo.gl/abc'), withUrl('available', 'http://maps.app.goo.gl/abc'), withUrl('available', 'https://example.com/maps/abc')]) {
+      expect((await getPublicBranches(bad, 'en'))[0]).toMatchObject({ directionsStatus: 'pending' })
+      expect((await getPublicBranches(bad, 'en'))[0]).not.toHaveProperty('directionsUrl')
+    }
+  })
 })

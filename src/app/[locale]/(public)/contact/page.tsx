@@ -1,6 +1,6 @@
 import { EnquiryForm } from '@/features/enquiry/enquiry-form'
 import { PageFrame } from '@/components/site/page-frame'
-import { ContactDetails } from '@/components/public/support-pages'
+import { ContactDetails, DirectionsLink } from '@/components/public/support-pages'
 import { getPublicReaders } from '@/server/public-readers'
 import { getPublicBranches } from '@/server/public-support'
 import { getPlanEnquiryContext, getPublishedPlans } from '@/server/public-plans'
@@ -19,5 +19,5 @@ export default async function ContactPage({ params, searchParams }: { params: Pr
   const [plans, branches] = await Promise.all([getPublishedPlans(readers.plans, locale), getPublicBranches(readers.support, locale)])
   const context = getPlanEnquiryContext(plans, rawPlan)
   const text = locale === 'ta' ? { title: 'கிளையை தொடர்புகொள்ளவும்', lead: 'விரைவான பதிலுக்கு அலுவலகத்தை அழைக்கவும். இந்த முன்னோட்டப் படிவம் இணையதள ஓட்டத்தைச் சோதிக்க மட்டுமே; இது மின்னஞ்சல் அல்லது WhatsApp மூலம் செய்தி அனுப்பாது.' } : { title: 'Contact the branch', lead: 'For a quick answer, call the office. This preview form only tests the website flow; it does not send an email or WhatsApp message.' }
-  return <PageFrame pageKey="contact"><h1>{text.title}</h1><p className="page-lead">{text.lead}</p>{branches[0] ? <ContactDetails locale={locale} branch={branches[0]} /> : null}<EnquiryForm locale={locale} plan={context ? { id: context.id, name: context.name, stableKey: context.stableKey } : undefined} /></PageFrame>
+  return <PageFrame pageKey="contact"><h1>{text.title}</h1><p className="page-lead">{text.lead}</p>{branches[0] ? <><ContactDetails locale={locale} branch={branches[0]} /><DirectionsLink locale={locale} branch={branches[0]} /></> : null}<EnquiryForm locale={locale} plan={context ? { id: context.id, name: context.name, stableKey: context.stableKey } : undefined} /></PageFrame>
 }

@@ -15,4 +15,11 @@ describe('content release policy', () => {
     const issues = checkContentPolicy([{ ...approvedProduction, stableKey: 'page:preview', data: { ...approvedProduction.data, publicationTarget: 'preview', approvedForPreview: false, previewLabel: '', title: { en: 'Approved', ta: 'அங்கீகரிக்கப்பட்டது' } } }], 'preview')
     expect(issues).toEqual(expect.arrayContaining([{ stableKey: 'page:preview', code: 'preview-approval-missing' }, { stableKey: 'page:preview', code: 'preview-label-missing' }]))
   })
+  it('allows only an approved Google Maps directionsUrl; any other URL stays blocked', () => {
+    const at = (data: Record<string, unknown>) => checkContentPolicy([{ ...approvedProduction, data: { ...approvedProduction.data, ...data } }], 'production', new Date('2026-09-19T04:30:00Z')).map((issue) => issue.code)
+    expect(at({ directionsUrl: 'https://maps.app.goo.gl/abc' })).toEqual([])
+    expect(at({ branch: { directionsUrl: 'https://maps.app.goo.gl/abc' } })).toEqual([])
+    expect(at({ directionsUrl: 'https://example.com/x' })).toContain('unverified-contact-or-action-url')
+    expect(at({ website: 'https://maps.app.goo.gl/abc' })).toContain('unverified-contact-or-action-url')
+  })
 })
