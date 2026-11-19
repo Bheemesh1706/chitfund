@@ -2018,6 +2018,9 @@ export const branches = pgTable(
   "branches",
   {
     id: serial("id").primaryKey(),
+    phone: varchar("phone"),
+    email: varchar("email"),
+    directionsUrl: varchar("directions_url"),
     directionsStatus: enum_branches_directions_status("directions_status"),
     contactStatus: enum_branches_contact_status("contact_status"),
     stableKey: varchar("stable_key"),
@@ -2083,6 +2086,7 @@ export const branches_locales = pgTable(
   {
     name: varchar("name"),
     locality: varchar("locality"),
+    openingHours: varchar("opening_hours"),
     id: serial("id").primaryKey(),
     _locale: enum__locales("_locale").notNull(),
     _parentID: integer("_parent_id").notNull(),
@@ -2131,6 +2135,9 @@ export const _branches_v = pgTable(
     parent: integer("parent_id").references(() => branches.id, {
       onDelete: "set null",
     }),
+    version_phone: varchar("version_phone"),
+    version_email: varchar("version_email"),
+    version_directionsUrl: varchar("version_directions_url"),
     version_directionsStatus: enum__branches_v_version_directions_status(
       "version_directions_status",
     ),
@@ -2237,6 +2244,7 @@ export const _branches_v_locales = pgTable(
   {
     version_name: varchar("version_name"),
     version_locality: varchar("version_locality"),
+    version_openingHours: varchar("version_opening_hours"),
     id: serial("id").primaryKey(),
     _locale: enum__locales("_locale").notNull(),
     _parentID: integer("_parent_id").notNull(),

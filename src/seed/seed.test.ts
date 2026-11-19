@@ -80,7 +80,25 @@ describe('mock seed', () => {
     const fixture = createFixtures(referenceTime).find((item) => item.collection === 'branches')!
     await createPayloadSeedAdapter(payload).create('branches', fixture.data)
     expect(calls).toHaveLength(2)
-    expect(calls[0]).toMatchObject({ locale: 'en', data: { addressLines: [{ line: 'A105, VGN Temple Town' }, { line: 'Sivan Koil Street, Thiruverkadu' }, { line: 'Poonamallee, Tiruvallur — 600077, Tamil Nadu' }] } })
-    expect(calls[1]).toMatchObject({ locale: 'ta', data: { addressLines: [{ line: 'A105, VGN Temple Town' }, { line: 'சிவன் கோவில் தெரு, திருவேற்காடு' }, { line: 'பூந்தமல்லி, திருவள்ளூர் — 600077, தமிழ்நாடு' }] } })
+    expect(calls[0]).toMatchObject({ locale: 'en', data: { addressLines: [{ line: 'Shop No. 6, Commercial Building' }, { line: 'VGN Temple Town, Sivan Kovil Street' }, { line: 'Thiruverkadu, Chennai – 600077' }] } })
+    expect(calls[1]).toMatchObject({ locale: 'ta', data: { addressLines: [{ line: 'கடை எண்.6, வணிக வளாகம்' }, { line: 'VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு' }, { line: 'திருவேற்காடு, சென்னை – 600077' }] } })
+  })
+
+  it('applies the owner-confirmed contact, plan-term and privacy facts', () => {
+    const fixtures = createFixtures(referenceTime)
+    const branch = fixtures.find((item) => item.collection === 'branches')!.data as Record<string, unknown>
+    expect(branch).toMatchObject({ phone: '+91 97901 93052', email: 'devikarumariamman.chit@gmail.com', contactStatus: 'verified', directionsStatus: 'available', directionsUrl: 'https://maps.app.goo.gl/WvPpFNKZD6A5xLAB7' })
+    expect(JSON.stringify(branch.openingHours)).toContain('Monday to Saturday, 10:00 am to 7:00 pm; closed on Sunday')
+    for (const plan of fixtures.filter((item) => item.collection === 'plans')) {
+      const data = plan.data as Record<string, { en: string }>
+      expect(data.groupSize.en).toBe('20 members per group')
+      expect(data.duration.en).toContain('20 months')
+      expect(data.commissionCharges.en).toContain('5% of the chit value')
+      expect(data.securityEligibility.en).toMatch(/Aadhaar and PAN.*guarantor.*promissory note/)
+      expect(data.auctionMethod.en).toMatch(/office and online.*varies by group/)
+      expect(data).not.toHaveProperty('latePaymentImplications')
+    }
+    const publicText = JSON.stringify(fixtures.filter((item) => ['pages', 'plans', 'faqs', 'branches'].includes(item.collection)).map((item) => ({ ...item.data, approvalNotes: undefined, sourceReference: undefined })))
+    expect(publicText).not.toMatch(/penalt|Balamurugan|wa\.me|licensed by|A105/i)
   })
 })

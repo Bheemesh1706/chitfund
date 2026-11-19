@@ -18,5 +18,5 @@ test('E2E-UI-12 gives preview enquiry a public-safe outcome, not a staff record'
   await page.goto('/en/contact')
   await expect(page.locator('form[data-qa="enquiry-form"]')).toBeVisible()
   await expect(page.locator('a[href*="/api/enquiries"], a[href*="enquiry-sink"]')).toHaveCount(0)
-  await expect(page.getByText('It does not send a message to the branch.')).toBeVisible()
+  await expect(page.getByText('it does not send an email or WhatsApp message.')).toBeVisible()
 })

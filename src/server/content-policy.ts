@@ -1,3 +1,5 @@
+import { isAllowedDirectionsUrl } from '@/lib/directions-url'
+
 export type ContentPolicyTarget = 'preview' | 'production'
 export type ContentPolicyCandidate = {
   collection: string
@@ -18,6 +20,13 @@ function stringLeaves(value: unknown): string[] {
   if (value && typeof value === 'object') return Object.values(value as Record<string, unknown>).flatMap(stringLeaves)
   return []
 }
+/** Leaves minus the one purpose-built, host-validated `directionsUrl` field (also when nested in a populated relation). */
+function leavesWithoutApprovedDirections(value: unknown): string[] {
+  if (typeof value === 'string') return [value]
+  if (Array.isArray(value)) return value.flatMap(leavesWithoutApprovedDirections)
+  if (value && typeof value === 'object') return Object.entries(value as Record<string, unknown>).flatMap(([key, entry]) => key === 'directionsUrl' && isAllowedDirectionsUrl(entry) ? [] : leavesWithoutApprovedDirections(entry))
+  return []
+}
 function hasTamil(value: unknown): boolean { return stringLeaves(value).some((entry) => /[\u0B80-\u0BFF]/.test(entry)) }
 function hasVisiblePreviewLabel(data: Record<string, unknown>): boolean {
   const visibleValues = ['previewLabel', 'title', 'description', 'blocks', 'summary', 'answer', 'body', 'caption', 'alt', 'name', 'publicVenueLabel', 'correctionText']
@@ -30,7 +39,7 @@ function issuesFor(candidate: ContentPolicyCandidate, target: ContentPolicyTarge
   const issues: ContentPolicyIssue[] = []
   if (!stableKey.trim()) issues.push(issue('stable-key-missing'))
   if (leaves.some((value) => PLACEHOLDER_PATTERN.test(value))) issues.push(issue('placeholder-token'))
-  if (leaves.some((value) => INVALID_CONTACT_OR_ACTION.test(value))) issues.push(issue('unverified-contact-or-action-url'))
+  if (leavesWithoutApprovedDirections(data).some((value) => INVALID_CONTACT_OR_ACTION.test(value))) issues.push(issue('unverified-contact-or-action-url'))
   if (target === 'production' && !data.owner) issues.push(issue('owner-missing'))
   if (target === 'production' && !data.sourceReference) issues.push(issue('source-reference-missing'))
   if (target === 'production' && (!data.publisherApproval || data.publisherApproval === 'pending')) issues.push(issue('publisher-approval-missing'))

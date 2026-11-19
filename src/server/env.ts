@@ -12,6 +12,8 @@ export type RuntimeEnv = {
   enquiryEncryptionKey: string
   enquiryEncryptionKeyId: string
   seedReferenceTime: string
+  /** Public origin used for metadataBase, canonical URLs and the sitemap. */
+  siteUrl: string
 }
 
 type EnvSource = Record<string, string | undefined>
@@ -28,6 +30,16 @@ function bool(value: string | undefined, fallback: boolean): boolean {
   if (value === 'true') return true
   if (value === 'false') return false
   throw new Error(`Expected a boolean value, received ${value}`)
+}
+
+export const DEFAULT_SITE_URL = 'https://chits.fund'
+
+function siteOrigin(value: string | undefined): string {
+  const raw = value?.trim() || DEFAULT_SITE_URL
+  let url: URL
+  try { url = new URL(raw) } catch { throw new Error('SITE_URL must be an absolute http(s) URL') }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('SITE_URL must be an absolute http(s) URL')
+  return url.origin
 }
 
 export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
@@ -75,6 +87,7 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
     enquiryEncryptionKey: isProduction ? (source.ENQUIRY_ENCRYPTION_KEY ?? '') : required(source.ENQUIRY_ENCRYPTION_KEY ?? (appEnv === 'local' ? 'q9F1WW6JTIia6NSWBNIXjBeOqzai4lCFxYR0dH5l8S4=' : undefined), 'ENQUIRY_ENCRYPTION_KEY'),
     enquiryEncryptionKeyId: source.ENQUIRY_ENCRYPTION_KEY_ID ?? (appEnv === 'local' ? 'local-preview-v1' : 'preview-v1'),
     seedReferenceTime: source.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z',
+    siteUrl: siteOrigin(source.SITE_URL),
   }
 }
 

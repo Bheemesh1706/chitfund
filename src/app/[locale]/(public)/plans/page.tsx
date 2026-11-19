@@ -15,7 +15,7 @@ import type { PlanDisclosureKey, PublicPlan } from '@/server/public-plans'
 const value = (input: string | string[] | undefined) => typeof input === 'string' ? input : undefined
 const allowedGoals = new Set(['monthly-savings', 'planned-expense', 'general'])
 const allowedComfort = new Set(['starting', 'regular', 'flexible'])
-const disclosureLabels: Record<PlanDisclosureKey, string> = { frequency: 'Frequency', duration: 'Duration', groupSize: 'Group size', auctionMethod: 'Auction method', commissionCharges: 'Charges', securityEligibility: 'Security / eligibility', latePaymentImplications: 'Late-payment implications', agreementParticulars: 'Agreement particulars' }
+const disclosureLabels: Record<PlanDisclosureKey, string> = { frequency: 'Frequency', duration: 'Duration', groupSize: 'Group size', auctionMethod: 'Auction method', commissionCharges: 'Charges', securityEligibility: 'Security / eligibility', agreementParticulars: 'Agreement particulars' }
 function PlanDisclosures({ plan, locale }: { plan: PublicPlan; locale: string }) {
   return <dl className="plan-disclosures" data-qa="plan-disclosures">{(Object.keys(disclosureLabels) as PlanDisclosureKey[]).map((key) => {
     const disclosure = plan.disclosures[key]

@@ -12,12 +12,17 @@ test('E2E-UI-09 filters server-provided FAQ records and uses keyboard-native dis
   await expect(disclosure).toHaveAttribute('open', '')
 })
 
-test('E2E-UI-09 keeps unverified branch recovery visibly inert and Tamil support pending', async ({ page }) => {
+test('E2E-UI-09 shows owner-confirmed branch contact and directions link, and keeps Tamil support pending', async ({ page }) => {
   await page.goto('/en/branch')
-  await expect(page.getByRole('button', { name: 'Contact details pending verification' })).toBeDisabled()
-  await expect(page.getByRole('button', { name: 'Directions pending verification' })).toBeDisabled()
-  await expect(page.locator('[data-qa="screen-branch-frame"] a[href^="tel:"]')).toHaveCount(0)
-  await expect(page.locator('[data-qa="screen-branch-frame"] a[href^="mailto:"]')).toHaveCount(0)
+  const directions = page.locator('[data-qa="branch-directions-link"]')
+  await expect(directions).toHaveAttribute('href', 'https://maps.app.goo.gl/WvPpFNKZD6A5xLAB7')
+  await expect(directions).toHaveAttribute('target', '_blank')
+  await expect(directions).toHaveAttribute('rel', /noopener/)
+  await expect(page.getByRole('button', { name: 'Directions pending verification' })).toHaveCount(0)
+  await expect(page.locator('[data-qa="screen-branch-frame"] a[href="tel:+919790193052"]')).toHaveCount(1)
+  await expect(page.locator('[data-qa="screen-branch-frame"] a[href="mailto:devikarumariamman.chit@gmail.com"]')).toHaveCount(1)
+  await expect(page.locator('[data-qa="screen-branch-frame"] a[href*="wa.me"], [data-qa="screen-branch-frame"] a[href*="whatsapp"]')).toHaveCount(0)
+  await expect(page.locator('[data-qa="contact-details"]')).toContainText('Monday to Saturday')
   await page.goto('/ta/faqs')
   await expect(page.locator('[data-qa="screen-faqs-state"]')).toContainText('தமிழ் உள்ளடக்க அங்கீகாரம் நிலுவையில் உள்ளது')
   await expect(page.locator('body')).not.toContainText('Frequently asked questions')
