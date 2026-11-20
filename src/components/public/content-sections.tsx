@@ -6,8 +6,8 @@ import type { PublicPlan } from '@/server/public-plans'
 import type { PublicLocale } from '@/server/route-registry'
 
 const copy = {
-  en: { sample: 'Sample content — preview only', plans: 'Owner-supplied plan examples', auctions: 'Auction preview', how: 'How chits work', viewPlans: 'Review draft plans', viewAuctions: 'View auction notices', noPlans: 'No owner-supplied draft plans are available yet.', noAuctions: 'No sample auction notices are available yet.' },
-  ta: { sample: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்', plans: 'உரிமையாளர் வழங்கிய திட்ட உதாரணங்கள்', auctions: 'ஏல முன்னோட்டம்', how: 'சீட்டுகள் எவ்வாறு செயல்படுகின்றன', viewPlans: 'வரைவு திட்டங்களை மதிப்பாய்வு செய்யவும்', viewAuctions: 'ஏல அறிவிப்புகளைப் பார்க்கவும்', noPlans: 'உரிமையாளர் வழங்கிய வரைவு திட்டங்கள் இன்னும் இல்லை.', noAuctions: 'மாதிரி ஏல அறிவிப்புகள் இன்னும் இல்லை.' },
+  en: { sample: 'Sample content — preview only', plans: 'Owner-supplied plan examples', auctions: 'Auction preview', how: 'How chits work', viewPlans: 'Explore example plans', viewAuctions: 'View auction notices', noPlans: 'No owner-supplied draft plans are available yet.', noAuctions: 'No sample auction notices are available yet.' },
+  ta: { sample: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்', plans: 'உரிமையாளர் வழங்கிய திட்ட உதாரணங்கள்', auctions: 'ஏல முன்னோட்டம்', how: 'சீட்டுகள் எவ்வாறு செயல்படுகின்றன', viewPlans: 'மாதிரி திட்டங்களைப் பாருங்கள்', viewAuctions: 'ஏல அறிவிப்புகளைப் பார்க்கவும்', noPlans: 'உரிமையாளர் வழங்கிய வரைவு திட்டங்கள் இன்னும் இல்லை.', noAuctions: 'மாதிரி ஏல அறிவிப்புகள் இன்னும் இல்லை.' },
 } as const
 
 export function SampleLabel({ locale }: { locale: PublicLocale }) { return <p className="sample-label">{copy[locale].sample}</p> }

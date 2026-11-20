@@ -12,6 +12,7 @@ const statuses: readonly AuctionStatus[] = ['scheduled', 'in_progress', 'complet
 const string = (value: unknown) => typeof value === 'string' && value.trim() ? value : undefined
 const date = (value: unknown) => { const result = value instanceof Date ? value : typeof value === 'string' ? new Date(value) : new Date('invalid'); return Number.isNaN(result.getTime()) ? undefined : result }
 const positive = (value: unknown, fallback: number) => typeof value === 'string' && /^\d+$/.test(value) && Number(value) > 0 ? Number(value) : fallback
+const istDay = (value: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: INDIA_TIMEZONE, year: 'numeric', month: '2-digit', day: '2-digit' }).format(value)
 
 export async function listPublicAuctions(reader: AuctionReader, clock: Clock, args: { locale: PublicLocale; scope: AuctionScope; group?: string; from?: string; to?: string; page?: string; pageSize?: number }, appEnv: AppEnvironment = env.appEnv): Promise<AuctionResult> {
   const now = clock.now(); const invalidFilters: string[] = []; const unavailable = (): AuctionResult => ({ records: [], page: positive(args.page, 1), pageSize: args.pageSize === undefined ? 2 : Math.min(Math.max(args.pageSize, 1), 2), total: 0, totalPages: 0, appliedFilters: {}, generatedAt: now.toISOString(), availability: 'unavailable' })
@@ -29,8 +30,8 @@ export async function listPublicAuctions(reader: AuctionReader, clock: Clock, ar
     const scheduledAt = new Date(row.scheduledAt)
     if (args.group && row.groupReference !== args.group) return false
     if (from && scheduledAt < from || to && scheduledAt > to) return false
-    if (args.scope === 'current') return (row.status === 'scheduled' || row.status === 'in_progress') && row.freshness !== 'expired'
-    if (args.scope === 'upcoming') return row.status === 'scheduled' && scheduledAt > now
+    if (args.scope === 'current') return row.freshness !== 'expired' && (row.status === 'in_progress' || (row.status === 'scheduled' && istDay(scheduledAt) === istDay(now)))
+    if (args.scope === 'upcoming') return row.status === 'scheduled' && istDay(scheduledAt) > istDay(now)
     return true
   }).sort((a, b) => a.scheduledAt.localeCompare(b.scheduledAt) || a.id.localeCompare(b.id))
   const total = records.length; const totalPages = Math.ceil(total / pageSize); const slice = records.slice((page - 1) * pageSize, page * pageSize)

@@ -1,7 +1,7 @@
-import type { HTMLAttributes } from 'react'
+import type { ComponentProps, HTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
-export function Alert({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+export function Alert({ className, ...props }: ComponentProps<'div'>) {
   return <div className={cn('ui-alert', className)} role="status" {...props} />
 }
 
