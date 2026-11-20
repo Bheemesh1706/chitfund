@@ -8,7 +8,7 @@ test('E2E-UI-12 keeps the website a public informational surface', async ({ page
     await page.goto(`/en${route}`)
     await expect(page.locator('[data-qa="public-surface"]')).toBeVisible()
     await expect(page.locator('a[href^="/admin"], a[href*="enquiry-sink"], a[href*="staff"]')).toHaveCount(0)
-    await expect(page.locator('button, a').filter({ hasText: /staff|admin|publish|review/i })).toHaveCount(0)
+    await expect(page.locator('button, a').filter({ hasText: /\b(staff|admin|publish\w*|review\w*)\b/i })).toHaveCount(0)
     const output = (await page.locator('[data-qa="public-surface"]').innerText()).toLowerCase()
     for (const privateTerm of privateTerms) expect(output).not.toContain(privateTerm)
   }

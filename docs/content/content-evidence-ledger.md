@@ -77,6 +77,8 @@ All rows remain **draft examples**, not open groups or offers. Frequency and dur
 
 Tamil text for T01-T05 and R06/K-rows is assistant-written and **needs native Tamil review** before any Tamil publication: plan card terms, branch/contact labels (தொலைபேசி, மின்னஞ்சல், அலுவலக நேரம், அலுவலக முகவரி), the hours sentence, the contact-page lead and the revised plans/branch/contact page copy.
 
+Home plans CTA (D-056): Tamil **மாதிரி திட்டங்களைப் பாருங்கள்**, English "Explore example plans" from the mockup. Source: owner decision 2026-11-20, D-056. Status: **needs native Tamil review**.
+
 | Monthly contribution | Duration | Stated chit value |
 | ---: | ---: | ---: |
 | ₹5,000 | 20 months | ₹1 lakh |

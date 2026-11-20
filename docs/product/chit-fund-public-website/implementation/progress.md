@@ -98,3 +98,13 @@ UI constraints: separate `/en` and `/ta` routes; server components by default; c
 | 2026-11-19 | Owner-confirmed contact, office, hours, plan terms and production domain applied to preview fixtures and config; late payment omitted; no WhatsApp link; licence evidence owner-declined | `bac9800`, `f5d8607`, `fd02124`; D-047..D-053; `docs/content/content-evidence-ledger.md` | implemented-pending-tamil-legal-publisher-approval |
 | 2026-11-19 | Branch contact columns added by hand-written migration `20261119_000000_owner_confirmed_branch_contact`; applied locally, down SQL rehearsed in a rolled-back transaction | `bac9800`; `src/migrations/20261119_000000_owner_confirmed_branch_contact.ts` | implemented-pending-blank-db-rehearsal |
 | 2026-11-19 | Temporary Google Maps directions link added (`directionsUrl`, host-allowlisted, new-tab link, content-policy exemption for that field only); replace after Google Business approval | `c83f29e`; D-054, D-055; ledger K06; migration `20261119_000100_branch_directions_url` | implemented-temporary-pending-business-listing-approval |
+
+## Phase 09 — e2e green — 2026-11-20
+
+- Branch: `phase/09-e2e-green`; awaiting merge (not merged by the executor).
+- Result: first e2e run 63 passed / 41 failed; after fixes 104/104 passed (1.6 min).
+- Site bugs fixed: not-found/locale 404 (`experimental.globalNotFound` + `src/proxy.ts`), auction scope overlap, error retry (`retry()`), enquiry error summary focus, home plans CTA copy.
+- Stale tests updated: D-047 fixtures, Tamil string, ambiguous selectors, streaming-fallback duplicate `data-qa`, native select option.
+- Environment: macOS WebKit Tab (Alt+Tab), CSS `0ms`→`0s` accepted, cold dev compile budget.
+- Decisions: D-056 (auction scope and CTA copy), D-057 (e2e green fixes and environment items).
+- No live-browser, PostgreSQL or object-storage release gate is claimed by this entry (D-042 remains open).

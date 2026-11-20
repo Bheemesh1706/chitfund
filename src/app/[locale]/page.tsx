@@ -8,7 +8,7 @@ import { getPublishedPlans } from '@/server/public-plans'
 import { getPublicReaders } from '@/server/public-readers'
 import { isPublicLocale } from '@/server/route-registry'
 import { publicPageMetadata } from '@/lib/public-metadata'
-import { throwPreviewErrorOnce } from '@/lib/preview-error-once'
+import { throwPreviewErrorUntilRetry } from '@/lib/preview-error-once'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function LocaleHomePage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ __previewThrow?: string }> }) {
   const [{ locale }, query] = await Promise.all([params, searchParams])
   if (!isPublicLocale(locale)) notFound()
-  throwPreviewErrorOnce(query.__previewThrow)
+  await throwPreviewErrorUntilRetry(query.__previewThrow)
   const readers = await getPublicReaders(locale)
   const [page, plans, auctions] = await Promise.all([
     getPublishedPage(readers.content, locale, 'home'),
