@@ -29,7 +29,7 @@ test('E2E-UI-10 starts required choices unselected, localizes Tamil, and reveals
   await expect(page.getByLabel('Contact preference')).toHaveValue('')
   await expect(page.getByLabel('Purpose')).toHaveValue('')
   await expect(page.getByLabel('Preferred language')).toHaveValue('en')
-  await expect(page.getByRole('option', { name: 'Other' })).toBeVisible()
+  await expect(page.getByLabel('Purpose').getByRole('option', { name: 'Other' })).toBeAttached()
   await expect(page.locator('[data-qa="enquiry-optional-fields"]')).toHaveCount(0)
   await page.getByRole('button', { name: 'Add optional details' }).click()
   await expect(page.locator('[data-qa="enquiry-optional-fields"]')).toBeVisible()

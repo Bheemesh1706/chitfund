@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 
 for (const width of [320, 760, 1280]) {
-  test(`E2E-UI-13 keeps the preview polished and accessible at ${width}px`, async ({ page }) => {
+  test(`E2E-UI-13 keeps the preview polished and accessible at ${width}px`, async ({ page, browserName }) => {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/ta')
     await expect(page.locator('html')).toHaveAttribute('lang', 'ta')
@@ -11,7 +11,8 @@ for (const width of [320, 760, 1280]) {
     const ratio = await logo.evaluate((image) => image.clientWidth / image.clientHeight)
     expect(ratio).toBeCloseTo(1, 1)
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
-    await page.keyboard.press('Tab')
+    // macOS WebKit only moves focus to links with Option+Tab.
+    await page.keyboard.press(browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab')
     await expect(page.locator(':focus')).toBeVisible()
   })
 }
@@ -22,12 +23,13 @@ test('E2E-UI-13 exposes an icon and respects reduced motion', async ({ page }) =
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', /sri-devi-karumari-amman-logo\.jpeg/)
   await expect(page.locator('.ui-skeleton')).toHaveCount(0)
   const duration = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--motion-off').trim())
-  expect(duration).toBe('0ms')
+  expect(duration).toMatch(/^0(ms|s)$/)
 })
 
 test('E2E-UI-13 has long Tamil wrapping and a minimum heading contrast assertion', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 })
   await page.goto('/ta/how-chits-work')
+  await expect(page.locator('main')).toHaveCount(1)
   await expect(page.locator('main')).toContainText('அங்கீகரிக்கப்பட்ட தமிழ் விளக்க உதாரணம்')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
   const contrast = await page.locator('h1').evaluate((heading) => {

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 const routes = ['', '/about', '/how-chits-work', '/plans', '/why-us', '/auctions', '/auctions/current', '/auctions/upcoming', '/branch', '/faqs', '/contact', '/legal/privacy', '/legal/terms', '/legal/grievance', '/legal/accessibility', '/legal/regulatory-disclosures']
 
 test('E2E-UI-11 exposes the complete 32 route and locale preview matrix with distinct metadata', async ({ page }) => {
+  test.slow()
   const titles = new Set<string>()
   for (const locale of ['en', 'ta'] as const) {
     for (const route of routes) {

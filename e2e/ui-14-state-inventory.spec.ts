@@ -22,11 +22,13 @@ const screens = [
 for (const [path, key] of screens) {
   test(`E2E-UI-14 pins ${key} success, empty, loading and error screen states`, async ({ page }) => {
     await page.goto(`/en${path}`)
+    await expect(page.locator(`[data-qa="screen-${key}-frame"]`)).toHaveCount(1)
     await expect(page.locator(`[data-qa="screen-${key}-frame"]`)).toBeVisible()
 
     for (const state of ['empty', 'loading', 'error'] as const) {
       await page.goto(`/en${path}?__previewState=${state}`)
       const panel = page.locator(`[data-qa="screen-${key}-state"]`)
+      await expect(panel).toHaveCount(1)
       await expect(panel).toBeVisible()
       await expect(page.locator(`[data-qa="screen-${key}-preview-state"]`)).toHaveAttribute('data-preview-state', state)
       if (state === 'loading') await expect(panel).toHaveText(/Loading sample information/)
@@ -38,17 +40,21 @@ for (const [path, key] of screens) {
 test('E2E-UI-14 reaches the home empty-highlight and education unavailable recovery states', async ({ page }) => {
   await page.goto('/en?__previewState=empty')
   await expect(page.getByRole('heading', { name: 'No published preview highlights' })).toBeVisible()
+  await expect(page.locator('[data-qa="screen-home-state"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-home-state"]')).toBeVisible()
 
   await page.goto('/en/how-chits-work?__previewState=unavailable')
+  await expect(page.locator('[data-qa="screen-how-chits-work-state"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-how-chits-work-state"]')).toBeVisible()
   await expect(page.getByText('Information is temporarily unavailable')).toBeVisible()
 })
 
 test('E2E-UI-14 pins stale and unavailable auction safety recovery', async ({ page }) => {
   await page.goto('/en/auctions/current?__previewAuctionScenario=stale')
+  await expect(page.locator('[data-qa="auction-stale-preview"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="auction-stale-preview"]')).toContainText('Confirm with the branch before making plans')
   await page.goto('/en/auctions/current?__previewState=unavailable')
+  await expect(page.locator('[data-qa="screen-auctions-current-state"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-auctions-current-state"]')).toContainText('Information is temporarily unavailable')
   const recovery = page.locator('[data-qa="auction-unavailable-recovery"]')
   await expect(recovery).toContainText('Verified direct contact details are not available yet')
@@ -57,7 +63,7 @@ test('E2E-UI-14 pins stale and unavailable auction safety recovery', async ({ pa
 })
 
 test('E2E-UI-14 uses the locale error boundary reset callback and keeps home recovery', async ({ page }, testInfo) => {
-  await page.goto(`/en?__previewThrow=retry-${testInfo.project.name}`)
+  await page.goto(`/en?__previewThrow=retry-${testInfo.project.name}-${testInfo.workerIndex}-${Date.now()}`)
   await expect(page.locator('[data-qa="route-error-recovery"]')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Go to home' })).toHaveAttribute('href', '/en')

@@ -4,7 +4,7 @@ test('E2E-UI-09 filters server-provided FAQ records and uses keyboard-native dis
   await page.goto('/en/faqs')
   const search = page.getByRole('searchbox', { name: 'Search sample questions' })
   await expect(page.locator('details')).toHaveCount(6)
-  await search.fill('groups open')
+  await search.fill('open for subscription')
   await expect(page.locator('details')).toHaveCount(1)
   const disclosure = page.locator('details').first()
   await disclosure.locator('summary').focus()
@@ -24,12 +24,14 @@ test('E2E-UI-09 shows owner-confirmed branch contact and directions link, and ke
   await expect(page.locator('[data-qa="screen-branch-frame"] a[href*="wa.me"], [data-qa="screen-branch-frame"] a[href*="whatsapp"]')).toHaveCount(0)
   await expect(page.locator('[data-qa="contact-details"]')).toContainText('Monday to Saturday')
   await page.goto('/ta/faqs')
+  await expect(page.locator('[data-qa="screen-faqs-state"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-faqs-state"]')).toContainText('தமிழ் உள்ளடக்க அங்கீகாரம் நிலுவையில் உள்ளது')
   await expect(page.locator('body')).not.toContainText('Frequently asked questions')
 })
 
 test('E2E-UI-09 keeps pending legal material out of the preview', async ({ page }) => {
   await page.goto('/en/legal/privacy')
+  await expect(page.locator('[data-qa="screen-legal-privacy-state"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-legal-privacy-state"]')).toContainText('Content approval is pending')
   await expect(page.locator('body')).not.toContainText('This document is not legally approved')
 })

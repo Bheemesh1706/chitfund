@@ -26,6 +26,7 @@ test('E2E-UI-08 uses URL filters and pagination links', async ({ page }) => {
   await expect(page).toHaveURL(/group=SAMPLE-GROUP-2/)
   // Page two is an explicit empty pagination state with the fixed two-record preview page size.
   await page.goto('/en/auctions/upcoming?page=2')
+  await expect(page.locator('[data-qa="screen-auctions-upcoming-state"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-auctions-upcoming-state"]')).toBeVisible()
 })
 
