@@ -97,3 +97,13 @@ Until this step every public page sends `<meta name="robots" content="noindex, n
 - [ ] Open `/sitemap.xml`: every URL is absolute on `SITE_URL`, each `lastmod` is a real record date, and no page that shows "not available yet" is listed (Tamil legal pages and any pending legal document are omitted; they appear once approved).
 - [ ] Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 - [ ] To take the site out of search again, unset the variable and restart; pages return to `noindex` and `Disallow: /`.
+
+## 7. Caching (D-075)
+
+- Cached for 300 s and refreshed at once on a CMS publish: `/{locale}/about`, `how-chits-work`, `why-us`, `branch` and `legal/{kind}`. The first request after a start or deploy renders the page; nothing is rendered at build time, so `pnpm build` needs no database for these pages.
+- Rendered on every request (revalidated, never shared): `/{locale}` (home), `plans`, `faqs`, `contact`, `auctions`, `auctions/current`, `auctions/upcoming`. They send `Cache-Control: private, no-cache, max-age=0, must-revalidate`. Auction pages and the home auction preview follow the real clock; do not put a time-based cache in front of them.
+- `/admin`, `/api`, the enquiry endpoint, `/robots.txt` and `/sitemap.xml` stay dynamic.
+- The page cache lives in each instance (memory and `.next/cache`). A publish refreshes the instance that handled it. With more than one instance, either run one instance, or accept up to 300 s before the others show the change, or add a shared Next cache handler (not set up). A new build starts with an empty cache.
+- CDN: the cached pages send `s-maxage=300, stale-while-revalidate=31535700`. A CDN that honours it serves a published change up to 300 s late unless purged on publish; set the CDN to ignore these headers or purge by path if edits must show immediately. Never cache the pages in the "every request" list above at the CDN.
+- Checks on the real host: `curl -sI https://chits.fund/en/about` shows `s-maxage=300`; `curl -sI https://chits.fund/en/plans` shows `no-cache` and no `no-store`; publish an edit to the About page and reload it.
+
