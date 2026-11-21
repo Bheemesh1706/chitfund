@@ -108,3 +108,14 @@ UI constraints: separate `/en` and `/ta` routes; server components by default; c
 - Environment: macOS WebKit Tab (Alt+Tab), CSS `0ms`→`0s` accepted, cold dev compile budget.
 - Decisions: D-056 (auction scope and CTA copy), D-057 (e2e green fixes and environment items).
 - No live-browser, PostgreSQL or object-storage release gate is claimed by this entry (D-042 remains open).
+
+## Phase 10 — owner decisions round 2 — 2026-11-21
+
+- Branch: `phase/10-owner-decisions-round2` off `base` `337fdc4`; awaiting merge (not merged or pushed by the executor).
+- Enquiries (D-058..D-060): production storage enabled, Payload admin only, administrator read/delete, no email or WhatsApp; 6-month deletion via `pnpm enquiries:purge` (scheduled in production) plus request-time backstops; real hidden honeypot field and a database-backed 5-per-hour per-IP limit on top of the existing in-memory limiter; consent and draft privacy text state the 6-month retention. Operations: README "Enquiry retention".
+- Open groups (D-061): `groups.enrollmentStatus` and `startsOn`, migration `20261121_000000_open_group_status` (hand-written; up, down and up again rehearsed locally); plans-page Open groups section for the ₹1 lakh, ₹4 lakh and ₹20 lakh groups; label "Seats available — call to join", no seat counts; staff edit status in admin.
+- Trust claims (D-062): "Family chit tradition since 2001" and "500+ customers" published as owner-attested; blocked claims removed from public fixture copy.
+- Tests changed because the decision changed behaviour, not loosened: env tests (production now stores), enquiry service tests (production writes), ui-07 plan-1 heading (no longer "owner draft"). New tests cover retention, the admin sink surface, the shared limit, the honeypot (unit and e2e), open groups, trust-claim copy and consent text.
+- Gates on Node 20.19.5 / pnpm 9.15.9: typecheck, lint, 94 Vitest tests (25 files), webpack build, migrate (plus down/up rehearsal), seed (57 records, rerun), content-check (57 records), e2e 114/114 in 1.5 min (was 104). Purge verified against local PostgreSQL: a 6-month-old probe row was deleted by both the CLI and the admin-list backstop, a fresher row stayed, and a no-user read returned no plaintext.
+- Not claimed: production-host scheduler, header overwrite behaviour, blank-DB rehearsal, and the D-042 release gates. Tamil strings are unreviewed (ledger).
+
