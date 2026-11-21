@@ -178,6 +178,7 @@ export interface Media {
   caption?: string | null;
   rightsStatus: 'pending' | 'approved';
   storageKey?: string | null;
+  _objectKey?: string | null;
   stableKey: string;
   isMock?: boolean | null;
   approvedForPreview?: boolean | null;
@@ -192,7 +193,6 @@ export interface Media {
   legalReviewStatus: 'pending' | 'approved';
   publisherApproval: 'pending' | 'approved';
   approvalNotes?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -644,6 +644,7 @@ export interface MediaSelect<T extends boolean = true> {
   caption?: T;
   rightsStatus?: T;
   storageKey?: T;
+  _objectKey?: T;
   stableKey?: T;
   isMock?: T;
   approvedForPreview?: T;
@@ -658,7 +659,6 @@ export interface MediaSelect<T extends boolean = true> {
   legalReviewStatus?: T;
   publisherApproval?: T;
   approvalNotes?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
