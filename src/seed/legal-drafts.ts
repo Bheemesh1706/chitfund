@@ -16,8 +16,6 @@ const EMAIL = 'devikarumariamman.chit@gmail.com'
 const COMPANY_EN = 'Sri Devi Karumari Amman Chit Funds Private Limited'
 const COMPANY_TA = 'ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் பிரைவேட் லிமிடெட்'
 const CIN = 'U64990TN2025PTC186839'
-const REGISTERED_EN = 'A105, VGN Temple Town, Sivan Koil Street, Thiruverkadu, Poonamallee, Tiruvallur 600077, Tamil Nadu'
-const REGISTERED_TA = 'A105, VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு, திருவேற்காடு, பூந்தமல்லி, திருவள்ளூர் 600077, தமிழ்நாடு'
 const BRANCH_EN = 'Shop No. 6, Commercial Building, VGN Temple Town, Sivan Kovil Street, Thiruverkadu, Chennai – 600077'
 const BRANCH_TA = 'கடை எண்.6, வணிக வளாகம், VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு, திருவேற்காடு, சென்னை – 600077'
 const HOURS_EN = 'Monday to Saturday, 10:00 am to 7:00 pm. Closed on Sunday.'
@@ -154,7 +152,7 @@ const regulatoryEn = join([
   '## Company',
   `- Name: ${COMPANY_EN}\n- Corporate Identity Number (CIN): ${CIN}\n- Incorporated on 8 December 2025 under the Companies Act, 2013.`,
   '## Registered office',
-  REGISTERED_EN + '.',
+  '[[CA to confirm: whether the registered office address must be shown here (Companies Act 2013, s.12(3)(c))]]',
   '## Office where you can visit us',
   `${BRANCH_EN}.\n- Phone: ${PHONE}\n- Email: ${EMAIL}\n- Hours: ${HOURS_EN}`,
   '## Law that governs chit funds',
@@ -178,7 +176,7 @@ const regulatoryTa = join([
   '## நிறுவனம்',
   `- பெயர்: ${COMPANY_TA}\n- கார்ப்பரேட் அடையாள எண் (CIN): ${CIN}\n- நிறுவனங்கள் சட்டம், 2013-ன் கீழ் 8 டிசம்பர் 2025 அன்று பதிவு செய்யப்பட்டது.`,
   '## பதிவு செய்யப்பட்ட அலுவலகம்',
-  REGISTERED_TA + '.',
+  '[[CA to confirm: whether the registered office address must be shown here (Companies Act 2013, s.12(3)(c))]]',
   '## நீங்கள் எங்களைச் சந்திக்கக்கூடிய அலுவலகம்',
   `${BRANCH_TA}.\n- தொலைபேசி: ${PHONE}\n- மின்னஞ்சல்: ${EMAIL}\n- நேரம்: ${HOURS_TA}`,
   '## சீட்டு நிதிகளை ஆளும் சட்டம்',
