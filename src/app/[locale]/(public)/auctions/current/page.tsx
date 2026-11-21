@@ -6,8 +6,8 @@ import { isPublicLocale } from '@/server/route-registry'
 import { publicPageMetadata } from '@/lib/public-metadata'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { publicClock } from '@/server/public-clock'
 
-const clock = { now: () => new Date(process.env.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z') }
 const value = (input: string | string[] | undefined) => typeof input === 'string' ? input : undefined
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> { const { locale } = await params; return isPublicLocale(locale) ? publicPageMetadata(locale, 'auctions-current') : {} }
 export default async function CurrentAuctionsPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -15,6 +15,6 @@ export default async function CurrentAuctionsPage({ params, searchParams }: { pa
   if (!isPublicLocale(locale)) notFound()
   const reader = (await getPublicReaders(locale)).auctions
   const args = { locale, scope: 'current' as const, group: value(query.group), from: value(query.from), to: value(query.to), page: value(query.page) }
-  const [result, updates, groups] = await Promise.all([listPublicAuctions(reader, clock, args), listPublicAuctions(reader, clock, { locale, scope: 'overview', page: '2' }), reader.findPublicGroupReferences({ locale })])
+  const [result, updates, groups] = await Promise.all([listPublicAuctions(reader, publicClock, args), listPublicAuctions(reader, publicClock, { locale, scope: 'overview', page: '2' }), reader.findPublicGroupReferences({ locale })])
   return <PageFrame pageKey="auctions-current"><AuctionPage locale={locale} scope="current" result={result} groups={groups} updates={{ ...updates, records: updates.records.filter((record) => record.status === 'postponed' || record.status === 'cancelled') }} /></PageFrame>
 }

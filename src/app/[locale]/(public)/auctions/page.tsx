@@ -10,6 +10,7 @@ import { getPublicReaders } from '@/server/public-readers'
 import { listPublicAuctions, type AuctionResult } from '@/server/public-auctions'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { publicClock } from '@/server/public-clock'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -20,7 +21,7 @@ export default async function AuctionsOverviewPage({ params }: { params: Promise
   const { locale } = await params
   if (!isPublicLocale(locale)) notFound()
   const reader = (await getPublicReaders(locale)).auctions
-  const result = await listPublicAuctions(reader, { now: () => new Date(process.env.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z') }, { locale, scope: 'overview' })
+  const result = await listPublicAuctions(reader, publicClock, { locale, scope: 'overview' })
   return <AuctionOverview locale={locale} result={result} />
 }
 
