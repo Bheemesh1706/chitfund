@@ -38,7 +38,7 @@ describe('buildSitemapEntries', () => {
     expect(byUrl).not.toHaveProperty('https://chits.fund/en/branch')
   })
 
-  it('omits a legal page that is pending, bodiless, or Tamil, and keeps an approved English one', async () => {
+  it('omits a legal page that is pending, bodiless, or lacks approved Tamil, and keeps approved ones per locale', async () => {
     const entries = await build({
       legal: [
         doc({ kind: 'privacy', title: 'Privacy', body: 'Text', documentStatus: 'published', tamilReviewStatus: 'approved', updatedAt: '2026-11-03T00:00:00.000Z' }),
@@ -50,7 +50,8 @@ describe('buildSitemapEntries', () => {
     expect(urls).toContain('https://chits.fund/en/legal/privacy')
     expect(urls).not.toContain('https://chits.fund/en/legal/terms')
     expect(urls).not.toContain('https://chits.fund/en/legal/grievance')
-    expect(urls.filter((url) => url.includes('/ta/legal/'))).toEqual([])
+    // The fixture's privacy record has Tamil approved, so its Tamil page is listed; terms and grievance are not.
+    expect(urls.filter((url) => url.includes('/ta/legal/'))).toEqual(['https://chits.fund/ta/legal/privacy'])
   })
 
   it('includes the three auction pages only when a visible auction exists', async () => {
@@ -58,6 +59,14 @@ describe('buildSitemapEntries', () => {
     expect(withAuction.map((entry) => entry.url)).toEqual(expect.arrayContaining(['https://chits.fund/en/auctions', 'https://chits.fund/en/auctions/current', 'https://chits.fund/en/auctions/upcoming']))
     const mockOnly = await build({ auctions: [{ ...approved, isMock: true, updatedAt: '2026-11-10T00:00:00.000Z' }] })
     expect(mockOnly.map((entry) => entry.url)).not.toContain('https://chits.fund/en/auctions')
+  })
+})
+
+describe('Tamil legal pages in the sitemap (D-074)', () => {
+  const legal = (tamilReviewStatus: string) => [doc({ kind: 'privacy', title: 'Privacy', body: 'Text', documentStatus: 'published', tamilReviewStatus, updatedAt: '2026-11-03T00:00:00.000Z' })]
+  it('lists the Tamil page only once Tamil is approved', async () => {
+    expect((await build({ legal: legal('pending') })).map((entry) => entry.url)).not.toContain('https://chits.fund/ta/legal/privacy')
+    expect((await build({ legal: legal('approved') })).map((entry) => entry.url)).toContain('https://chits.fund/ta/legal/privacy')
   })
 })
 

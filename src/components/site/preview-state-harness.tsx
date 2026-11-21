@@ -19,7 +19,15 @@ function requestedState(value: string | null): PreviewState | null {
  * fixture, or production response: production builds statically return the
  * real page children, irrespective of query parameters.
  */
-export function PreviewStateHarness({ children, pageKey }: { children: ReactNode; pageKey: PageRouteKey | 'not-found' }) {
+/**
+ * Production returns the children untouched and never reads the query string, so cached pages stay prerenderable (D-075).
+ * `NODE_ENV` is inlined at build time, so the development seam below is removed from production bundles.
+ */
+export function PreviewStateHarness(props: { children: ReactNode; pageKey: PageRouteKey | 'not-found' }) {
+  return process.env.NODE_ENV === 'production' ? <>{props.children}</> : <PreviewStateSeam {...props} />
+}
+
+function PreviewStateSeam({ children, pageKey }: { children: ReactNode; pageKey: PageRouteKey | 'not-found' }) {
   const params = useSearchParams()
   const pathname = usePathname()
   const locale: PublicLocale = pathname?.split('/')[1] === 'ta' ? 'ta' : 'en'

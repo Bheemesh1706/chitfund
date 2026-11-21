@@ -1,3 +1,4 @@
+import { routePaths } from '@/components/site/site-routes'
 import { LOCALES } from './route-registry'
 
 export type RevalidationTarget = { paths: string[]; tags: string[] }
@@ -19,7 +20,8 @@ export function affectedPublicTargets(collection: string, document: PublishedPub
   if (collection === 'branches') return { paths: [...localePaths('/branch'), ...localePaths('/auctions')], tags: ['branches', 'auctions'] }
   if (collection === 'faqs') return localized('/faqs', 'faqs')
   if (collection === 'legal-documents') return localized(`/legal/${document.kind ?? ''}`, `legal:${document.kind ?? document.id}`)
-  if (collection === 'site-settings' || collection === 'navigation') return { paths: localePaths(''), tags: ['site-shell', ...LOCALES.map((locale) => `site-shell:${locale}`)] }
+  // The shell (header, footer, navigation, demo banner) is on every page, and cached pages (D-075) would otherwise keep the old one.
+  if (collection === 'site-settings' || collection === 'navigation') return { paths: Object.values(routePaths).flatMap(localePaths), tags: ['site-shell', ...LOCALES.map((locale) => `site-shell:${locale}`)] }
   return { paths: [], tags: [] }
 }
 

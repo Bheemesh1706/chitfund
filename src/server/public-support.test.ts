@@ -21,3 +21,18 @@ describe('public branch contact', () => {
     }
   })
 })
+
+describe('Tamil legal gating (D-008, D-011, D-074)', () => {
+  const tamil = (extra: Record<string, unknown>) => ({ findBranches: async () => [], findFaqs: async () => [], findLegal: async () => ({ ...production, kind: 'privacy', documentStatus: 'published', ...extra }) })
+  it('returns the Tamil document only when Tamil is approved and a title and body exist', async () => {
+    expect(await getLegalDocument(tamil({ title: 'தலைப்பு', body: 'உரை', tamilReviewStatus: 'approved' }), 'ta', 'privacy')).toMatchObject({ status: 'published', title: 'தலைப்பு', body: 'உரை' })
+  })
+  it('stays pending when Tamil review is pending, or the Tamil title or body is missing', async () => {
+    for (const extra of [{ title: 'தலைப்பு', body: 'உரை', tamilReviewStatus: 'pending' }, { title: 'தலைப்பு', tamilReviewStatus: 'approved' }, { body: 'உரை', tamilReviewStatus: 'approved' }, { title: 'தலைப்பு', body: '   ', tamilReviewStatus: 'approved' }]) {
+      expect(await getLegalDocument(tamil(extra), 'ta', 'privacy')).toEqual({ status: 'pending', kind: 'privacy' })
+    }
+  })
+  it('never lets an unapproved or mock record through in production, even with Tamil approved', async () => {
+    expect(await getLegalDocument(tamil({ title: 'தலைப்பு', body: 'உரை', tamilReviewStatus: 'approved', isMock: true }), 'ta', 'privacy', 'production')).toBeNull()
+  })
+})

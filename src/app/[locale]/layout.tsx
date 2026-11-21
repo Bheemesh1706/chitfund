@@ -8,7 +8,10 @@ import type { PublicSiteShell } from '@/server/public-content'
 import { isPublicLocale, type PublicLocale } from '@/server/route-registry'
 import { env } from '@/server/env'
 
-export const dynamic = 'force-dynamic'
+// Public pages are cached and regenerated at most every 300 s (D-075). A page that reads request data (query string,
+// headers) or must follow the real clock (home, auctions) is still rendered per request. A CMS publish also refreshes
+// the affected paths at once through revalidatePublicAfterChange.
+export const revalidate = 300
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   if (!isPublicLocale(locale)) return { metadataBase: new URL(env.siteUrl) }
