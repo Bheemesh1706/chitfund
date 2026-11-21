@@ -15,6 +15,8 @@ export type RuntimeEnv = {
   seedReferenceTime: string
   /** Public origin used for metadataBase, canonical URLs and the sitemap. */
   siteUrl: string
+  /** Launch switch (E2). False by default: every page sends noindex and robots.txt disallows everything. Only the exact value `true` enables indexing. */
+  siteIndexingEnabled: boolean
 }
 
 type EnvSource = Record<string, string | undefined>
@@ -90,6 +92,7 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
     enquiryEncryptionKeyId: source.ENQUIRY_ENCRYPTION_KEY_ID ?? (appEnv === 'local' ? 'local-preview-v1' : isProduction ? 'production-v1' : 'preview-v1'),
     seedReferenceTime: source.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z',
     siteUrl: siteOrigin(source.SITE_URL),
+    siteIndexingEnabled: source.SITE_INDEXING_ENABLED?.trim() === 'true',
   }
 }
 

@@ -29,4 +29,11 @@ describe('public route contract', () => {
       }
     }
   })
+
+  it('drops the noindex meta only when indexing is switched on', () => {
+    for (const locale of LOCALES) for (const routeKey of PAGE_ROUTE_KEYS) {
+      expect(publicPageMetadata(locale, routeKey, true).robots).toBeUndefined()
+      expect(publicPageMetadata(locale, routeKey, false).robots).toMatchObject({ index: false, follow: false })
+    }
+  })
 })

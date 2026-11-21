@@ -1,12 +1,14 @@
 import type { MetadataRoute } from 'next'
-import { PAGE_ROUTE_KEYS, LOCALES } from '@/server/route-registry'
-import { routePaths } from '@/components/site/site-routes'
 import { env } from '@/server/env'
+import { getPublicReaders } from '@/server/public-readers'
+import { buildSitemapEntries } from '@/server/sitemap-entries'
 
-/** The preview is deliberately noindex; this inventory is retained for production-origin review. */
-export default function sitemap(): MetadataRoute.Sitemap {
-  return LOCALES.flatMap((locale) => PAGE_ROUTE_KEYS.map((routeKey) => ({
-    url: `${env.siteUrl}/${locale}${routePaths[routeKey]}`,
-    lastModified: new Date('2026-09-20T00:00:00.000Z'),
-  })))
+// Built from the CMS on each request (like the pages), never frozen at build time.
+export const dynamic = 'force-dynamic'
+
+/** Used for a page with no CMS record date. This is the time the server process started, i.e. the deploy. */
+const STARTED_AT = new Date()
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return buildSitemapEntries({ siteUrl: env.siteUrl, appEnv: env.appEnv, fallbackDate: STARTED_AT, getReaders: getPublicReaders })
 }

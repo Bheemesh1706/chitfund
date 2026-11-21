@@ -32,3 +32,22 @@ test('E2E-UI-11 has useful unknown-locale and unknown-path recovery', async ({ p
   await page.goto('/not-a-locale')
   await expect(page.getByText('Not Found')).toBeVisible()
 })
+
+test('E2E-UI-11 returns a real 404 for an unknown legal kind and a Tamil page-not-found message under /ta', async ({ page, request }) => {
+  for (const path of ['/en/legal/not-a-document', '/ta/legal/not-a-document']) expect((await request.get(path)).status(), path).toBe(404)
+  await page.goto('/ta/legal/not-a-document')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ta')
+  await expect(page.getByRole('heading', { name: 'பக்கம் கிடைக்கவில்லை' })).toBeVisible()
+  await expect(page.getByText('நீங்கள் தேடிய பக்கம் இல்லை')).toBeVisible()
+  await expect(page.locator('body')).not.toContainText('தற்காலிகமாக')
+  await expect(page.locator('body')).not.toContainText('unavailable')
+})
+
+test('E2E-UI-11 keeps indexing off by default: robots.txt disallows everything and the sitemap omits unavailable pages', async ({ request }) => {
+  const robots = await (await request.get('/robots.txt')).text()
+  expect(robots).toMatch(/Disallow: \//)
+  expect(robots).not.toMatch(/Sitemap:/i)
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  expect(sitemap).not.toContain('2026-09-20')
+  expect(sitemap).not.toContain('/legal/')
+})

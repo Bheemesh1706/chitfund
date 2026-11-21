@@ -15,6 +15,12 @@ describe('parseRuntimeEnv', () => {
     expect(() => parseRuntimeEnv({ APP_ENV: 'local', SITE_URL: 'chits.fund' })).toThrow('SITE_URL')
   })
 
+  it('keeps indexing off unless SITE_INDEXING_ENABLED is exactly true', () => {
+    expect(parseRuntimeEnv({ APP_ENV: 'local' }).siteIndexingEnabled).toBe(false)
+    for (const value of ['', 'false', 'TRUE', '1', 'yes', 'tru']) expect(parseRuntimeEnv({ APP_ENV: 'local', SITE_INDEXING_ENABLED: value }).siteIndexingEnabled).toBe(false)
+    expect(parseRuntimeEnv({ APP_ENV: 'local', SITE_INDEXING_ENABLED: 'true' }).siteIndexingEnabled).toBe(true)
+  })
+
   it('rejects preview fixture seeding before any production database use', () => {
     expect(() => parseRuntimeEnv({
       APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', MOCK_SEED_ENABLED: 'true', ENQUIRY_STORAGE_ENABLED: 'false',

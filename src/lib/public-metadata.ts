@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { routePaths } from '@/components/site/site-routes'
+import { env } from '@/server/env'
 import type { PageRouteKey, PublicLocale } from '@/server/route-registry'
 
 const labels: Record<PublicLocale, Record<PageRouteKey, string>> = {
@@ -30,15 +31,15 @@ function publicPath(locale: PublicLocale, routeKey: PageRouteKey) {
   return `/${locale}${routePaths[routeKey]}`
 }
 
-/** Metadata stays `noindex` until launch. Relative paths resolve against metadataBase (SITE_URL, default https://chits.fund); production publication stays a release gate. */
-export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey): Metadata {
+/** Pages send `noindex, nofollow` unless `SITE_INDEXING_ENABLED=true` (launch switch, D-069). Relative paths resolve against metadataBase (SITE_URL, default https://chits.fund). */
+export function publicPageMetadata(locale: PublicLocale, routeKey: PageRouteKey, indexing: boolean = env.siteIndexingEnabled): Metadata {
   const label = labels[locale][routeKey]
   const identity = locale === 'ta' ? 'ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Devi Karumari Amman Chit Funds'
   const title = `${label} | ${identity}`
   return {
     title,
     description: locale === 'ta' ? `${label} — ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி, திருவேற்காடு, சென்னை.` : `${label} — Sri Devi Karumari Amman Chit Funds, Thiruverkadu, Chennai.`,
-    robots: { index: false, follow: false },
+    ...(indexing ? {} : { robots: { index: false, follow: false } }),
     alternates: {
       canonical: publicPath(locale, routeKey),
       languages: { en: publicPath('en', routeKey), ta: publicPath('ta', routeKey) },
