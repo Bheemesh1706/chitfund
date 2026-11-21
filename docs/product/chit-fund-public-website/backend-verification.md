@@ -5,7 +5,7 @@ has not been performed in this workspace.
 
 ## Reproducible local checks
 
-Use Node `20.19.5` and pnpm `9.15.9`.
+Use Node `20.19.5` and pnpm `9.15.9` (historical; the project now requires Node 22, see `.nvmrc`).
 
 ```sh
 pnpm install --frozen-lockfile
