@@ -852,6 +852,7 @@ export const media = pgTable(
     id: serial("id").primaryKey(),
     rightsStatus: enum_media_rights_status("rights_status").default("pending"),
     storageKey: varchar("storage_key"),
+    _objectKey: varchar("_objectkey"),
     stableKey: varchar("stable_key"),
     isMock: boolean("is_mock").default(true),
     approvedForPreview: boolean("approved_for_preview").default(false),
@@ -953,6 +954,7 @@ export const _media_v = pgTable(
       "version_rights_status",
     ).default("pending"),
     version_storageKey: varchar("version_storage_key"),
+    version__objectKey: varchar("version__objectkey"),
     version_stableKey: varchar("version_stable_key"),
     version_isMock: boolean("version_is_mock").default(true),
     version_approvedForPreview: boolean("version_approved_for_preview").default(
