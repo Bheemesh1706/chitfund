@@ -6,6 +6,8 @@ import { publicPageMetadata } from '@/lib/public-metadata'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 
+// Nothing is prerendered at build time (no database needed); an empty list is what lets Next cache each page on first request and regenerate it every 300 s (layout `revalidate`, D-075).
+export function generateStaticParams() { return [] }
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> { const { locale } = await params; return isPublicLocale(locale) ? publicPageMetadata(locale, 'branch') : {} }
 
 export default async function BranchRoute({ params }: { params: Promise<{ locale: string }> }) {

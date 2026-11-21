@@ -26,7 +26,9 @@ test('E2E-UI-11 exposes the complete 32 route and locale preview matrix with dis
 test('E2E-UI-11 has useful unknown-locale and unknown-path recovery', async ({ page }) => {
   await page.goto('/en/not-a-public-route')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
-  await expect(page.getByText('Information is temporarily unavailable')).toBeVisible()
+  await expect(page.getByText('This page does not exist')).toBeVisible()
+  await expect(page.getByText('Check the address or go to the home page.')).toBeVisible()
+  await expect(page.locator('body')).not.toContainText('temporarily unavailable')
   await page.goto('/ta/not-a-public-route')
   await expect(page.getByRole('heading', { name: 'பக்கம் கிடைக்கவில்லை' })).toBeVisible()
   await page.goto('/not-a-locale')

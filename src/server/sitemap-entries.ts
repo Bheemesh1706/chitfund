@@ -19,11 +19,11 @@ export function latestUpdate(docs: (Document | null | undefined)[]): Date | unde
 }
 
 /**
- * Mirrors `LegalPage`: Tamil legal pages always render the "not available" state, and an English
- * page renders only a visible, non-pending document that has a body.
+ * Mirrors `LegalPage`: a legal page renders only a visible, non-pending document with a body. For Tamil,
+ * `getLegalDocument` already returns pending unless the title and body exist and Tamil review is approved (D-008, D-011).
  */
-export function legalPageRenders(locale: PublicLocale, document: PublicLegalDocument | { status: 'pending'; kind: string } | null): boolean {
-  return locale === 'en' && !!document && document.status !== 'pending' && 'body' in document && !!document.body
+export function legalPageRenders(document: PublicLegalDocument | { status: 'pending'; kind: string } | null): boolean {
+  return !!document && document.status !== 'pending' && 'body' in document && !!document.body
 }
 
 /** Wraps a reader method so the raw documents it returns can be inspected after the shared public serializer has judged them. */
@@ -60,14 +60,14 @@ async function localeCandidates(locale: PublicLocale, readers: PublicReaders, ap
   for (const kind of LEGAL_KINDS) {
     const seen: Document[] = []
     const document = await getLegalDocument({ ...readers.support, findLegal: capture(readers.support.findLegal, seen) }, locale, kind, appEnv)
-    if (legalPageRenders(locale, document)) found.push({ routeKey: `legal-${kind}` as PageRouteKey, docs: seen })
+    if (legalPageRenders(document)) found.push({ routeKey: `legal-${kind}` as PageRouteKey, docs: seen })
   }
   return found
 }
 
 /**
  * Sitemap rows for the pages that actually render content. A route whose backing record is missing,
- * unapproved, or in the "not available yet" state is left out, as is every Tamil legal page. The date
+ * unapproved, or in the "not available yet" state is left out (a Tamil legal page appears once its Tamil is approved). The date
  * is the latest CMS update of the records behind the page, else `fallbackDate`.
  */
 export async function buildSitemapEntries(options: { siteUrl: string; appEnv: AppEnvironment; fallbackDate: Date; getReaders: (locale: PublicLocale) => Promise<PublicReaders> }): Promise<MetadataRoute.Sitemap> {

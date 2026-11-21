@@ -1,0 +1,193 @@
+{
+ "tool": "Lighthouse 13.6.0, mobile, Google Chrome headless, production-mode build (next start), throwaway database; 3 runs per page",
+ "note": "before = branch base (blanket no-store); after = Phase 15 caching. Scores move between runs because LCP flips between about 0.8 s and about 3.0 s.",
+ "runs": [
+  {
+   "set": "before",
+   "page": "/en/auctions",
+   "run": "1",
+   "performance": 94,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "3.0\u00a0s",
+   "rootDocument": "Root document took 10\u00a0ms",
+   "bfCachePassed": false,
+   "bfCacheFailures": [
+    "MainResourceHasCacheControlNoStore",
+    "JsNetworkRequestReceivedCacheControlNoStoreResource"
+   ]
+  },
+  {
+   "set": "before",
+   "page": "/en/auctions",
+   "run": "2",
+   "performance": 95,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "3.0\u00a0s",
+   "rootDocument": "Root document took 10\u00a0ms",
+   "bfCachePassed": false,
+   "bfCacheFailures": [
+    "MainResourceHasCacheControlNoStore",
+    "JsNetworkRequestReceivedCacheControlNoStoreResource"
+   ]
+  },
+  {
+   "set": "before",
+   "page": "/en/auctions",
+   "run": "3",
+   "performance": 94,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "3.0\u00a0s",
+   "rootDocument": "Root document took 10\u00a0ms",
+   "bfCachePassed": false,
+   "bfCacheFailures": [
+    "MainResourceHasCacheControlNoStore",
+    "JsNetworkRequestReceivedCacheControlNoStoreResource"
+   ]
+  },
+  {
+   "set": "before",
+   "page": "/en",
+   "run": "1",
+   "performance": 94,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "3.0\u00a0s",
+   "rootDocument": "Root document took 20\u00a0ms",
+   "bfCachePassed": false,
+   "bfCacheFailures": [
+    "MainResourceHasCacheControlNoStore",
+    "JsNetworkRequestReceivedCacheControlNoStoreResource"
+   ]
+  },
+  {
+   "set": "before",
+   "page": "/en",
+   "run": "2",
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "0.8\u00a0s",
+   "rootDocument": "Root document took 30\u00a0ms",
+   "bfCachePassed": false,
+   "bfCacheFailures": [
+    "MainResourceHasCacheControlNoStore",
+    "JsNetworkRequestReceivedCacheControlNoStoreResource"
+   ]
+  },
+  {
+   "set": "before",
+   "page": "/en",
+   "run": "3",
+   "performance": 95,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "2.9\u00a0s",
+   "rootDocument": "Root document took 10\u00a0ms",
+   "bfCachePassed": false,
+   "bfCacheFailures": [
+    "MainResourceHasCacheControlNoStore",
+    "JsNetworkRequestReceivedCacheControlNoStoreResource"
+   ]
+  },
+  {
+   "set": "after",
+   "page": "/en/auctions",
+   "run": "1",
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "0.8\u00a0s",
+   "rootDocument": "Root document took 20\u00a0ms",
+   "bfCachePassed": true,
+   "bfCacheFailures": []
+  },
+  {
+   "set": "after",
+   "page": "/en/auctions",
+   "run": "2",
+   "performance": 95,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "2.9\u00a0s",
+   "rootDocument": "Root document took 20\u00a0ms",
+   "bfCachePassed": true,
+   "bfCacheFailures": []
+  },
+  {
+   "set": "after",
+   "page": "/en/auctions",
+   "run": "3",
+   "performance": 95,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "2.9\u00a0s",
+   "rootDocument": "Root document took 10\u00a0ms",
+   "bfCachePassed": true,
+   "bfCacheFailures": []
+  },
+  {
+   "set": "after",
+   "page": "/en",
+   "run": "1",
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "0.8\u00a0s",
+   "rootDocument": "Root document took 20\u00a0ms",
+   "bfCachePassed": true,
+   "bfCacheFailures": []
+  },
+  {
+   "set": "after",
+   "page": "/en",
+   "run": "2",
+   "performance": 95,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "2.9\u00a0s",
+   "rootDocument": "Root document took 20\u00a0ms",
+   "bfCachePassed": true,
+   "bfCacheFailures": []
+  },
+  {
+   "set": "after",
+   "page": "/en",
+   "run": "3",
+   "performance": 96,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "2.9\u00a0s",
+   "rootDocument": "Root document took 20\u00a0ms",
+   "bfCachePassed": true,
+   "bfCacheFailures": []
+  },
+  {
+   "set": "after-isr-page",
+   "page": "/en/about",
+   "run": "1",
+   "performance": 100,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 69,
+   "lcp": "0.9\u00a0s",
+   "rootDocument": "Root document took 0\u00a0ms",
+   "bfCachePassed": true,
+   "bfCacheFailures": []
+  }
+ ]
+}

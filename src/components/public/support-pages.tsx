@@ -47,8 +47,8 @@ export function BranchPage({ locale, branches }: { locale: PublicLocale; branche
 
 export function LegalPage({ locale, kind, document }: { locale: PublicLocale; kind: string; document: PublicLegalDocument | { status: 'pending'; kind: string } | null }) {
   const routeKey = `legal-${kind}` as 'legal-privacy' | 'legal-terms' | 'legal-grievance' | 'legal-accessibility' | 'legal-regulatory-disclosures'
-  if (locale === 'ta' || !document || document.status === 'pending') return <PageFrame pageKey={routeKey} state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey={routeKey} titleLevel={1} /><p className="support-reason">This document is not available yet. Please contact the branch if you need it.</p></PageFrame>
-  return <PageFrame pageKey={routeKey}><SampleLabel locale={locale} /><h1>{document.title}</h1>{document.body ? <LegalBody body={document.body} /> : <RouteState kind="approval-pending" locale={locale} routeKey={routeKey} />}<Link className="reset-link" href={routeHref(locale, 'contact')}>Contact the branch</Link></PageFrame>
+  if (!document || document.status === 'pending') return <PageFrame pageKey={routeKey} state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey={routeKey} titleLevel={1} />{locale === 'en' ? <p className="support-reason">This document is not available yet. Please contact the branch if you need it.</p> : null}</PageFrame>
+  return <PageFrame pageKey={routeKey}><SampleLabel locale={locale} /><h1>{document.title}</h1>{document.body ? <LegalBody body={document.body} /> : <RouteState kind="approval-pending" locale={locale} routeKey={routeKey} />}<Link className="reset-link" href={routeHref(locale, 'contact')}>{locale === 'ta' ? 'கிளையை தொடர்புகொள்ளவும்' : 'Contact the branch'}</Link></PageFrame>
 }
 
 export function LegalBody({ body }: { body: string }) {
