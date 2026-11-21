@@ -1,7 +1,7 @@
 # Production setup (host-agnostic)
 
 PURPOSE: Checklist for running the site in production on any host. Hosting is not chosen yet (owner, 2026-11-21); nothing here assumes one.
-STATUS: Not rehearsed on a real host. Blank-database migration, object-storage smoke and browser gates (D-042) remain open. Public launch also needs approved content (all seeded records are `isMock` preview and are never shown in production).
+STATUS: Not rehearsed on a real host. Blank-database migration and object-storage smoke passed in the Phase 13 rehearsal; the Lighthouse and axe audit of a production-mode build ran in Phase 14 (`docs/deployment/launch-readiness.md`). Public launch also needs approved content (all seeded records are `isMock` preview and are never shown in production).
 
 ## 1. Environment variables
 
@@ -20,6 +20,7 @@ Set these in the host's secret manager, never in git. The app refuses to start i
 | `OBJECT_STORAGE_BUCKET`, `_REGION`, `_ACCESS_KEY_ID`, `_SECRET_ACCESS_KEY` | yes | S3-compatible bucket for media |
 | `OBJECT_STORAGE_ENDPOINT`, `_FORCE_PATH_STYLE` | no | only for non-AWS S3 providers |
 | `ENQUIRY_STORAGE_ENABLED` | no | defaults to `true`; `false` makes the form return "unavailable" |
+| `SITE_INDEXING_ENABLED` | no | search-engine indexing switch, default off. Only the exact value `true` turns it on; set it on the production host on launch day (section 6) and never on preview or staging hosts |
 
 - Back up `ENQUIRY_ENCRYPTION_KEY` in the secret manager. Losing it makes stored enquiries unreadable.
 - Only one key is supported. Changing the key or key ID makes existing enquiries show "cannot decrypt" in admin until they are purged (at most 6 months). Do not rotate casually.
@@ -27,9 +28,9 @@ Set these in the host's secret manager, never in git. The app refuses to start i
 
 ## 2. Deploy and migrate
 
-- [ ] Node 20.19.x, pnpm 9.15.9 (Corepack). `pnpm install --frozen-lockfile`, then `pnpm build`.
-- [ ] Take a database backup, then `pnpm payload:migrate` (see D-017). It exits non-zero unless every migration is recorded as run; it replaces the stock `payload migrate` CLI, which exited 0 without doing anything about one run in three on Node 20.19 (launch rehearsal, Phase 13).
-- [ ] Start with `pnpm exec next start -p 3000` behind a TLS-terminating proxy (section 4).
+- [ ] Node 22.23.x LTS (`.nvmrc`; `engines` is `>=22.23.5 <23`), pnpm 9.15.9 (Corepack). `pnpm install --frozen-lockfile`, then `pnpm build`.
+- [ ] Take a database backup, then `pnpm payload:migrate` (see D-017). It exits non-zero unless every migration is recorded as run; it replaces the stock `payload migrate` CLI, which exited 0 without doing anything about one run in three on Node 20.19 (launch rehearsal, Phase 13; Node 22 is now required).
+- [ ] Start with `pnpm exec next start -p 3000` behind a TLS-terminating proxy (section 4). Do not pass `-H <address>`: with a non-default bind, `next start` breaks the proxy's rewrite for an unknown first path segment (`/xx/about` stops returning 404 through the not-found page). Use the default bind and restrict reachability with the host firewall, a container network or the proxy instead.
 - [ ] Smoke test `/en`, `/ta`, `/en/contact`, and `/admin`.
 
 ## 3. First administrator and P Balamurugan's account
@@ -86,3 +87,13 @@ Run `pnpm enquiries:purge` at least once a day with the production environment. 
 - [ ] Vercel: Vercel Cron only calls HTTP routes and cannot run this command, and no purge route exists. Run the same command from a scheduled GitHub Actions workflow (`schedule: cron`, `pnpm enquiries:purge` with the secrets above, database reachable from the runner), or ask for a protected purge route to be added. Until one is in place, only the request-time backstop runs.
 - [ ] Alert on every non-zero exit and on a missing daily run (for example a dead-man's-switch check such as healthchecks.io).
 - [ ] After setup, check once with `deleted` in the log and by opening Admin, Enquiry sink: nothing older than 6 months should be listed.
+
+## 6. Launch day: turn indexing on
+
+Until this step every public page sends `<meta name="robots" content="noindex, nofollow">` and `/robots.txt` is `User-agent: *` / `Disallow: /` with no sitemap (D-069).
+
+- [ ] Only after approved content is live (O4, C4 in `launch-readiness.md`) and the content check passes: set `SITE_INDEXING_ENABLED=true` in the production host's secret manager or environment, then restart the app. The value is read at process start; the exact string `true` is required (`TRUE`, `1` and `yes` leave indexing off).
+- [ ] Check `curl -s https://chits.fund/en | grep -i 'name="robots"'` prints nothing, and `curl -s https://chits.fund/robots.txt` shows `Allow: /` and `Sitemap: https://chits.fund/sitemap.xml`.
+- [ ] Open `/sitemap.xml`: every URL is absolute on `SITE_URL`, each `lastmod` is a real record date, and no page that shows "not available yet" is listed (Tamil legal pages and any pending legal document are omitted; they appear once approved).
+- [ ] Submit the sitemap in Google Search Console and Bing Webmaster Tools.
+- [ ] To take the site out of search again, unset the variable and restart; pages return to `noindex` and `Disallow: /`.

@@ -144,6 +144,17 @@ No chit registration or sanction number, Registrar detail or other regulatory fa
 
 All rewritten or new Tamil on the public pages: the five legal bodies and titles; page titles, descriptions and blocks (home, About, How chits work, Plans, Why us); plan names, summaries, frequency and duration (example wording); FAQs 2, 4, 5, 6 and the category; Education page sections (How a chit group works, Company registration, Our history, Checklist before you join, Our registration, the arithmetic example now translated); Auction hints, postponed and cancelled lines, contact line, All groups, venue line; Plans page labels (goal, comfort, disclosure labels, Ask the branch for details, Select this plan); route state texts; auction recovery panel; metadata labels; goal and comfort words. The full EN and TA pairs were handed over as a review table with the Phase 11 report (generated from source; regenerate from the fixtures and components when needed).
 
+### Tamil needing native review (Phase 14)
+
+New Tamil, 2026-11-21 (D-071), on the Tamil "page not found" screen shown for any unknown `/ta/...` address. English meaning in brackets.
+
+| Where | Tamil | English meaning |
+| --- | --- | --- |
+| Not-found message, title | நீங்கள் தேடிய பக்கம் இல்லை | The page you looked for does not exist |
+| Not-found message, body | முகவரியைச் சரிபார்க்கவும் அல்லது முகப்புப் பக்கத்திற்குச் செல்லவும். | Check the address or go to the home page. |
+
+It replaces "தகவல் தற்காலிகமாக கிடைக்கவில்லை" (information temporarily unavailable) on that screen only. The heading "பக்கம் கிடைக்கவில்லை" and the link "முகப்பிற்குச் செல்லவும்" are unchanged. Status: unreviewed. Source: `src/app/[locale]/not-found.tsx`.
+
 ## People and privacy
 
 P Balamurugan is the internal enquiry responder (E3) and, by owner decision of 21 November 2026 (E6), the Grievance Officer named in the draft privacy and grievance documents with company phone and email only (G04). The name is not published anywhere else. Three staff names were supplied earlier. They are excluded from public fixtures because the website does not currently need named staff and no individual publication consent was supplied. Named CMS accounts should be created separately using least-privilege roles; public staff profiles require a later purpose-and-consent decision.

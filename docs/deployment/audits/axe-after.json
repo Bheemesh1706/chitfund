@@ -1,0 +1,254 @@
+{
+ "tool": "axe-core 4.14.1 via Playwright (Google Chrome), all rules, violations and incomplete",
+ "baseUrl": "http://127.0.0.1:3200",
+ "results": [
+  {
+   "page": "/en",
+   "viewport": "mobile",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/ta",
+   "viewport": "mobile",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 9
+    }
+   ]
+  },
+  {
+   "page": "/en/plans",
+   "viewport": "mobile",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/en/contact",
+   "viewport": "mobile",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 32
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "tags": [
+      "wcag2a",
+      "wcag141"
+     ],
+     "nodes": 1
+    }
+   ]
+  },
+  {
+   "page": "/en/auctions",
+   "viewport": "mobile",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 10
+    }
+   ]
+  },
+  {
+   "page": "/en/faqs",
+   "viewport": "mobile",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/en",
+   "viewport": "desktop",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/ta",
+   "viewport": "desktop",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 7
+    }
+   ]
+  },
+  {
+   "page": "/en/plans",
+   "viewport": "desktop",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/en/contact",
+   "viewport": "desktop",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 32
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "tags": [
+      "wcag2a",
+      "wcag141"
+     ],
+     "nodes": 1
+    }
+   ]
+  },
+  {
+   "page": "/en/auctions",
+   "viewport": "desktop",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 10
+    }
+   ]
+  },
+  {
+   "page": "/en/faqs",
+   "viewport": "desktop",
+   "violationRules": 0,
+   "violationNodes": 0,
+   "violations": [],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  }
+ ]
+}

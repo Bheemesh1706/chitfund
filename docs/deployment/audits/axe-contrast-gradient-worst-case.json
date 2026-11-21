@@ -1,0 +1,78 @@
+{
+ "tool": "axe-core 4.14.1 color-contrast + link-in-text-block with gradients pinned to worst-case stop",
+ "baseUrl": "http://127.0.0.1:3200",
+ "results": [
+  {
+   "page": "/en",
+   "viewport": "mobile",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/ta",
+   "viewport": "mobile",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/plans",
+   "viewport": "mobile",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/contact",
+   "viewport": "mobile",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/auctions",
+   "viewport": "mobile",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/faqs",
+   "viewport": "mobile",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en",
+   "viewport": "desktop",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/ta",
+   "viewport": "desktop",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/plans",
+   "viewport": "desktop",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/contact",
+   "viewport": "desktop",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/auctions",
+   "viewport": "desktop",
+   "violations": [],
+   "incomplete": []
+  },
+  {
+   "page": "/en/faqs",
+   "viewport": "desktop",
+   "violations": [],
+   "incomplete": []
+  }
+ ]
+}

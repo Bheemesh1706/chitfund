@@ -1,0 +1,2198 @@
+{
+ "tool": "Lighthouse 13.6.0 (npx), Google Chrome headless, simulated throttling (mobile default; desktop preset)",
+ "run": "before fixes (indexing off)",
+ "target": "next start, APP_ENV=production, throwaway database (see launch-readiness.md)",
+ "note": "Trimmed from the raw reports: category scores, key metrics, and every audit that scored below 1 (with up to 8 items each). Raw reports are not kept (about 700 KB each).",
+ "pages": {
+  "/en": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 94,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 58
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.0 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.0 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.77,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.98,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.96,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en",
+        "wastedMs": 604.4445
+       },
+       {
+        "url": "http://127.0.0.1:3200/en",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26113,
+        "wastedPercent": 41.21108126927285
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22810,
+        "wastedPercent": 34.219355800775425
+       }
+      ]
+     },
+     {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "score": 0,
+      "items": []
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0,
+      "displayValue": "Est savings of 50 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0,
+      "displayValue": "Est savings of 13 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=640&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 13754
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 150 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 304
+       }
+      ]
+     }
+    ]
+   },
+   "desktop": {
+    "finalUrl": "http://127.0.0.1:3200/en",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 58
+    },
+    "metrics": {
+     "first-contentful-paint": "0.2 s",
+     "largest-contentful-paint": "0.7 s",
+     "total-blocking-time": "0 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.2 s",
+     "interactive": "0.7 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.98,
+      "displayValue": "0.7 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 160 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en",
+        "wastedMs": 163.05
+       },
+       {
+        "url": "http://127.0.0.1:3200/en",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26066,
+        "wastedPercent": 41.136974037600716
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22861,
+        "wastedPercent": 34.29681545547934
+       }
+      ]
+     },
+     {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "score": 0,
+      "items": []
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 14 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=256&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 14419
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 30 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 83
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/ta": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/ta",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 93,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 69
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.2 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.2 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.73,
+      "displayValue": "3.2 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.95,
+      "displayValue": "3.2 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/ta",
+        "wastedMs": 602.629
+       },
+       {
+        "url": "http://127.0.0.1:3200/ta",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி முகப்பு\" href=\"/ta\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26066,
+        "wastedPercent": 41.136974037600716
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22781,
+        "wastedPercent": 34.17627663452298
+       }
+      ]
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {},
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0,
+      "displayValue": "Est savings of 13 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=640&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 13754
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 80 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 303
+       }
+      ]
+     }
+    ]
+   },
+   "desktop": {
+    "finalUrl": "http://127.0.0.1:3200/ta",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 69
+    },
+    "metrics": {
+     "first-contentful-paint": "0.2 s",
+     "largest-contentful-paint": "0.7 s",
+     "total-blocking-time": "0 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.2 s",
+     "interactive": "0.7 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.98,
+      "displayValue": "0.7 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 160 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/ta",
+        "wastedMs": 163.281
+       },
+       {
+        "url": "http://127.0.0.1:3200/ta",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி முகப்பு\" href=\"/ta\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26066,
+        "wastedPercent": 41.136974037600716
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22781,
+        "wastedPercent": 34.17627663452298
+       }
+      ]
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {},
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 14 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=256&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 14419
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0.5,
+      "displayValue": "Est savings of 20 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 83
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/plans": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/plans",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 94,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 69
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.1 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.1 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.76,
+      "displayValue": "3.1 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.95,
+      "displayValue": "3.1 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/plans",
+        "wastedMs": 602.345
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/plans",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25994,
+        "wastedPercent": 41.023077688252265
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22841,
+        "wastedPercent": 34.26574874904729
+       }
+      ]
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {},
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 13 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=640&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 13754
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 110 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 302
+       }
+      ]
+     }
+    ]
+   },
+   "desktop": {
+    "finalUrl": "http://127.0.0.1:3200/en/plans",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 69
+    },
+    "metrics": {
+     "first-contentful-paint": "0.2 s",
+     "largest-contentful-paint": "0.7 s",
+     "total-blocking-time": "0 ms",
+     "cumulative-layout-shift": "0.003",
+     "speed-index": "0.2 s",
+     "interactive": "0.7 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.98,
+      "displayValue": "0.7 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 160 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/plans",
+        "wastedMs": 162.557
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/plans",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25994,
+        "wastedPercent": 41.023077688252265
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22729,
+        "wastedPercent": 34.09881697981907
+       }
+      ]
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {},
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 14 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=256&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 14419
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 30 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 83
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/contact": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/contact",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 95,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 58
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.0 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.0 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.78,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.96,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/contact",
+        "wastedMs": 602.0445
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/contact",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 47 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25496,
+        "wastedPercent": 40.23724261414503
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22850,
+        "wastedPercent": 34.27941809987739
+       }
+      ]
+     },
+     {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "score": 0,
+      "items": []
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 13 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=640&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 13754
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 110 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 302
+       }
+      ]
+     }
+    ]
+   },
+   "desktop": {
+    "finalUrl": "http://127.0.0.1:3200/en/contact",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 69
+    },
+    "metrics": {
+     "first-contentful-paint": "0.2 s",
+     "largest-contentful-paint": "0.8 s",
+     "total-blocking-time": "0 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.2 s",
+     "interactive": "0.8 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.98,
+      "displayValue": "0.8 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 160 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/contact",
+        "wastedMs": 163.506
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/contact",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 47 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25496,
+        "wastedPercent": 40.23724261414503
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22842,
+        "wastedPercent": 34.267819862809425
+       }
+      ]
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {},
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 14 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=256&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 14419
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 30 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 84
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/auctions": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/auctions",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 95,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 58
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.0 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.0 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.78,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.96,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/auctions",
+        "wastedMs": 602.3615
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/auctions",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26066,
+        "wastedPercent": 41.136974037600716
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22861,
+        "wastedPercent": 34.29681545547934
+       }
+      ]
+     },
+     {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "score": 0,
+      "items": []
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 13 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=640&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 13754
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 110 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 302
+       }
+      ]
+     }
+    ]
+   },
+   "desktop": {
+    "finalUrl": "http://127.0.0.1:3200/en/auctions",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 58
+    },
+    "metrics": {
+     "first-contentful-paint": "0.2 s",
+     "largest-contentful-paint": "0.7 s",
+     "total-blocking-time": "0 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.2 s",
+     "interactive": "0.7 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.98,
+      "displayValue": "0.7 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 160 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/auctions",
+        "wastedMs": 162.8465
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/auctions",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26066,
+        "wastedPercent": 41.136974037600716
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22781,
+        "wastedPercent": 34.17627663452298
+       }
+      ]
+     },
+     {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "score": 0,
+      "items": []
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 14 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=256&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 14419
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 30 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 83
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/faqs": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/faqs",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 93,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 69
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.2 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.2 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.73,
+      "displayValue": "3.2 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.95,
+      "displayValue": "3.2 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/faqs",
+        "wastedMs": 602.188
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/faqs",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 47 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25628,
+        "wastedPercent": 40.44464339003282
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22812,
+        "wastedPercent": 34.22266958279484
+       }
+      ]
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {},
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0,
+      "displayValue": "Est savings of 13 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=640&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 13754
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 110 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 302
+       }
+      ]
+     }
+    ]
+   },
+   "desktop": {
+    "finalUrl": "http://127.0.0.1:3200/en/faqs",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 58
+    },
+    "metrics": {
+     "first-contentful-paint": "0.2 s",
+     "largest-contentful-paint": "0.7 s",
+     "total-blocking-time": "0 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.2 s",
+     "interactive": "0.7 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.98,
+      "displayValue": "0.7 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 160 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/faqs",
+        "wastedMs": 162.645
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/faqs",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "items": [
+       {
+        "node": {
+         "selector": "div > header.site-header > div.shell > a.site-identity",
+         "snippet": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">"
+        }
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 47 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25628,
+        "wastedPercent": 40.44464339003282
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22789,
+        "wastedPercent": 34.18787487159094
+       }
+      ]
+     },
+     {
+      "id": "meta-description",
+      "title": "Document does not have a meta description",
+      "score": 0,
+      "items": []
+     },
+     {
+      "id": "is-crawlable",
+      "title": "Page is blocked from indexing",
+      "score": 0,
+      "items": [
+       {}
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "image-delivery-insight",
+      "title": "Improve image delivery",
+      "score": 0.5,
+      "displayValue": "Est savings of 14 KiB",
+      "items": [
+       {
+        "node": {
+         "selector": "footer.site-footer > div.shell > a.site-footer__identity > img",
+         "snippet": "<img alt=\"\" loading=\"lazy\" width=\"256\" height=\"256\" decoding=\"async\" data-nimg=\"1\" style=\"color:transparent\" srcset=\"/_next/image?url=%2Fbrand%2Fsri-devi-karuma"
+        },
+        "url": "http://127.0.0.1:3200/_next/image?url=%2Fbrand%2Fsri-devi-karumari-amman-logo.jpeg&w=256&q=75",
+        "totalBytes": 14742,
+        "wastedBytes": 14419
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 30 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/6441ed0a06115fcf.css",
+        "totalBytes": 5765,
+        "wastedMs": 83
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
