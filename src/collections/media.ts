@@ -29,6 +29,10 @@ export const Media: CollectionConfig = {
       options: ['pending', 'approved'],
     },
     { name: 'storageKey', type: 'text', admin: { readOnly: true } },
+    // The S3 storage plugin (production only) adds this field and replaces any field of the same name.
+    // Declaring it here keeps the database schema identical in every environment; without it the
+    // migrations generated locally lacked the column and every production Media query failed.
+    { name: '_objectKey', type: 'text', admin: { hidden: true, readOnly: true } },
     ...governanceFields,
   ],
 }

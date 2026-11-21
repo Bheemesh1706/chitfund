@@ -17,7 +17,7 @@
     "test:e2e": "playwright test",
     "test:watch": "vitest",
     "payload": "payload",
-    "payload:migrate": "payload migrate",
+    "payload:migrate": "tsx scripts/migrate.ts",
     "payload:migrate:create": "payload migrate:create",
     "seed": "tsx scripts/seed.ts",
     "content-check": "tsx scripts/content-check.ts",

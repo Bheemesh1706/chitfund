@@ -28,7 +28,7 @@ Set these in the host's secret manager, never in git. The app refuses to start i
 ## 2. Deploy and migrate
 
 - [ ] Node 20.19.x, pnpm 9.15.9 (Corepack). `pnpm install --frozen-lockfile`, then `pnpm build`.
-- [ ] Take a database backup, then `pnpm payload:migrate` (see D-017; run it from a shell, not interactively piped).
+- [ ] Take a database backup, then `pnpm payload:migrate` (see D-017). It exits non-zero unless every migration is recorded as run; it replaces the stock `payload migrate` CLI, which exited 0 without doing anything about one run in three on Node 20.19 (launch rehearsal, Phase 13).
 - [ ] Start with `pnpm exec next start -p 3000` behind a TLS-terminating proxy (section 4).
 - [ ] Smoke test `/en`, `/ta`, `/en/contact`, and `/admin`.
 

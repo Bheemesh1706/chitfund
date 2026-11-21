@@ -192,6 +192,7 @@ export interface Media {
   legalReviewStatus: 'pending' | 'approved';
   publisherApproval: 'pending' | 'approved';
   approvalNotes?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -657,6 +658,7 @@ export interface MediaSelect<T extends boolean = true> {
   legalReviewStatus?: T;
   publisherApproval?: T;
   approvalNotes?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
