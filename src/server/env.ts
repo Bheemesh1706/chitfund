@@ -7,7 +7,8 @@ export type RuntimeEnv = {
   localMediaDir: string
   objectStorage: { bucket: string; region: string; endpoint?: string; forcePathStyle: boolean; accessKeyId: string; secretAccessKey: string }
   mockSeedEnabled: boolean
-  previewEnquirySinkEnabled: boolean
+  /** Enquiry storage in the encrypted Payload collection (D-060). On by default in every environment, including production. */
+  enquiryStorageEnabled: boolean
   enquiryFingerprintSecret: string
   enquiryEncryptionKey: string
   enquiryEncryptionKeyId: string
@@ -48,13 +49,10 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
 
   const isProduction = appEnv === 'production'
   const mockSeedEnabled = bool(source.MOCK_SEED_ENABLED, appEnv !== 'production')
-  const previewEnquirySinkEnabled = bool(source.PREVIEW_ENQUIRY_SINK_ENABLED, appEnv !== 'production')
+  // PREVIEW_ENQUIRY_SINK_ENABLED is the pre-D-060 name; it is honoured only when the new name is unset.
+  const enquiryStorageEnabled = bool(source.ENQUIRY_STORAGE_ENABLED ?? source.PREVIEW_ENQUIRY_SINK_ENABLED, true)
 
   if (isProduction && mockSeedEnabled) throw new Error('MOCK_SEED_ENABLED must be false in production')
-  if (isProduction && previewEnquirySinkEnabled) {
-    throw new Error('PREVIEW_ENQUIRY_SINK_ENABLED must be false in production')
-  }
-
   // Fail missing core application configuration before checking the optional
   // production-only media adapter contract.
   const databaseUrl = required(source.DATABASE_URL ?? (isProduction ? undefined : 'postgresql://payload:payload@localhost:5432/chit_fund_website'), 'DATABASE_URL')
@@ -71,6 +69,10 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
       }
     : undefined
 
+  // Production now stores enquiries (D-060), so it must never start without the
+  // deployment-managed encryption key; the 32-byte check runs on first use.
+  if (isProduction && enquiryStorageEnabled && !source.ENQUIRY_ENCRYPTION_KEY?.trim()) throw new Error('ENQUIRY_ENCRYPTION_KEY is required in production when enquiry storage is enabled')
+
   return {
     appEnv,
     databaseUrl,
@@ -80,12 +82,12 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
     // the complete adapter configuration above before Payload can start.
     objectStorage: objectStorage ?? { bucket: '', region: '', forcePathStyle: false, accessKeyId: '', secretAccessKey: '' },
     mockSeedEnabled,
-    previewEnquirySinkEnabled,
+    enquiryStorageEnabled,
     enquiryFingerprintSecret: required(source.ENQUIRY_FINGERPRINT_SECRET ?? (isProduction ? undefined : 'local-preview-fingerprint-secret-rotate-before-preview'), 'ENQUIRY_FINGERPRINT_SECRET'),
     // Preview deployments must provide a secret from their secret manager. The
     // local fallback exists solely so a fresh checkout can exercise the sink.
     enquiryEncryptionKey: isProduction ? (source.ENQUIRY_ENCRYPTION_KEY ?? '') : required(source.ENQUIRY_ENCRYPTION_KEY ?? (appEnv === 'local' ? 'q9F1WW6JTIia6NSWBNIXjBeOqzai4lCFxYR0dH5l8S4=' : undefined), 'ENQUIRY_ENCRYPTION_KEY'),
-    enquiryEncryptionKeyId: source.ENQUIRY_ENCRYPTION_KEY_ID ?? (appEnv === 'local' ? 'local-preview-v1' : 'preview-v1'),
+    enquiryEncryptionKeyId: source.ENQUIRY_ENCRYPTION_KEY_ID ?? (appEnv === 'local' ? 'local-preview-v1' : isProduction ? 'production-v1' : 'preview-v1'),
     seedReferenceTime: source.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z',
     siteUrl: siteOrigin(source.SITE_URL),
   }

@@ -92,3 +92,32 @@ test('E2E-UI-10 Edit restores success values and Start new clears them including
   await expect(page.getByLabel('Your name')).toHaveValue('')
   await expect(page.getByRole('checkbox')).not.toBeChecked()
 })
+
+test('E2E-UI-10 carries a hidden honeypot that people cannot reach, and sends it empty', async ({ page }) => {
+  let requestBody: { website?: unknown } | undefined
+  await page.route('**/api/enquiries', async (route) => { requestBody = route.request().postDataJSON() as { website?: unknown }; await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ reference: 'PV-E2E-HP', mode: 'preview-sink' }) }) })
+  await page.goto('/en/contact')
+  const trap = page.locator('[data-qa="enquiry-honeypot"] input[name="website"]')
+  await expect(trap).toHaveCount(1)
+  await expect(trap).toHaveAttribute('tabindex', '-1')
+  await expect(trap).toHaveAttribute('autocomplete', 'off')
+  await expect(page.locator('[data-qa="enquiry-honeypot"]')).toHaveAttribute('aria-hidden', 'true')
+  expect(await trap.evaluate((el) => el.getBoundingClientRect().right)).toBeLessThan(0)
+  await fillValidForm(page)
+  await page.getByRole('button', { name: 'Save preview enquiry' }).click()
+  await expect(page.locator('[data-qa="enquiry-success"]')).toBeVisible()
+  expect(requestBody?.website).toBe('')
+})
+
+test('E2E-UI-10 rejects an automated fill of the honeypot at the real endpoint and stores nothing', async ({ request }) => {
+  const response = await request.post('/api/enquiries', { headers: { 'idempotency-key': '123e4567-e89b-42d3-a456-426614174099' }, data: { name: 'Bot Visitor', contactPreference: 'phone', contactNumber: '+919876543210', preferredLanguage: 'en', purpose: 'general', consent: true, consentVersion: 'preview-v1', submittedAt: Date.now() - 5000, website: 'https://spam.example' } })
+  expect(response.status()).toBe(400)
+  expect(await response.json()).toEqual({ error: 'could_not_save' })
+})
+
+test('E2E-UI-10 states the 6-month retention in the consent text in English and Tamil', async ({ page }) => {
+  await page.goto('/en/contact')
+  await expect(page.locator('.consent-field')).toContainText('deleted automatically 6 months after they are created')
+  await page.goto('/ta/contact')
+  await expect(page.locator('.consent-field')).toContainText('6 மாதங்களுக்குப் பிறகு தானாக நீக்கப்படும்')
+})
