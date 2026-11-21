@@ -119,3 +119,8 @@ UI constraints: separate `/en` and `/ta` routes; server components by default; c
 - Gates on Node 20.19.5 / pnpm 9.15.9: typecheck, lint, 94 Vitest tests (25 files), webpack build, migrate (plus down/up rehearsal), seed (57 records, rerun), content-check (57 records), e2e 114/114 in 1.5 min (was 104). Purge verified against local PostgreSQL: a 6-month-old probe row was deleted by both the CLI and the admin-list backstop, a fresher row stayed, and a no-user read returned no plaintext.
 - Not claimed: production-host scheduler, header overwrite behaviour, blank-DB rehearsal, and the D-042 release gates. Tamil strings are unreviewed (ledger).
 
+### Phase 10 addendum — owner answers — 2026-11-21
+
+- D-063: inbox reader is a full administrator account (no code change); host-agnostic production checklist added at `docs/deployment/production-setup.md` and linked from README; Grievance Officer (P Balamurugan, company phone and email only) added to the draft privacy and grievance documents, en and ta, pending CA legal review (ledger G04, E6).
+- Checklist finding: the first Payload user gets only `content_editor` (SQL promotion documented and verified locally); MFA is not enforced by the app; Vercel Cron cannot run the CLI purge.
+- Gates after the addendum (Node 20.19.5): typecheck, lint, 95 Vitest tests (25 files), build, seed (57), content-check (57), e2e 114/114 in 1.5 min. Not rehearsed on a real host.

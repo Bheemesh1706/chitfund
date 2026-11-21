@@ -119,4 +119,15 @@ describe('mock seed', () => {
     expect(text).toContain('500+ customers')
     expect(text).not.toMatch(/\bno defaulters?\b|no-defaulter|two weeks|2-week|settlement within|licensed by|is licensed/i)
   })
+  it('names the Grievance Officer with company contacts only in the privacy and grievance drafts', () => {
+    const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
+    for (const kind of ['privacy', 'grievance']) {
+      const body = JSON.stringify(legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body)
+      expect(body).toContain('Grievance Officer: P Balamurugan')
+      expect(body).toContain('+91 97901 93052')
+      expect(body).toContain('devikarumariamman.chit@gmail.com')
+      expect(body).toContain('குறைதீர் அலுவலர்')
+    }
+    for (const kind of ['terms', 'accessibility', 'regulatory-disclosures']) expect(JSON.stringify(legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body)).not.toContain('Balamurugan')
+  })
 })

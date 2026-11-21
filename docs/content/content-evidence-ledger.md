@@ -24,6 +24,7 @@ Updated: 2026-11-21 (owner decisions round 2, phase `phase/10-owner-decisions-ro
 | E2 | Owner message dated 8 November 2026 | History, customer/batch figures, service claims, plan combinations and staff names | No supporting records, licence, sanction orders, agreements, customer evidence or individual publication consent supplied |
 | E3 | Owner chat and photo of the office signboard, 19 November 2026 | Phone, email, branch address (English and Tamil), opening hours, group size/duration, auction venue, foreman commission, joining documents, prize-winner security, late-payment position, enquiry handling, production domain | No documents. Tamil address wording comes from the signboard; all other Tamil text was written by the assistant and is unreviewed |
 | E4 | Owner decision, 19 November 2026 | Chit licence/sanction documents will not be provided | Licence evidence is **Owner-declined**; see C03 and L01 |
+| E6 | Owner answers, 21 November 2026 (later) | P Balamurugan is the inbox reader (administrator account) and the Grievance Officer, reachable via the company phone and email only; hosting undecided | Chat only; legal text is a draft pending CA legal review |
 | E5 | Owner decisions, 21 November 2026 | Enquiry retention (6 months), spam controls (rate limit plus honeypot, no CAPTCHA), production enquiry storage in Payload admin only, three open groups for December 2026, two publishable trust claims | Owner's registers behind the trust claims were not supplied; no documents |
 
 ## Business and trust claims
@@ -61,7 +62,7 @@ Updated: 2026-11-21 (owner decisions round 2, phase `phase/10-owner-decisions-ro
 | K01 | Phone 9790193052 | Shown as +91 97901 93052 with a `tel:` link | Owner-confirmed - E3 |
 | K02 | The same number is on WhatsApp | No WhatsApp chat button or link anywhere on the site | Owner-confirmed - E3; deliberately not published |
 | K03 | Email devikarumariamman.chit@gmail.com | Shown with a `mailto:` link | Owner-confirmed - E3 |
-| K04 | Enquiries are kept in Payload admin only; no email or WhatsApp delivery; P Balamurugan responds | Contact page says the preview form sends no email or WhatsApp message. The responder name is internal and is not published (no staff slot exists). Production enquiry writes are enabled for Payload-admin-only storage (D-060): encrypted, readable by administrators only, deleted 6 months after creation (D-058), rate limited with a honeypot (D-059) | Owner-confirmed - E3, E5; who reads the admin inbox is still unanswered (administrator-only meanwhile) |
+| K04 | Enquiries are kept in Payload admin only; no email or WhatsApp delivery; P Balamurugan responds | Contact page says the preview form sends no email or WhatsApp message. The responder name is internal and is not published (no staff slot exists). Production enquiry writes are enabled for Payload-admin-only storage (D-060): encrypted, readable by administrators only, deleted 6 months after creation (D-058), rate limited with a honeypot (D-059) | Owner-confirmed - E3, E5; P Balamurugan reads the inbox with a full administrator account (E6, D-063) |
 | K05 | Production domain https://chits.fund | `SITE_URL` default, metadataBase, canonical URLs and sitemap. Pages stay noindex until launch | Owner-confirmed - E3; hosting is the owner's |
 | K06 | Map link https://maps.app.goo.gl/WvPpFNKZD6A5xLAB7 | "Get directions" new-tab link on Branch and Contact pages (D-054). **TEMPORARY**: the owner's Google Business listing is under review. Follow-up: replace with the approved listing link and re-check the destination. Not opened by the assistant, so the destination is unverified. Tamil label (வழிகாட்டுதல் பெறுக (புதிய தாவலில் திறக்கும்)) needs native review | Owner-confirmed - E3; temporary |
 
@@ -107,11 +108,17 @@ Home plans CTA (D-056): Tamil **மாதிரி திட்டங்கள�
 
 ### Tamil strings from 2026-11-21 needing native review
 
-Added 2026-11-21 and **unreviewed**: open-group heading, status labels, start/monthly/call labels (திறந்த குழுக்கள்; இடங்கள் உள்ளன — சேர அழைக்கவும்; குழு நிரம்பியது; தொடக்கம்; மாதாந்திர பங்களிப்பு; அழைக்க); the Tamil plan-1/4/10 summaries and the plans-page and FAQ copy about open groups; the About, Why us and FAQ text for "2001 முதல் குடும்ப சீட்டு மரபு" and "500+ வாடிக்கையாளர்கள்" and the performance-claims FAQ; the 6-month retention sentence in the consent text and draft privacy body; the whole production enquiry wording (live consent, button, saved and unavailable messages, contact lead).
+Added 2026-11-21 and **unreviewed**: the Grievance Officer sentence in the privacy and grievance drafts (குறைதீர் அலுவலர்: P பாலமுருகன்…, including the Tamil spelling of the name); open-group heading, status labels, start/monthly/call labels (திறந்த குழுக்கள்; இடங்கள் உள்ளன — சேர அழைக்கவும்; குழு நிரம்பியது; தொடக்கம்; மாதாந்திர பங்களிப்பு; அழைக்க); the Tamil plan-1/4/10 summaries and the plans-page and FAQ copy about open groups; the About, Why us and FAQ text for "2001 முதல் குடும்ப சீட்டு மரபு" and "500+ வாடிக்கையாளர்கள்" and the performance-claims FAQ; the 6-month retention sentence in the consent text and draft privacy body; the whole production enquiry wording (live consent, button, saved and unavailable messages, contact lead).
+
+## Grievance Officer (owner decision 2026-11-21, E6)
+
+| ID | Fact | Website treatment | Status |
+| --- | --- | --- | --- |
+| G04 | Grievance Officer: P Balamurugan; contact via company phone +91 97901 93052 and devikarumariamman.chit@gmail.com; no personal contact details | Draft sentence in the `privacy` and `grievance` legal documents (en, ta). Not rendered while those documents are `pending` | Owner decision - E6; **draft pending CA legal review**; Tamil needs native review |
 
 ## People and privacy
 
-P Balamurugan is the internal enquiry responder (E3); the name is not published. Three staff names were supplied earlier. They are excluded from public fixtures because the website does not currently need named staff and no individual publication consent was supplied. Named CMS accounts should be created separately using least-privilege roles; public staff profiles require a later purpose-and-consent decision.
+P Balamurugan is the internal enquiry responder (E3) and, by owner decision of 21 November 2026 (E6), the Grievance Officer named in the draft privacy and grievance documents with company phone and email only (G04). The name is not published anywhere else. Three staff names were supplied earlier. They are excluded from public fixtures because the website does not currently need named staff and no individual publication consent was supplied. Named CMS accounts should be created separately using least-privilege roles; public staff profiles require a later purpose-and-consent decision.
 
 ## Required next inputs
 
@@ -120,6 +127,6 @@ P Balamurugan is the internal enquiry responder (E3); the name is not published.
 3. Group-level agreement particulars and legal approval for the three open groups; commencement dates and availability for the other seven plans.
 4. Evidence and approved scope for the 25-year experience, batch-count and transparent-auction claims. (500+ customers and tradition since 2001 are owner-attested; the registers can be requested at any time.)
 5. Native Tamil review (list above), legal review and named publisher approval.
-6. ~~Production enquiry design~~ - retention 6 months, rate limit plus honeypot and storage decided (E5; D-058..D-060). Still open: who reads the admin inbox (administrator-only meanwhile), hosting header behaviour for the IP limit, and privacy-notice ownership.
+6. ~~Production enquiry design~~ - retention 6 months, rate limit plus honeypot and storage decided (E5; D-058..D-060); inbox reader answered (E6). Still open: hosting choice (see `docs/deployment/production-setup.md` for the header, MFA and purge-scheduling requirements), CA legal review of the privacy and grievance drafts, and the Tamil spelling of the officer's name.
 
 DONE-WHEN: Replace every **Owner draft** or **Blocked** status with verified evidence plus review, or deliberately omit the statement from production content.
