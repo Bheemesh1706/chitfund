@@ -9,7 +9,7 @@ import { routeHref } from '@/components/site/site-routes'
 
 const sample = 'Sample content — preview only'
 
-const phoneHref = (phone: string) => `tel:+91${phone.replace(/\D/g, '').slice(-10)}`
+export const phoneHref = (phone: string) => `tel:+91${phone.replace(/\D/g, '').slice(-10)}`
 const contactText = {
   en: { phone: 'Phone', email: 'Email', hours: 'Office hours', address: 'Office address', walkIn: 'Walk-ins are welcome during office hours.' },
   ta: { phone: 'தொலைபேசி', email: 'மின்னஞ்சல்', hours: 'அலுவலக நேரம்', address: 'அலுவலக முகவரி', walkIn: 'அலுவலக நேரத்தில் நேரில் வரலாம்.' },

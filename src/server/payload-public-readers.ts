@@ -1,12 +1,12 @@
 import { getPayloadClient } from '@/lib/payload'
 import type { AuctionReader } from './public-auctions'
 import type { ContentReader } from './public-content'
-import type { PlanReader } from './public-plans'
+import type { OpenGroupReader, PlanReader } from './public-plans'
 import type { SupportReader } from './public-support'
 import type { PublicLocale } from './route-registry'
 import { env } from './env'
 
-type PublicReaders = { content: ContentReader; plans: PlanReader; auctions: AuctionReader; support: SupportReader }
+type PublicReaders = { content: ContentReader; plans: PlanReader & OpenGroupReader; auctions: AuctionReader; support: SupportReader }
 type Document = Record<string, unknown>
 
 const approvedProduction = { and: [{ _status: { equals: 'published' } }, { publisherApproval: { equals: 'approved' } }, { publicationTarget: { equals: 'production' } }, { isMock: { not_equals: true } }] }
@@ -30,7 +30,7 @@ export async function createPayloadPublicReaders(locale: PublicLocale): Promise<
       async findPage({ slug }) { return (await find('pages', { slug: { equals: slug } }))[0] ?? null },
       async getGlobal({ slug, locale: requestedLocale }) { return await payload.findGlobal({ slug, locale: requestedLocale, depth: 0, overrideAccess: true, ...(env.appEnv === 'production' ? {} : { draft: true }) }) as unknown as Document },
     },
-    plans: { async findPlans() { return find('plans') } },
+    plans: { async findPlans() { return find('plans') }, async findOpenGroups() { return find('groups', { enrollmentStatus: { exists: true } }) } },
     auctions: {
       async findAuctions() { return (await find('auctions', undefined, 1)).map((auction) => ({ ...auction, status: auction.auctionStatus })) },
       async findPublicGroupReferences() {

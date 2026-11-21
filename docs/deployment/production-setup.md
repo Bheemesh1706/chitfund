@@ -1,0 +1,88 @@
+# Production setup (host-agnostic)
+
+PURPOSE: Checklist for running the site in production on any host. Hosting is not chosen yet (owner, 2026-11-21); nothing here assumes one.
+STATUS: Not rehearsed on a real host. Blank-database migration, object-storage smoke and browser gates (D-042) remain open. Public launch also needs approved content (all seeded records are `isMock` preview and are never shown in production).
+
+## 1. Environment variables
+
+Set these in the host's secret manager, never in git. The app refuses to start in production without the required ones.
+
+| Variable | Required | Value |
+| --- | --- | --- |
+| `APP_ENV` | yes | `production` |
+| `MOCK_SEED_ENABLED` | yes | `false` (`pnpm seed` is blocked in production) |
+| `SITE_URL` | yes | `https://chits.fund` |
+| `DATABASE_URL` | yes | PostgreSQL URL; TLS on; least-privilege user |
+| `PAYLOAD_SECRET` | yes | `openssl rand -hex 32` |
+| `ENQUIRY_ENCRYPTION_KEY` | yes | `openssl rand -base64 32` (exactly 32 bytes) |
+| `ENQUIRY_ENCRYPTION_KEY_ID` | no | defaults to `production-v1` |
+| `ENQUIRY_FINGERPRINT_SECRET` | yes | `openssl rand -hex 32` (hashes client IPs for the rate limit) |
+| `OBJECT_STORAGE_BUCKET`, `_REGION`, `_ACCESS_KEY_ID`, `_SECRET_ACCESS_KEY` | yes | S3-compatible bucket for media |
+| `OBJECT_STORAGE_ENDPOINT`, `_FORCE_PATH_STYLE` | no | only for non-AWS S3 providers |
+| `ENQUIRY_STORAGE_ENABLED` | no | defaults to `true`; `false` makes the form return "unavailable" |
+
+- Back up `ENQUIRY_ENCRYPTION_KEY` in the secret manager. Losing it makes stored enquiries unreadable.
+- Only one key is supported. Changing the key or key ID makes existing enquiries show "cannot decrypt" in admin until they are purged (at most 6 months). Do not rotate casually.
+- Build-time: the app config parses these variables when imported, so expect `pnpm build` to need the same production values.
+
+## 2. Deploy and migrate
+
+- [ ] Node 20.19.x, pnpm 9.15.9 (Corepack). `pnpm install --frozen-lockfile`, then `pnpm build`.
+- [ ] Take a database backup, then `pnpm payload:migrate` (see D-017; run it from a shell, not interactively piped).
+- [ ] Start with `pnpm exec next start -p 3000` behind a TLS-terminating proxy (section 4).
+- [ ] Smoke test `/en`, `/ta`, `/en/contact`, and `/admin`.
+
+## 3. First administrator and P Balamurugan's account
+
+The first account is created from the admin screen when the users table is empty; it receives only the default `content_editor` role, so it must be promoted once in SQL.
+
+- [ ] Open `https://chits.fund/admin` and register the first user with that person's own named email (no shared mailbox).
+- [ ] Promote it (replace the email):
+  ```sql
+  INSERT INTO users_roles ("order", parent_id, value)
+  SELECT COALESCE((SELECT MAX("order") FROM users_roles WHERE parent_id = u.id), 0) + 1, u.id, 'administrator'
+  FROM users u WHERE u.email = 'first.admin@example.com'
+    AND NOT EXISTS (SELECT 1 FROM users_roles r WHERE r.parent_id = u.id AND r.value = 'administrator');
+  ```
+- [ ] Sign in again. In Admin, Users, create P Balamurugan's account with his own email and the single role `administrator` (owner decision 2026-11-21: full Administrator, no new role). Administrators are the only role that can read enquiries.
+- [ ] MFA: the app does not enforce MFA; `mfaConfigured` is only a record flag. Put `/admin` behind MFA at the edge or identity layer (for example Cloudflare Access, an SSO proxy or a VPN), then tick `mfaConfigured` on each account. Required before launch by D-008.
+- [ ] Use separate named accounts; never share the administrator login.
+
+## 4. Client IP header (rate limit)
+
+The per-IP enquiry limit uses the first `X-Forwarded-For` value. If a client can send its own header and the edge only appends to it, one person can dodge or frame others. The edge must overwrite it with the real client IP and the app must not be reachable except through that edge.
+
+- nginx (direct to clients): `proxy_set_header X-Forwarded-For $remote_addr;` (overwrite, not `$proxy_add_x_forwarded_for`).
+- nginx behind Cloudflare: allow only Cloudflare's published ranges, then
+  `set_real_ip_from <each Cloudflare range>; real_ip_header CF-Connecting-IP;` and `proxy_set_header X-Forwarded-For $remote_addr;`. Alternatively a Cloudflare Transform Rule (modify request header) that sets `X-Forwarded-For` to the connecting IP.
+- Vercel: the platform sets `x-forwarded-for` to the client IP and does not forward a client-supplied value (confirm in current Vercel docs).
+- [ ] Verify on the chosen host: send a request with a forged `X-Forwarded-For: 203.0.113.9` and confirm the app or proxy log shows the real IP first.
+
+## 5. Daily enquiry purge (6-month retention, D-058)
+
+Run `pnpm enquiries:purge` at least once a day with the production environment. It prints `{"event":"enquiry_purge_completed","deleted":N,...}` and exits non-zero if any expired record could not be deleted. The app also purges as a backstop (at most every 10 minutes per process, after a stored enquiry and when an administrator opens the list); that is not a substitute.
+
+- [ ] cron (VM): `15 3 * * * cd /srv/chit && set -a && . ./.env.production && set +a && pnpm enquiries:purge || curl -fsS https://alerts.example.com/purge-failed`
+- [ ] Kubernetes:
+  ```yaml
+  apiVersion: batch/v1
+  kind: CronJob
+  metadata: { name: enquiry-purge }
+  spec:
+    schedule: "15 21 * * *"   # 02:45 IST; cluster time is UTC
+    concurrencyPolicy: Forbid
+    jobTemplate:
+      spec:
+        backoffLimit: 2
+        template:
+          spec:
+            restartPolicy: Never
+            containers:
+              - name: purge
+                image: <app image>
+                command: ["pnpm", "enquiries:purge"]
+                envFrom: [{ secretRef: { name: chit-production-env } }]
+  ```
+- [ ] Vercel: Vercel Cron only calls HTTP routes and cannot run this command, and no purge route exists. Run the same command from a scheduled GitHub Actions workflow (`schedule: cron`, `pnpm enquiries:purge` with the secrets above, database reachable from the runner), or ask for a protected purge route to be added. Until one is in place, only the request-time backstop runs.
+- [ ] Alert on every non-zero exit and on a missing daily run (for example a dead-man's-switch check such as healthchecks.io).
+- [ ] After setup, check once with `deleted` in the log and by opening Admin, Enquiry sink: nothing older than 6 months should be listed.

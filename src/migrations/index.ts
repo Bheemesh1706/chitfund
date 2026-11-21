@@ -3,6 +3,7 @@ import * as migration_20260921_150428_reconcile_global_media_governance from './
 import * as migration_20260922_000000_encrypt_preview_enquiry_sink from './20260922_000000_encrypt_preview_enquiry_sink';
 import * as migration_20261119_000000_owner_confirmed_branch_contact from './20261119_000000_owner_confirmed_branch_contact';
 import * as migration_20261119_000100_branch_directions_url from './20261119_000100_branch_directions_url';
+import * as migration_20261121_000000_open_group_status from './20261121_000000_open_group_status';
 
 export const migrations = [
   {
@@ -29,5 +30,10 @@ export const migrations = [
     up: migration_20261119_000100_branch_directions_url.up,
     down: migration_20261119_000100_branch_directions_url.down,
     name: '20261119_000100_branch_directions_url'
+  },
+  {
+    up: migration_20261121_000000_open_group_status.up,
+    down: migration_20261121_000000_open_group_status.down,
+    name: '20261121_000000_open_group_status'
   },
 ];

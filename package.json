@@ -20,7 +20,8 @@
     "payload:migrate": "payload migrate",
     "payload:migrate:create": "payload migrate:create",
     "seed": "tsx scripts/seed.ts",
-    "content-check": "tsx scripts/content-check.ts"
+    "content-check": "tsx scripts/content-check.ts",
+    "enquiries:purge": "tsx scripts/purge-enquiries.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.90.1",

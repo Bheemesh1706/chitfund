@@ -57,3 +57,12 @@ rollback gates, is in `docs/product/chit-fund-public-website/backend-verificatio
 Run `pnpm seed` only in `APP_ENV=local` or `APP_ENV=preview`; it is intentionally rejected in production before Payload connects. `pnpm content-check` validates stored records, so its unit tests do not replace a database-backed release check. A real release additionally requires a blank-DB migration rehearsal/rollback, approved non-mock English and Tamil content, verified legal/contact/ownership evidence, configured production media storage, and a separately approved production enquiry design.
 
 Payload is integrated with the Next.js application: its admin route is `/admin` and REST API route is `/api`. Local/preview filesystem media lives under the ignored `.local/media` boundary. Production initializes Payload's S3 adapter only when all declared object-storage values are supplied through the deployment secret manager; an object-storage smoke test remains a release gate.
+
+## Enquiry retention (production operations)
+
+Enquiries are stored encrypted in the `enquiry-sink` collection and readable only by administrators in Payload Admin. Nothing is sent by email or WhatsApp. Each enquiry is deleted 6 months after it is created (D-058).
+
+- Primary job: run `pnpm enquiries:purge` at least daily from the host's scheduler (cron, a Kubernetes CronJob or the hosting platform's cron) with the production environment. It prints `{"event":"enquiry_purge_completed","deleted":N,...}` and exits non-zero if any expired record could not be deleted; alert on a non-zero exit.
+- Backstop: the running app also purges expired records at most every 10 minutes per process, after a stored enquiry and when an administrator opens the enquiries list. This is not a substitute for the scheduled job.
+- Production needs `ENQUIRY_ENCRYPTION_KEY`, `ENQUIRY_FINGERPRINT_SECRET` and a host that overwrites client-supplied `X-Forwarded-For` (the per-IP rate limit trusts the first value).
+- Full production checklist (environment variables and secrets, migrate, first administrator, edge header, purge scheduling examples): [docs/deployment/production-setup.md](docs/deployment/production-setup.md).

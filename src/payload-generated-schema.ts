@@ -245,6 +245,10 @@ export const enum_groups_public_status = pgEnum("enum_groups_public_status", [
   "sample",
   "pending",
 ]);
+export const enum_groups_enrollment_status = pgEnum(
+  "enum_groups_enrollment_status",
+  ["seats_available", "full"],
+);
 export const enum_groups_publication_target = pgEnum(
   "enum_groups_publication_target",
   ["preview", "production"],
@@ -268,6 +272,10 @@ export const enum_groups_status = pgEnum("enum_groups_status", [
 export const enum__groups_v_version_public_status = pgEnum(
   "enum__groups_v_version_public_status",
   ["sample", "pending"],
+);
+export const enum__groups_v_version_enrollment_status = pgEnum(
+  "enum__groups_v_version_enrollment_status",
+  ["seats_available", "full"],
 );
 export const enum__groups_v_version_publication_target = pgEnum(
   "enum__groups_v_version_publication_target",
@@ -1536,6 +1544,12 @@ export const groups = pgTable(
     }),
     publicStatus: enum_groups_public_status("public_status"),
     displayAttributes: jsonb("display_attributes"),
+    enrollmentStatus: enum_groups_enrollment_status("enrollment_status"),
+    startsOn: timestamp("starts_on", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
     stableKey: varchar("stable_key"),
     isMock: boolean("is_mock").default(true),
     approvedForPreview: boolean("approved_for_preview").default(false),
@@ -1611,6 +1625,14 @@ export const _groups_v = pgTable(
       "version_public_status",
     ),
     version_displayAttributes: jsonb("version_display_attributes"),
+    version_enrollmentStatus: enum__groups_v_version_enrollment_status(
+      "version_enrollment_status",
+    ),
+    version_startsOn: timestamp("version_starts_on", {
+      mode: "string",
+      withTimezone: true,
+      precision: 3,
+    }),
     version_stableKey: varchar("version_stable_key"),
     version_isMock: boolean("version_is_mock").default(true),
     version_approvedForPreview: boolean("version_approved_for_preview").default(
@@ -4468,12 +4490,14 @@ type DatabaseSchema = {
   enum__plans_v_version_status: typeof enum__plans_v_version_status;
   enum__plans_v_published_locale: typeof enum__plans_v_published_locale;
   enum_groups_public_status: typeof enum_groups_public_status;
+  enum_groups_enrollment_status: typeof enum_groups_enrollment_status;
   enum_groups_publication_target: typeof enum_groups_publication_target;
   enum_groups_tamil_review_status: typeof enum_groups_tamil_review_status;
   enum_groups_legal_review_status: typeof enum_groups_legal_review_status;
   enum_groups_publisher_approval: typeof enum_groups_publisher_approval;
   enum_groups_status: typeof enum_groups_status;
   enum__groups_v_version_public_status: typeof enum__groups_v_version_public_status;
+  enum__groups_v_version_enrollment_status: typeof enum__groups_v_version_enrollment_status;
   enum__groups_v_version_publication_target: typeof enum__groups_v_version_publication_target;
   enum__groups_v_version_tamil_review_status: typeof enum__groups_v_version_tamil_review_status;
   enum__groups_v_version_legal_review_status: typeof enum__groups_v_version_legal_review_status;

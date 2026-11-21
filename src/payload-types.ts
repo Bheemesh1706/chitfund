@@ -318,6 +318,14 @@ export interface Group {
     | number
     | boolean
     | null;
+  /**
+   * Leave empty if this group is not advertised as open. Set to Full when no seats remain.
+   */
+  enrollmentStatus?: ('seats_available' | 'full') | null;
+  /**
+   * Month the group starts. Shown publicly as month and year.
+   */
+  startsOn?: string | null;
   stableKey: string;
   isMock?: boolean | null;
   approvedForPreview?: boolean | null;
@@ -467,12 +475,22 @@ export interface LegalDocument {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Visitor enquiries. Stored encrypted and deleted automatically 6 months after they are created. Nothing is sent by email or WhatsApp.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiry-sink".
  */
 export interface EnquirySink {
   id: number;
   reference: string;
+  name?: string | null;
+  contactNumber?: string | null;
+  contactPreference?: string | null;
+  preferredLanguage?: string | null;
+  purpose?: string | null;
+  budget?: string | null;
+  locality?: string | null;
+  message?: string | null;
   encryptedPayload: string;
   encryptionKeyId: string;
   planStableKey?: string | null;
@@ -732,6 +750,8 @@ export interface GroupsSelect<T extends boolean = true> {
   plan?: T;
   publicStatus?: T;
   displayAttributes?: T;
+  enrollmentStatus?: T;
+  startsOn?: T;
   stableKey?: T;
   isMock?: T;
   approvedForPreview?: T;
@@ -882,6 +902,14 @@ export interface LegalDocumentsSelect<T extends boolean = true> {
  */
 export interface EnquirySinkSelect<T extends boolean = true> {
   reference?: T;
+  name?: T;
+  contactNumber?: T;
+  contactPreference?: T;
+  preferredLanguage?: T;
+  purpose?: T;
+  budget?: T;
+  locality?: T;
+  message?: T;
   encryptedPayload?: T;
   encryptionKeyId?: T;
   planStableKey?: T;

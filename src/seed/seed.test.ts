@@ -101,4 +101,33 @@ describe('mock seed', () => {
     const publicText = JSON.stringify(fixtures.filter((item) => ['pages', 'plans', 'faqs', 'branches'].includes(item.collection)).map((item) => ({ ...item.data, approvalNotes: undefined, sourceReference: undefined })))
     expect(publicText).not.toMatch(/penalt|Balamurugan|wa\.me|licensed by|A105/i)
   })
+
+  it('opens exactly the ₹1 lakh, ₹4 lakh and ₹20 lakh groups for December 2026 and leaves seven example plans', () => {
+    const fixtures = createFixtures(referenceTime)
+    const open = fixtures.filter((item) => item.collection === 'groups' && item.data.enrollmentStatus === 'seats_available')
+    expect(open.map((item) => item.relationKeys?.plan.stableKey)).toEqual(['plan:sample-1', 'plan:sample-4', 'plan:sample-10'])
+    expect(open.every((item) => item.data.startsOn === '2026-11-30T18:30:00.000Z')).toBe(true)
+    const plans = fixtures.filter((item) => item.collection === 'plans')
+    expect(plans.filter((item) => JSON.stringify(item.data.name).includes('owner draft'))).toHaveLength(7)
+    expect(JSON.stringify(plans.filter((item) => ['plan:sample-1', 'plan:sample-4', 'plan:sample-10'].includes(item.stableKey)).map((item) => item.data.frequency))).toContain('₹1,00,000 monthly')
+    expect(JSON.stringify(fixtures.filter((item) => item.collection === 'groups'))).not.toMatch(/seatsLeft|seatCount|seats_left/i)
+  })
+  it('publishes only the owner-attested trust claims and none of the blocked ones', () => {
+    const fixtures = createFixtures(referenceTime)
+    const text = JSON.stringify(fixtures.filter((item) => ['pages', 'faqs'].includes(item.collection)).map((item) => item.data))
+    expect(text).toContain('Family chit tradition since 2001')
+    expect(text).toContain('500+ customers')
+    expect(text).not.toMatch(/\bno defaulters?\b|no-defaulter|two weeks|2-week|settlement within|licensed by|is licensed/i)
+  })
+  it('names the Grievance Officer with company contacts only in the privacy and grievance drafts', () => {
+    const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
+    for (const kind of ['privacy', 'grievance']) {
+      const body = JSON.stringify(legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body)
+      expect(body).toContain('Grievance Officer: P Balamurugan')
+      expect(body).toContain('+91 97901 93052')
+      expect(body).toContain('devikarumariamman.chit@gmail.com')
+      expect(body).toContain('குறைதீர் அலுவலர்')
+    }
+    for (const kind of ['terms', 'accessibility', 'regulatory-disclosures']) expect(JSON.stringify(legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body)).not.toContain('Balamurugan')
+  })
 })

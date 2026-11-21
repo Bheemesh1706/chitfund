@@ -33,3 +33,33 @@ export async function getPublishedPlans(reader: PlanReader, locale: PublicLocale
 export function getPlanEnquiryContext(plans: readonly PublicPlan[], stableKey: string | undefined): Pick<PublicPlan, 'id' | 'stableKey' | 'name' | 'enquiryContext'> | undefined {
   return stableKey ? plans.find((plan) => plan.stableKey === stableKey) : undefined
 }
+
+/**
+ * Open-group notice (owner decision 2026-11-21). Public output is a fixed allowlist: which plan, its monthly
+ * contribution text, the start month and one of two statuses. It never carries seat counts or availability numbers.
+ */
+export type OpenGroupStatus = 'seats_available' | 'full'
+export type PublicOpenGroup = { stableKey: string; planStableKey: string; planName: string; monthlyContribution?: string; status: OpenGroupStatus; startsOn?: string }
+export type OpenGroupReader = { findOpenGroups(): Promise<Record<string, unknown>[]> }
+
+const openGroupStatuses: readonly OpenGroupStatus[] = ['seats_available', 'full']
+
+export async function getPublishedOpenGroups(reader: OpenGroupReader, plans: readonly PublicPlan[], appEnv: AppEnvironment = env.appEnv): Promise<PublicOpenGroup[]> {
+  const groups = await reader.findOpenGroups()
+  const result: PublicOpenGroup[] = groups.flatMap((group) => {
+    if (!isPubliclyVisibleDocument(group, appEnv)) return []
+    const status = openGroupStatuses.find((candidate) => candidate === group.enrollmentStatus)
+    const stableKey = text(group.stableKey)
+    const planId = identifier(group.plan && typeof group.plan === 'object' ? (group.plan as Record<string, unknown>).id : group.plan)
+    const plan = plans.find((candidate) => candidate.id === planId)
+    if (!status || !stableKey || !plan) return []
+    const start = typeof group.startsOn === 'string' && !Number.isNaN(new Date(group.startsOn).getTime()) ? group.startsOn : undefined
+    return [{ stableKey, planStableKey: plan.stableKey, planName: plan.name, monthlyContribution: plan.disclosures.frequency.value, status, startsOn: start }]
+  })
+  return result.sort((left, right) => left.planStableKey.localeCompare(right.planStableKey, 'en', { numeric: true }))
+}
+
+/** Month and year in Asia/Kolkata, e.g. "December 2026" / "டிசம்பர் 2026". */
+export function formatGroupStart(startsOn: string, locale: PublicLocale): string {
+  return new Intl.DateTimeFormat(locale === 'ta' ? 'ta-IN' : 'en-IN', { month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(new Date(startsOn))
+}

@@ -6,7 +6,7 @@ describe('parseRuntimeEnv', () => {
     const result = parseRuntimeEnv({ APP_ENV: 'local' })
     expect(result.appEnv).toBe('local')
     expect(result.mockSeedEnabled).toBe(true)
-    expect(result.previewEnquirySinkEnabled).toBe(true)
+    expect(result.enquiryStorageEnabled).toBe(true)
   })
 
   it('defaults the public site origin to the production domain and validates overrides', () => {
@@ -17,14 +17,22 @@ describe('parseRuntimeEnv', () => {
 
   it('rejects preview fixture seeding before any production database use', () => {
     expect(() => parseRuntimeEnv({
-      APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', MOCK_SEED_ENABLED: 'true', PREVIEW_ENQUIRY_SINK_ENABLED: 'false',
+      APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', MOCK_SEED_ENABLED: 'true', ENQUIRY_STORAGE_ENABLED: 'false',
     })).toThrow('MOCK_SEED_ENABLED')
   })
 
-  it('rejects the temporary preview enquiry sink in production', () => {
-    expect(() => parseRuntimeEnv({
-      APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', MOCK_SEED_ENABLED: 'false', PREVIEW_ENQUIRY_SINK_ENABLED: 'true',
-    })).toThrow('PREVIEW_ENQUIRY_SINK_ENABLED')
+  it('stores enquiries in production (D-060) but only with a deployment-managed encryption key', () => {
+    const production = { APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', ENQUIRY_FINGERPRINT_SECRET: 'fingerprint-secret', MOCK_SEED_ENABLED: 'false', OBJECT_STORAGE_BUCKET: 'b', OBJECT_STORAGE_REGION: 'r', OBJECT_STORAGE_ACCESS_KEY_ID: 'k', OBJECT_STORAGE_SECRET_ACCESS_KEY: 's' }
+    expect(() => parseRuntimeEnv(production)).toThrow('ENQUIRY_ENCRYPTION_KEY')
+    const parsed = parseRuntimeEnv({ ...production, ENQUIRY_ENCRYPTION_KEY: 'q9F1WW6JTIia6NSWBNIXjBeOqzai4lCFxYR0dH5l8S4=' })
+    expect(parsed.enquiryStorageEnabled).toBe(true)
+    expect(parsed.enquiryEncryptionKeyId).toBe('production-v1')
+    expect(parseRuntimeEnv({ ...production, ENQUIRY_STORAGE_ENABLED: 'false' }).enquiryStorageEnabled).toBe(false)
+  })
+
+  it('honours the legacy PREVIEW_ENQUIRY_SINK_ENABLED name only when the new name is unset', () => {
+    expect(parseRuntimeEnv({ APP_ENV: 'local', PREVIEW_ENQUIRY_SINK_ENABLED: 'false' }).enquiryStorageEnabled).toBe(false)
+    expect(parseRuntimeEnv({ APP_ENV: 'local', PREVIEW_ENQUIRY_SINK_ENABLED: 'false', ENQUIRY_STORAGE_ENABLED: 'true' }).enquiryStorageEnabled).toBe(true)
   })
 
   it('requires a deployment-managed encryption key in preview', () => {
@@ -32,13 +40,13 @@ describe('parseRuntimeEnv', () => {
   })
 
   it('requires explicit production secrets and database configuration', () => {
-    expect(() => parseRuntimeEnv({ APP_ENV: 'production', MOCK_SEED_ENABLED: 'false', PREVIEW_ENQUIRY_SINK_ENABLED: 'false' })).toThrow('DATABASE_URL')
+    expect(() => parseRuntimeEnv({ APP_ENV: 'production', MOCK_SEED_ENABLED: 'false', ENQUIRY_STORAGE_ENABLED: 'false' })).toThrow('DATABASE_URL')
   })
 
   it('checks required production object storage only after core database and secret configuration is present', () => {
     expect(() => parseRuntimeEnv({
       APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', ENQUIRY_FINGERPRINT_SECRET: 'fingerprint-secret',
-      MOCK_SEED_ENABLED: 'false', PREVIEW_ENQUIRY_SINK_ENABLED: 'false',
+      MOCK_SEED_ENABLED: 'false', ENQUIRY_STORAGE_ENABLED: 'false',
     })).toThrow('OBJECT_STORAGE_BUCKET')
   })
 })
