@@ -124,3 +124,13 @@ UI constraints: separate `/en` and `/ta` routes; server components by default; c
 - D-063: inbox reader is a full administrator account (no code change); host-agnostic production checklist added at `docs/deployment/production-setup.md` and linked from README; Grievance Officer (P Balamurugan, company phone and email only) added to the draft privacy and grievance documents, en and ta, pending CA legal review (ledger G04, E6).
 - Checklist finding: the first Payload user gets only `content_editor` (SQL promotion documented and verified locally); MFA is not enforced by the app; Vercel Cron cannot run the CLI purge.
 - Gates after the addendum (Node 20.19.5): typecheck, lint, 95 Vitest tests (25 files), build, seed (57), content-check (57), e2e 114/114 in 1.5 min. Not rehearsed on a real host.
+
+## Phase 11 — customer copy and legal drafts — 2026-11-21
+
+- Branch: `phase/11-copy-and-legal-drafts` off `base` `dd99b8d`; awaiting merge (not merged or pushed by the executor).
+- Copy (D-064, D-067): internal workflow and evidence wording removed from fixtures (pages, plans, FAQs, legal titles) and component text (education, auctions, plans, FAQ, branch, legal, state panels, enquiry form labels, metadata), English and Tamil. Seven example plans read "— example". Facts unchanged; blocked claims still off.
+- Preview notes (D-065): the banner, sample labels, footer note and home reference-time line are now production-off in code; a `next start` run with `APP_ENV=production` showed none of them.
+- Legal drafts (D-066): all five legal documents have English and Tamil first drafts (`src/seed/legal-drafts.ts`), stay `pending`, hold `[[CA to confirm: ...]]` / `[[Owner to confirm: ...]]` markers for unknown facts, and are blocked from production while a marker remains. Plain-text renderer `LegalBody`.
+- Tests changed because wording changed (not loosened): e2e ui-04, 05, 06, 08, 09, 13, 14 (text expectations) and seed tests (example plans; regulatory draft no longer names the officer). New: seed tests for wording hygiene, blocked claims and the five drafts; legal-body and content-policy marker tests; e2e ui-15 (rendered pages carry no internal wording, en and ta).
+- Gates on Node 20.19.5 / pnpm 9.15.9: typecheck, lint, 102 Vitest tests (26 files), webpack build, seed twice (57 records, 57 updated), content-check (57 records), e2e 118/118 in 1.7 min (was 114).
+- Open: native Tamil review (ledger), CA review of every marker, publisher approval. Home auction preview still uses the seed reference clock in every environment (not changed; check before launch).

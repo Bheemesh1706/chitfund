@@ -31,7 +31,7 @@ for (const [path, key] of screens) {
       await expect(panel).toHaveCount(1)
       await expect(panel).toBeVisible()
       await expect(page.locator(`[data-qa="screen-${key}-preview-state"]`)).toHaveAttribute('data-preview-state', state)
-      if (state === 'loading') await expect(panel).toHaveText(/Loading sample information/)
+      if (state === 'loading') await expect(panel).toHaveText(/Loading information/)
       if (state === 'error') await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible()
     }
   })
@@ -57,9 +57,9 @@ test('E2E-UI-14 pins stale and unavailable auction safety recovery', async ({ pa
   await expect(page.locator('[data-qa="screen-auctions-current-state"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-auctions-current-state"]')).toContainText('Information is temporarily unavailable')
   const recovery = page.locator('[data-qa="auction-unavailable-recovery"]')
-  await expect(recovery).toContainText('Verified direct contact details are not available yet')
+  await expect(recovery).toContainText('We cannot confirm auction details right now')
   await expect(recovery.getByRole('link', { name: 'Branch information' })).toHaveAttribute('href', '/en/branch')
-  await expect(recovery.getByRole('link', { name: 'Preview enquiry' })).toHaveAttribute('href', '/en/contact')
+  await expect(recovery.getByRole('link', { name: 'Send an enquiry' })).toHaveAttribute('href', '/en/contact')
 })
 
 test('E2E-UI-14 uses the locale error boundary reset callback and keeps home recovery', async ({ page }, testInfo) => {

@@ -30,7 +30,7 @@ test('E2E-UI-13 has long Tamil wrapping and a minimum heading contrast assertion
   await page.setViewportSize({ width: 320, height: 900 })
   await page.goto('/ta/how-chits-work')
   await expect(page.locator('main')).toHaveCount(1)
-  await expect(page.locator('main')).toContainText('அங்கீகரிக்கப்பட்ட தமிழ் விளக்க உதாரணம்')
+  await expect(page.locator('main')).toContainText('10 உதாரண உறுப்பினர்கள்')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBeTruthy()
   const contrast = await page.locator('h1').evaluate((heading) => {
     const rgb = (value: string) => value.match(/\d+/g)!.slice(0, 3).map(Number).map((channel) => {

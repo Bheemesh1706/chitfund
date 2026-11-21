@@ -13,8 +13,8 @@ test('E2E-UI-08 keeps invalid date/filter, expired, postponed and cancelled stat
   await page.goto('/en/auctions/current?from=invalid-date')
   await expect(page.locator('[data-qa="auction-invalid-filters"]')).toBeVisible()
   await expect(page.locator('[data-qa="auction-expired-copy"]')).toContainText('not shown as current')
-  await expect(page.locator('[data-qa="auction-postponed"]')).toContainText('No replacement date is implied.')
-  await expect(page.locator('[data-qa="auction-cancelled"]')).toContainText('No replacement date is implied.')
+  await expect(page.locator('[data-qa="auction-postponed"]')).toContainText('No replacement date has been announced.')
+  await expect(page.locator('[data-qa="auction-cancelled"]')).toContainText('No replacement date has been announced.')
 })
 
 test('E2E-UI-08 uses URL filters and pagination links', async ({ page }) => {
@@ -37,6 +37,6 @@ test('E2E-UI-08 renders timestamp, Asia/Kolkata zone, freshness and verified-con
   await expect(card).toContainText('Scheduled time')
   await expect(card).toContainText('Last updated')
   await expect(card).toContainText('Freshness')
-  await expect(card).toContainText('Verified branch contact')
-  await expect(card).toContainText('Contact availability awaiting verification')
+  await expect(card).toContainText('Branch contact')
+  await expect(card).toContainText('Please use the Contact page')
 })

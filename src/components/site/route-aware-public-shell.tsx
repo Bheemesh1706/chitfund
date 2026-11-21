@@ -15,9 +15,9 @@ function routeKeyForPathname(locale: PublicLocale, pathname: string): PageRouteK
   return match?.[0] ?? 'home'
 }
 
-export function RouteAwarePublicShell({ children, locale, shell }: { children: ReactNode; locale: PublicLocale; shell?: PublicSiteShell }) {
+export function RouteAwarePublicShell({ children, locale, shell, previewMode }: { children: ReactNode; locale: PublicLocale; shell?: PublicSiteShell; previewMode: boolean }) {
   const routeKey = routeKeyForPathname(locale, usePathname())
-  return <PublicShell locale={locale} routeKey={routeKey} shell={shell}>{children}</PublicShell>
+  return <PublicShell locale={locale} routeKey={routeKey} shell={shell} previewMode={previewMode}>{children}</PublicShell>
 }
 
 export { routeKeyForPathname }

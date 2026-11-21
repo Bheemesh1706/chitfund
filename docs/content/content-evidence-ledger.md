@@ -4,7 +4,7 @@ PURPOSE: Keep website copy traceable to supplied evidence and prevent owner draf
 
 DONE-WHEN: Every production statement has an evidence owner, review status and publication decision; every blocked item below is resolved or omitted.
 
-Updated: 2026-11-21 (owner decisions round 2, phase `phase/10-owner-decisions-round2`; earlier: 2026-11-19 owner-confirmed facts). This is a WARM living record for the business owner, content editor and publisher.
+Updated: 2026-11-21 (Phase 11 copy cleanup and legal drafts, `phase/11-copy-and-legal-drafts`; earlier: owner decisions round 2, `phase/10-owner-decisions-round2`, and 2026-11-19 owner-confirmed facts). This is a WARM living record for the business owner, content editor and publisher.
 
 ## Status key
 
@@ -34,14 +34,14 @@ Updated: 2026-11-21 (owner decisions round 2, phase `phase/10-owner-decisions-ro
 | C01 | Sri Devi Karumari Amman Chit Funds Private Limited | Use exact legal name | Verified preview - E1 |
 | C02 | Company started in January 2001 | Publish "Family chit tradition since 2001" (About, Why us, FAQ) beside the 2025 incorporation date; the ₹1,000 / ₹20,000 early-chit detail is no longer shown | **Owner-attested 2026-11-21 (E5)**, backed by the owner's registers (not supplied); publisher approval pending |
 | C03 | Incorporated/licensed in October 2026 by Government of India | Do not publish | Blocked - E1 records incorporation on 8 December 2025 and expressly says it is not a licence; licence evidence Owner-declined (E4), so "licensed" stays blocked |
-| C04 | More than 25 years of experience | Keep as owner-reported, not a headline claim | Owner draft - evidence defining the continuous operating period and legal review |
+| C04 | More than 25 years of experience | Not shown anywhere on the public site (the Why us sentence that mentioned it was removed in Phase 11, D-064) | Owner draft - evidence defining the continuous operating period and legal review |
 | C05 | 500+ customers | Publish "500+ customers" (About, Why us, FAQ) | **Owner-attested 2026-11-21 (E5)**, backed by the owner's registers (not supplied); publisher approval pending |
 | C05b | More than 10 batches | Not shown | Owner draft - dated batch records |
 | C06 | Supported entrepreneurs and homemakers | Use only as owner-provided history; no customer stories implied | Owner draft - approved wording; testimonials require separate consent |
 | C07 | Trusted by people of India | Omit | Blocked - too broad and not substantiated |
 | C08 | Chit amount settled within two weeks | Do not state as a promise or standard | Blocked - scope, calculation point, exceptions, records and legal wording required; unchanged by E3 and E5. Removed from all public fixture copy on 2026-11-21 |
 | C09 | No defaulters / no default situation | Do not publish | Blocked - ambiguous absolute performance claim requiring complete records and legal review; unchanged by E5. Removed from all public fixture copy on 2026-11-21 |
-| C10 | Auctions will be transparent | Present as an operating objective only after the source, verifier, correction and expiry workflow is approved | Owner draft - publication workflow and approved wording |
+| C10 | Auctions will be transparent | Not shown (Phase 11 removed the Why us sentence and the FAQ wording about verified, source-backed notices; D-064). Present as an operating objective only after the source, verifier, correction and expiry workflow is approved | Owner draft - publication workflow and approved wording |
 | L01 | Chit-fund licence, State sanction or Registrar registration | Never claim "licensed", "registered chit" or "approved"; keep the note that the incorporation certificate is not a chit licence | Owner-declined (E4). Legal review should decide whether launch is appropriate without it |
 
 ## Registration and office
@@ -50,7 +50,7 @@ Updated: 2026-11-21 (owner decisions round 2, phase `phase/10-owner-decisions-ro
 | --- | --- | --- | --- |
 | R01 | Incorporated 8 December 2025 under the Companies Act, 2013 | May appear in About/FAQ with the licence limitation beside it | Verified preview - E1 |
 | R02 | CIN U64990TN2025PTC186839 | May appear in the registration evidence section | Verified preview - E1 |
-| R03 | Registered office per MCA: A105, VGN Temple Town, Sivan Koil Street, Thiruverkadu, Poonamallee, Tiruvallur 600077, Tamil Nadu | Evidence only; not shown on the public site. Distinct from the branch office in R05 | Verified preview - E1 |
+| R03 | Registered office per MCA: A105, VGN Temple Town, Sivan Koil Street, Thiruverkadu, Poonamallee, Tiruvallur 600077, Tamil Nadu | Not on any public page. It appears only in the draft `regulatory-disclosures` legal document (Phase 11, D-066), which stays `pending` and unrendered. Distinct from the branch office in R05 | Verified preview - E1 |
 | R05 | Branch office: Shop No. 6, Commercial Building, VGN Temple Town, Sivan Kovil Street, Thiruverkadu, Chennai – 600077. Tamil (signboard): கடை எண்.6, வணிக வளாகம், VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு, திருவேற்காடு, சென்னை – 600077 | Public branch address on Branch and Contact pages. Directions use K06 | Owner-confirmed - E3. Native Tamil review of surrounding labels pending |
 | R06 | Office open to walk-ins Monday to Saturday 10:00-19:00; closed Sunday | Shown as office hours with a walk-in note. Tamil wording is assistant-written | Owner-confirmed - E3; Tamil needs native review |
 | R04 | PAN and TAN shown on E1 | Do not copy to the public website | Private/unnecessary for the current public information purpose |
@@ -116,6 +116,34 @@ Added 2026-11-21 and **unreviewed**: the Grievance Officer sentence in the priva
 | --- | --- | --- | --- |
 | G04 | Grievance Officer: P Balamurugan; contact via company phone +91 97901 93052 and devikarumariamman.chit@gmail.com; no personal contact details | Draft sentence in the `privacy` and `grievance` legal documents (en, ta). Not rendered while those documents are `pending` | Owner decision - E6; **draft pending CA legal review**; Tamil needs native review |
 
+## Phase 11: copy cleanup and legal first drafts (2026-11-21)
+
+Scope and decisions: D-064 (customer wording), D-065 (preview notes off in production), D-066 (legal drafts), D-067 (Tamil-visitor page state wording). No fact was added or removed except where listed. Facts restated in plainer words: incorporation date, 2001 tradition, 500+ customers, 20 members and 20 months, 5% foreman commission, Aadhaar and PAN, guarantor and promissory note, office and online auctions, three open December 2026 groups, the incorporation certificate is not a licence.
+
+| ID | Change | Status |
+| --- | --- | --- |
+| P01 | Removed visitor-facing evidence and workflow wording (awaiting publication approval, agreement particulars pending, owner statements, owner draft/draft labels, source-backed notices, performance-claims FAQ). The seven example plans now read "— example" and "Example only; no group is open for this plan." | Applied; Tamil needs native review |
+| P02 | FAQ 2 is now "How long has your family been running chits?"; FAQ 4 loses the "separate sector evidence" sentence; FAQ 5 is "Where can I find auction information?"; FAQ 6 is "How do I join a chit group?" (Aadhaar and PAN; joining, KYC and payments only at the office) | Applied; Tamil needs native review. The join answer uses T04 and the owner's instruction that joining, KYC and payments happen at the office |
+| P03 | New sentence on Plans: "The chit agreement you sign sets the final terms of your group." New How chits work block: 20 members, 20 months, monthly contributions, auctions at the office and online | Restates T01, T02 and the owner's agreement statement; publisher approval pending |
+| P04 | Plan cards show goal and comfort as words (was the stored value) and no longer show a "pending" status pill | Applied |
+| P05 | Tamil visitors to pages with no Tamil yet (FAQs, Branch, Auctions, legal pages) see "This page is not available in Tamil yet" instead of "Tamil content approval is pending" | Applied (D-067); native review |
+
+Legal first drafts (all five documents stay `documentStatus: pending`; none renders publicly; Tamil is assistant-written and **needs native review** with the English):
+
+| Document | Draft covers | Markers left for CA or owner |
+| --- | --- | --- |
+| Privacy notice | DPDP Act 2023 style notice: what the form collects, purpose, consent and withdrawal, encrypted private storage, no sharing, 6-month deletion, rights, children, cookies, Grievance Officer P Balamurugan (company phone and email only) | CA: notice meets DPDP Act and rules; disclosures the law requires; hosting provider and place of storage; right to nominate; reply time limit; under-18 handling; cookie statement; Data Protection Board route; effective date |
+| Terms of use | Information-only site; no joining, KYC, payments, bidding or accounts online; figures indicative until the chit agreement is signed; auction notices not commitments | CA: content ownership; limits on responsibility; governing law and courts; effective date |
+| Grievance information | Officer and contact route, what to tell us | CA: acknowledgement, resolution time and escalation |
+| Accessibility statement | WCAG 2.1 AA target, what exists (skip link, focus outlines, tap size, page language, labels, reduced motion), known limits, help route | Owner: independent audit status; reply time; last review date |
+| Regulatory disclosures | Company name, CIN, incorporation, registered office (R03), branch office, Chit Funds Act 1982 and Tamil Nadu rules, 5% foreman commission, certificate is not a licence, written chit agreement | CA: exact title of the Tamil Nadu rules; whether any registration or sanction exists and its number and date; State sanction details per group; Registrar of Chits name and address; complaint route; last review date |
+
+No chit registration or sanction number, Registrar detail or other regulatory fact was invented. Production content checks now reject any document that still contains a `[[CA to confirm: ...]]` or `[[Owner to confirm: ...]]` marker (`unresolved-confirmation-marker`).
+
+### Tamil needing native review (Phase 11)
+
+All rewritten or new Tamil on the public pages: the five legal bodies and titles; page titles, descriptions and blocks (home, About, How chits work, Plans, Why us); plan names, summaries, frequency and duration (example wording); FAQs 2, 4, 5, 6 and the category; Education page sections (How a chit group works, Company registration, Our history, Checklist before you join, Our registration, the arithmetic example now translated); Auction hints, postponed and cancelled lines, contact line, All groups, venue line; Plans page labels (goal, comfort, disclosure labels, Ask the branch for details, Select this plan); route state texts; auction recovery panel; metadata labels; goal and comfort words. The full EN and TA pairs were handed over as a review table with the Phase 11 report (generated from source; regenerate from the fixtures and components when needed).
+
 ## People and privacy
 
 P Balamurugan is the internal enquiry responder (E3) and, by owner decision of 21 November 2026 (E6), the Grievance Officer named in the draft privacy and grievance documents with company phone and email only (G04). The name is not published anywhere else. Three staff names were supplied earlier. They are excluded from public fixtures because the website does not currently need named staff and no individual publication consent was supplied. Named CMS accounts should be created separately using least-privilege roles; public staff profiles require a later purpose-and-consent decision.
@@ -126,7 +154,7 @@ P Balamurugan is the internal enquiry responder (E3) and, by owner decision of 2
 2. Replace the temporary directions link (K06) with the real link after Google Business approval.
 3. Group-level agreement particulars and legal approval for the three open groups; commencement dates and availability for the other seven plans.
 4. Evidence and approved scope for the 25-year experience, batch-count and transparent-auction claims. (500+ customers and tradition since 2001 are owner-attested; the registers can be requested at any time.)
-5. Native Tamil review (list above), legal review and named publisher approval.
+5. Native Tamil review (lists above), CA legal review that resolves every marker in the five legal drafts, and named publisher approval.
 6. ~~Production enquiry design~~ - retention 6 months, rate limit plus honeypot and storage decided (E5; D-058..D-060); inbox reader answered (E6). Still open: hosting choice (see `docs/deployment/production-setup.md` for the header, MFA and purge-scheduling requirements), CA legal review of the privacy and grievance drafts, and the Tamil spelling of the officer's name.
 
 DONE-WHEN: Replace every **Owner draft** or **Blocked** status with verified evidence plus review, or deliberately omit the statement from production content.

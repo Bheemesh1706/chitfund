@@ -3,18 +3,21 @@ import { Button } from '@/components/ui/button'
 import { routeHref } from '@/components/site/site-routes'
 import type { PublicAuction } from '@/server/public-auctions'
 import type { PublicPlan } from '@/server/public-plans'
+import { env } from '@/server/env'
+import { goalLabel } from '@/lib/plan-labels'
 import type { PublicLocale } from '@/server/route-registry'
 
 const copy = {
-  en: { sample: 'Sample content — preview only', plans: 'Owner-supplied plan examples', auctions: 'Auction preview', how: 'How chits work', viewPlans: 'Explore example plans', viewAuctions: 'View auction notices', noPlans: 'No owner-supplied draft plans are available yet.', noAuctions: 'No sample auction notices are available yet.' },
-  ta: { sample: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்', plans: 'உரிமையாளர் வழங்கிய திட்ட உதாரணங்கள்', auctions: 'ஏல முன்னோட்டம்', how: 'சீட்டுகள் எவ்வாறு செயல்படுகின்றன', viewPlans: 'மாதிரி திட்டங்களைப் பாருங்கள்', viewAuctions: 'ஏல அறிவிப்புகளைப் பார்க்கவும்', noPlans: 'உரிமையாளர் வழங்கிய வரைவு திட்டங்கள் இன்னும் இல்லை.', noAuctions: 'மாதிரி ஏல அறிவிப்புகள் இன்னும் இல்லை.' },
+  en: { sample: 'Sample content — preview only', plans: 'Plans and examples', auctions: 'Auction notices', how: 'How chits work', viewPlans: 'Explore example plans', viewAuctions: 'View auction notices', noPlans: 'No plans are available yet.', noAuctions: 'No auction notices are available yet.' },
+  ta: { sample: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்', plans: 'திட்டங்களும் உதாரணங்களும்', auctions: 'ஏல அறிவிப்புகள்', how: 'சீட்டுகள் எவ்வாறு செயல்படுகின்றன', viewPlans: 'மாதிரி திட்டங்களைப் பாருங்கள்', viewAuctions: 'ஏல அறிவிப்புகளைப் பார்க்கவும்', noPlans: 'திட்டங்கள் இன்னும் இல்லை.', noAuctions: 'ஏல அறிவிப்புகள் இன்னும் இல்லை.' },
 } as const
 
-export function SampleLabel({ locale }: { locale: PublicLocale }) { return <p className="sample-label">{copy[locale].sample}</p> }
+/** Preview marker. Never rendered in production (server components only; `env` must not reach the client bundle). */
+export function SampleLabel({ locale }: { locale: PublicLocale }) { return env.appEnv === 'production' ? null : <p className="sample-label">{copy[locale].sample}</p> }
 
 export function PlanPreview({ locale, plans }: { locale: PublicLocale; plans: readonly PublicPlan[] }) {
   if (!plans.length) return <p className="empty-note" data-qa="home-plans-empty">{copy[locale].noPlans}</p>
-  return <section className="content-section" aria-labelledby="home-plans"><div className="section-heading"><h2 id="home-plans">{copy[locale].plans}</h2><SampleLabel locale={locale} /></div><div className="card-grid">{plans.map((plan) => <article className="info-card" key={plan.stableKey}><h3>{plan.name}</h3><p>{plan.goal}</p><p>{plan.disclosureSummary}</p><span className="status-pill">{plan.status}</span></article>)}</div><Button asChild variant="outline"><Link href={routeHref(locale, 'plans')}>{copy[locale].viewPlans}</Link></Button></section>
+  return <section className="content-section" aria-labelledby="home-plans"><div className="section-heading"><h2 id="home-plans">{copy[locale].plans}</h2><SampleLabel locale={locale} /></div><div className="card-grid">{plans.map((plan) => <article className="info-card" key={plan.stableKey}><h3>{plan.name}</h3><p>{goalLabel(plan.goal, locale)}</p><p>{plan.disclosureSummary}</p></article>)}</div><Button asChild variant="outline"><Link href={routeHref(locale, 'plans')}>{copy[locale].viewPlans}</Link></Button></section>
 }
 
 export function AuctionPreview({ locale, auctions }: { locale: PublicLocale; auctions: readonly PublicAuction[] }) {
