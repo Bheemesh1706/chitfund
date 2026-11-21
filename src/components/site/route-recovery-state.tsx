@@ -16,7 +16,7 @@ const copy = {
 export function RouteRecoveryState({ kind, reset }: { kind: RouteStateKind; reset?: () => void }) {
   const { locale, routeKey } = recoveryRoute(usePathname())
   const text = copy[locale]
-  return <PageFrame pageKey={routeKey} state={kind}><RouteState kind={kind} locale={locale} routeKey={routeKey}>
+  return <PageFrame pageKey={routeKey} state={kind}><RouteState kind={kind} locale={locale} routeKey={routeKey} titleLevel={1}>
     {kind === 'error' ? <div className="support-actions" data-qa="route-error-recovery"><Button type="button" variant="outline" onClick={reset}>{text.retry}</Button><Link className="reset-link" href={routeHref(locale, 'home')}>{text.home}</Link></div> : null}
   </RouteState></PageFrame>
 }

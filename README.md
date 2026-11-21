@@ -14,7 +14,7 @@ The public website covers company information, chit education, approved plan inf
 
 ## Local development and preview
 
-Use Node `20.19.5` and pnpm `9.15.9` for the verified local toolchain. The project declares compatible minimum versions, but these exact versions were used for the checks below.
+Use Node `22.23.5` (22 LTS, see `.nvmrc`) and pnpm `9.15.9` for the verified local toolchain. `package.json` engines require Node `>=22.23.5 <23`; these exact versions were used for the checks below.
 
 ```sh
 cp .env.example .env

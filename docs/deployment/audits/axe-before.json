@@ -1,0 +1,502 @@
+{
+ "tool": "axe-core 4.14.1 via Playwright (Google Chrome), all rules, violations and incomplete",
+ "baseUrl": "http://127.0.0.1:3200",
+ "results": [
+  {
+   "page": "/en",
+   "viewport": "mobile",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/ta",
+   "viewport": "mobile",
+   "violationRules": 2,
+   "violationNodes": 2,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி முகப்பு\" href=\"/ta\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    },
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "help": "Page should contain a level-one heading",
+     "tags": [
+      "best-practice"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": "html",
+       "html": "<html lang=\"ta\">",
+       "summary": "Fix all of the following: |   Page must have a level-one heading"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 7
+    }
+   ]
+  },
+  {
+   "page": "/en/plans",
+   "viewport": "mobile",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/en/contact",
+   "viewport": "mobile",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 32
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "tags": [
+      "wcag2a",
+      "wcag141"
+     ],
+     "nodes": 1
+    }
+   ]
+  },
+  {
+   "page": "/en/auctions",
+   "viewport": "mobile",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 10
+    }
+   ]
+  },
+  {
+   "page": "/en/faqs",
+   "viewport": "mobile",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/en",
+   "viewport": "desktop",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/ta",
+   "viewport": "desktop",
+   "violationRules": 2,
+   "violationNodes": 2,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி முகப்பு\" href=\"/ta\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    },
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "help": "Page should contain a level-one heading",
+     "tags": [
+      "best-practice"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": "html",
+       "html": "<html lang=\"ta\">",
+       "summary": "Fix all of the following: |   Page must have a level-one heading"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 5
+    }
+   ]
+  },
+  {
+   "page": "/en/plans",
+   "viewport": "desktop",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  },
+  {
+   "page": "/en/contact",
+   "viewport": "desktop",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 32
+    },
+    {
+     "id": "link-in-text-block",
+     "impact": "serious",
+     "help": "Links must be distinguishable without relying on color",
+     "tags": [
+      "wcag2a",
+      "wcag141"
+     ],
+     "nodes": 1
+    }
+   ]
+  },
+  {
+   "page": "/en/auctions",
+   "viewport": "desktop",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 10
+    }
+   ]
+  },
+  {
+   "page": "/en/faqs",
+   "viewport": "desktop",
+   "violationRules": 1,
+   "violationNodes": 1,
+   "violations": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "help": "Elements must have their visible text as part of their accessible name",
+     "tags": [
+      "wcag21a",
+      "wcag253"
+     ],
+     "nodes": 1,
+     "samples": [
+      {
+       "target": ".site-identity",
+       "html": "<a class=\"site-identity\" data-qa=\"shell-identity\" aria-label=\"Sri Devi Karumari Amman Chit Funds home\" href=\"/en\">",
+       "summary": "Fix any of the following: |   Text inside the element is not included in the accessible name"
+      }
+     ]
+    }
+   ],
+   "incomplete": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "help": "Elements must meet minimum color contrast ratio thresholds",
+     "tags": [
+      "wcag2aa",
+      "wcag143"
+     ],
+     "nodes": 11
+    }
+   ]
+  }
+ ]
+}

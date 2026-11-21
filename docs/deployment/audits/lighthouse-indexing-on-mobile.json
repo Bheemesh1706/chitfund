@@ -1,0 +1,898 @@
+{
+ "tool": "Lighthouse 13.6.0 (npx), Google Chrome headless, simulated throttling (mobile default; desktop preset)",
+ "run": "after fixes, SITE_INDEXING_ENABLED=true (mobile only)",
+ "target": "next start, APP_ENV=production, throwaway database (see launch-readiness.md)",
+ "note": "Trimmed from the raw reports: category scores, key metrics, and every audit that scored below 1 (with up to 8 items each). Raw reports are not kept (about 700 KB each).",
+ "pages": {
+  "/en": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "0.8 s",
+     "total-blocking-time": "20 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "2.2 s"
+    },
+    "notPerfect": [
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.99,
+      "displayValue": "2.2 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en",
+        "wastedMs": 604.316
+       },
+       {
+        "url": "http://127.0.0.1:3200/en",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26327,
+        "wastedPercent": 41.54879140555058
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22781,
+        "wastedPercent": 34.17627663452298
+       }
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 20 ms",
+      "items": []
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 150 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/e600079e164c297d.css",
+        "totalBytes": 5783,
+        "wastedMs": 304
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/ta": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/ta",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "0.8 s",
+     "total-blocking-time": "20 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "2.2 s"
+    },
+    "notPerfect": [
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.99,
+      "displayValue": "2.2 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/ta",
+        "wastedMs": 602.8645
+       },
+       {
+        "url": "http://127.0.0.1:3200/ta",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26327,
+        "wastedPercent": 41.54879140555058
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22781,
+        "wastedPercent": 34.17627663452298
+       }
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "forced-reflow-insight",
+      "title": "Forced reflow",
+      "score": 0,
+      "items": [
+       {
+        "type": "table"
+       }
+      ]
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 80 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/e600079e164c297d.css",
+        "totalBytes": 5783,
+        "wastedMs": 303
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/plans": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/plans",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 94,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.0 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.0 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.77,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.96,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/plans",
+        "wastedMs": 603.217
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/plans",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25994,
+        "wastedPercent": 41.023077688252265
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22760,
+        "wastedPercent": 34.14520992809093
+       }
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 110 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/e600079e164c297d.css",
+        "totalBytes": 5783,
+        "wastedMs": 303
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/contact": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/contact",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 95,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "2.9 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "2.9 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.81,
+      "displayValue": "2.9 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.96,
+      "displayValue": "2.9 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/contact",
+        "wastedMs": 602.628
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/contact",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 47 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25496,
+        "wastedPercent": 40.23724261414503
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22842,
+        "wastedPercent": 34.267819862809425
+       }
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0.5,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 110 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/e600079e164c297d.css",
+        "totalBytes": 5783,
+        "wastedMs": 303
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/auctions": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/auctions",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 95,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.0 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.0 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.78,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.96,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/auctions",
+        "wastedMs": 602.5105
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/auctions",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 48 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 26066,
+        "wastedPercent": 41.136974037600716
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22861,
+        "wastedPercent": 34.29681545547934
+       }
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 110 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/e600079e164c297d.css",
+        "totalBytes": 5783,
+        "wastedMs": 303
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "/en/faqs": {
+   "mobile": {
+    "finalUrl": "http://127.0.0.1:3200/en/faqs",
+    "lighthouseVersion": "13.6.0",
+    "scores": {
+     "performance": 95,
+     "accessibility": 100,
+     "best-practices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "first-contentful-paint": "0.8 s",
+     "largest-contentful-paint": "3.0 s",
+     "total-blocking-time": "30 ms",
+     "cumulative-layout-shift": "0",
+     "speed-index": "0.8 s",
+     "interactive": "3.0 s"
+    },
+    "notPerfect": [
+     {
+      "id": "largest-contentful-paint",
+      "title": "Largest Contentful Paint",
+      "score": 0.78,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "max-potential-fid",
+      "title": "Max Potential First Input Delay",
+      "score": 0.99,
+      "displayValue": "80 ms",
+      "items": []
+     },
+     {
+      "id": "interactive",
+      "title": "Time to Interactive",
+      "score": 0.96,
+      "displayValue": "3.0 s",
+      "items": []
+     },
+     {
+      "id": "redirects",
+      "title": "Avoid multiple page redirects",
+      "score": 0,
+      "displayValue": "Est savings of 600 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/en/faqs",
+        "wastedMs": 602.438
+       },
+       {
+        "url": "http://127.0.0.1:3200/en/faqs",
+        "wastedMs": 0
+       }
+      ]
+     },
+     {
+      "id": "unused-javascript",
+      "title": "Reduce unused JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 47 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/06275f84-edbb04f8f346f9c7.js",
+        "totalBytes": 63365,
+        "wastedBytes": 25628,
+        "wastedPercent": 40.44464339003282
+       },
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "totalBytes": 66657,
+        "wastedBytes": 22812,
+        "wastedPercent": 34.22266958279484
+       }
+      ]
+     },
+     {
+      "id": "bf-cache",
+      "title": "Page prevented back/forward cache restoration",
+      "score": 0,
+      "displayValue": "2 failure reasons",
+      "items": [
+       {
+        "reason": "Pages whose main resource has cache-control:no-store can’t enter back/forward cache",
+        "failureType": "Not actionable",
+        "protocolReason": "MainResourceHasCacheControlNoStore"
+       },
+       {
+        "reason": "Back/forward cache is disabled because some JavaScript network request received resource with Cache-Control: no-store header",
+        "failureType": "Not actionable",
+        "protocolReason": "JsNetworkRequestReceivedCacheControlNoStoreResource"
+       }
+      ]
+     },
+     {
+      "id": "document-latency-insight",
+      "title": "Document request latency",
+      "score": 0.5,
+      "displayValue": "Est savings of 10 ms",
+      "items": []
+     },
+     {
+      "id": "legacy-javascript-insight",
+      "title": "Legacy JavaScript",
+      "score": 0,
+      "displayValue": "Est savings of 12 KiB",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/chunks/8596-f114486a4092586b.js",
+        "wastedBytes": 12293
+       }
+      ]
+     },
+     {
+      "id": "network-dependency-tree-insight",
+      "title": "Network dependency tree",
+      "score": 0,
+      "items": [
+       {
+        "type": "list-section"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnected origins",
+        "description": "[preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints help the browser establish a connection earlier in the page load, saving time when the first request f"
+       },
+       {
+        "type": "list-section",
+        "title": "Preconnect candidates",
+        "description": "Add [preconnect](https://developer.chrome.com/docs/lighthouse/performance/uses-rel-preconnect/) hints to your most important origins, but try to use no more than 4"
+       }
+      ]
+     },
+     {
+      "id": "render-blocking-insight",
+      "title": "Render-blocking requests",
+      "score": 0,
+      "displayValue": "Est savings of 120 ms",
+      "items": [
+       {
+        "url": "http://127.0.0.1:3200/_next/static/css/e600079e164c297d.css",
+        "totalBytes": 5783,
+        "wastedMs": 302
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

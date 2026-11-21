@@ -1,6 +1,7 @@
 # Launch readiness (Phase 13 rehearsal)
 
 DATE: 2026-11-21. BRANCH: `phase/13-launch-rehearsal` (off `base` b4dd0e1, not merged). Node 20.19.5, pnpm 9.15.9, local PostgreSQL 16, MinIO in Docker.
+PHASE 14 (2026-11-21, branch `phase/14-launch-engineering`, off `base` c66bedd, not merged): closes E2, E4, E5 and E6 below and adds the section "Browser gates (Phase 14)". Decisions D-069 to D-072. Node is now 22.23.5.
 VERDICT: engineering rehearsals pass after four fixes found here. The site cannot launch yet: no approved production content exists, legal drafts carry unresolved CA markers, and hosting is undecided.
 
 Secrets in the rehearsal were throwaway. Everything created (rehearsal databases, MinIO container, servers) was removed afterwards.
@@ -92,12 +93,12 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 
 ### Engineering
 
-- [ ] E1 Merge `phase/13-launch-rehearsal`, then run `pnpm payload:migrate` on every database.
-- [ ] E2 Indexing switch: `noindex` is hard-coded; add a launch-time switch (a design call for the owner) and add `robots.txt` with the sitemap link. The sitemap lists all 32 URLs with a fixed 2026-09-20 date, including legal pages that are not yet available.
-- [ ] E3 Rehearse the positive path once approved content exists: real pages, no markers, real auction clock.
-- [ ] E4 Browser gates (D-042): Playwright passes against `next dev` (see Gates), but Lighthouse, an accessibility audit and a browser run against a production-mode build are still not done.
-- [ ] E5 Node 20 is past end of life and AWS SDK warns that releases after January 2027 need Node 22; decide the runtime upgrade (`package.json` engines; PS section 2).
-- [ ] E6 Low: unknown `/xx/legal/...` kinds return 200 (a soft 404, `noindex` still sent); the 404 page for `/ta/...` is English and says "temporarily unavailable"; `next start -H <address>` breaks the unknown-locale rewrite (use the default bind).
+- [ ] E1 Merge `phase/13-launch-rehearsal` (it is in `base` history, merge 2591c6f), then run `pnpm payload:migrate` on every database (the dev database has not had it run).
+- [x] E2 Indexing switch (D-069, Phase 14): `SITE_INDEXING_ENABLED` (default off; only `true` enables) controls the `noindex` meta and `robots.txt` (`Disallow: /` when off; `Allow: /` plus the sitemap link when on). The sitemap uses real record dates and omits pages that render "not available yet". Launch-day step: `production-setup.md` section 6. Remaining: set the variable on launch day (owner/host), and Tamil legal pages never render even once approved (see Open questions).
+- [ ] E3 Rehearse the positive path once approved content exists: real pages, no markers, real auction clock. (Phase 14 rendered the seed records promoted by SQL to approved production records on a throwaway database to audit real page markup; that is not the same as approved content.)
+- [x] E4 Browser gates (D-042, D-072, Phase 14): Lighthouse and axe run against a production-mode build on six pages, mobile and desktop; defects fixed; results below and in `docs/deployment/audits/`. Remaining: re-run on the real host after O1 (H4), and the decisions listed under "Browser gates".
+- [x] E5 Runtime upgrade (D-070, Phase 14): Node 22.23.5 (`package.json` engines `>=22.23.5 <23`, `.nvmrc`, README, `production-setup.md`). All gates pass on Node 22 (see Gates).
+- [x] E6 (D-071, Phase 14): unknown `/{locale}/legal/{kind}` returns a real 404; the `/ta/...` not-found page is Tamil and says the page does not exist (new Tamil on the ledger for review); `next start -H <address>` caveat documented in `production-setup.md` section 2 (it breaks the proxy rewrites with a 500; a clone-based rewrite did not fix it). Remaining: the English not-found body still says "temporarily unavailable" (see Open questions).
 - [ ] E7 Rollback notes: `payload migrate:down` shares the CLI flake (retry if silent and check `migrate:status`), and past `20260922` rollback means a backup restore.
 
 ### Engineering, hosting-dependent (after O1)
@@ -107,11 +108,69 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] H3 Schedule `pnpm enquiries:purge` daily and alert on non-zero exit (PS section 5).
 - [ ] H4 Smoke `/en`, `/ta`, `/en/contact`, `/admin` on the real host (PS section 2).
 
-BLOCKER COUNT: Owner 10, CA 4, Tamil reviewer 2, Engineering 7 (plus 4 hosting-dependent).
+BLOCKER COUNT: Owner 10, CA 4, Tamil reviewer 2, Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 4 hosting-dependent).
+
+## Browser gates (Phase 14)
+
+Lighthouse 13.6.0 and axe-core 4.14.1 (both pinned, run with `npx` and `npm pack`, nothing installed globally) against `next start` of a `pnpm build` on Node 22.23.5 with `APP_ENV=production`, throwaway secrets, a fresh migrated throwaway database and Google Chrome headless. The database was dropped and every server stopped afterwards; the dev database was not touched.
+
+Seed note: production hides every mock record, so an empty database only renders empty states. The 57 seed records were created in local mode, then flipped by SQL on the throwaway database to `isMock=false`, production target, publisher-approved, published; the Tamil values, which the seed stores only in draft versions, were copied to the published rows (otherwise `/ta` is an empty page). Legal documents stayed pending. This is audit scaffolding, not approved content (E3 is still open).
+
+Pages: `/en`, `/ta`, `/en/plans`, `/en/contact`, `/en/auctions`, `/en/faqs`; mobile and desktop. One Lighthouse run per page and form factor (simulated throttling; scores move by a few points between runs, for example `/en/plans` LCP 0.8 s against 3.0 s on the others).
+
+Lighthouse, mobile, after the fixes (the "was" values are the first run before them, with `/ta` then an empty-state page because of the draft-only Tamil values above):
+
+| Page | Performance | Accessibility | Best practices | SEO (default, indexing off) | SEO with `SITE_INDEXING_ENABLED=true` | LCP | Desktop P/A/BP/SEO |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/en` | 95 (was 94) | 100 (was 100) | 100 (was 100) | 69 (was 58) | 100 | 3.0 s | 100/100/100/69 |
+| `/ta` | 95 (was 93) | 100 (was 100) | 100 (was 100) | 69 (was 69) | 100 | 3.0 s | 100/100/100/69 |
+| `/en/plans` | 100 (was 94) | 100 (was 100) | 100 (was 100) | 69 (was 69) | 100 | 0.8 s | 100/100/100/69 |
+| `/en/contact` | 95 (was 95) | 100 (was 100) | 100 (was 100) | 69 (was 58) | 100 | 3.0 s | 100/100/100/69 |
+| `/en/auctions` | 94 (was 95) | 100 (was 100) | 100 (was 100) | 69 (was 58) | 100 | 3.0 s | 100/100/100/69 |
+| `/en/faqs` | 94 (was 93) | 100 (was 100) | 100 (was 100) | 69 (was 69) | 100 | 3.0 s | 100/100/100/69 |
+
+- Desktop: 100 performance, 100 accessibility, 100 best practices on every page.
+- SEO 69 is one failing audit, "Page is blocked from indexing" (`is-crawlable`): the intended `noindex` while the switch is off. With `SITE_INDEXING_ENABLED=true` every mobile page scores 100 (separate run, `lighthouse-indexing-on-mobile.json`). The earlier 58 was a second failure, "no meta description", on about half of the Lighthouse runs (6 of 12): Next streamed the tag into `<body>`. Fixed (below).
+- Performance 94 to 95 on mobile is LCP of about 3.0 s under simulated slow 4G. What Lighthouse still lists: one render-blocking stylesheet (about 5.7 KB, est. 150 ms) and about 48 KiB of unused framework JavaScript (two Next chunks, est. 300 ms). No clear local fix, so none made. `bf-cache` also fails because pages send `Cache-Control: no-store`; that follows from rendering every page per request so CMS edits show at once.
+
+axe-core, all rules (including best practice), violation counts per page and viewport (12 runs):
+
+| Rule | Before | After |
+| --- | --- | --- |
+| `label-content-name-mismatch` (header identity link name lacked its visible text) | 12 (every page, both viewports) | 0 |
+| `page-has-heading-one` (`/ta` was an empty-state page with no h1) | 2 | 0 |
+| **Total violations** | **14** | **0** |
+
+- axe could not measure `color-contrast` on 7 to 32 elements per page ("background gradient"). A second run pinned the body gradient to its darker stop and the footer gradient to its lighter stop (worst case for the dark text and the light footer text): 0 violations, 0 incomplete on all 12 runs. Hover, focus and disabled states were not measured.
+- Raw results (trimmed, about 165 KB in all) are in `docs/deployment/audits/`: `lighthouse-before.json`, `lighthouse-after.json`, `lighthouse-indexing-on-mobile.json`, `axe-before.json`, `axe-after.json`, `axe-contrast-gradient-worst-case.json`. Full Lighthouse reports are about 700 KB each and were not kept; the files keep category scores, metrics and every audit scoring below 1.
+
+Fixed (D-072): state-only pages now have an h1; the header identity link's accessible name is its visible text; header and footer logos declare `sizes="48px"`; `htmlLimitedBots: /.*/` keeps title, description and robots in `<head>` (4 of 18 test loads had the description in `<body>` before, 3 of 6 on `/en`; 0 of 18 after). Also found and fixed while testing the switch with it on: the locale layout hard-coded `noindex`, and `robots.txt` was prerendered at build time, so the variable would have had no effect at launch; a guard test now fails on any hard-coded noindex.
+
+Needs an owner or design decision (not decided here):
+
+- Caching: pages are rendered per request (`no-store`), which blocks back/forward cache and keeps mobile LCP near 3 s. A cache policy (for example short revalidation) is a trade-off with how fast CMS edits must show.
+- Mobile LCP: reaching 100 would need less framework JavaScript or a CDN in front of the host. Re-measure on the real host (H4) before deciding.
+- Not covered by these tools: screen-reader and keyboard walkthrough by a person, Tamil rendering on real phones, and the accessibility statement itself (its `[[Owner to confirm]]` markers, O8). A Lighthouse or axe score of 100 is not a conformance claim.
+- Not audited: the five legal pages (pending, so they render the not-available state), `/ta/faqs`, `/ta/auctions`, `/ta/branch` (always the not-available state until T2), and the admin.
+
+## Open questions (Phase 14)
+
+- English not-found body: `/en/...` still says "Information is temporarily unavailable" under "Page not found". Only the Tamil page was in scope and `e2e/ui-11` pins the English text. Should the English wording change too (and the e2e assertion with it)?
+- Tamil legal pages: `LegalPage` always renders the not-available state for Tamil, even after Tamil review is approved, so approving T1 alone will not publish them. They are omitted from the sitemap to match. Confirm the intended behaviour before the Tamil review lands.
+- `SITE_INDEXING_ENABLED` does not check `APP_ENV`; set it only on the production host.
+- Tamil text added: two sentences on the Tamil not-found screen (ledger, "Tamil needing native review (Phase 14)").
 
 ## Gates on the branch head
 
-Node 20.19.5, pnpm 9.15.9, at the branch head:
+Phase 14, Node 22.23.5, pnpm 9.15.9, run at `4fe8440` (every later commit on the branch is documentation or audit data only):
+
+- `pnpm typecheck`, `pnpm lint` (no warnings), `pnpm build` (webpack): pass. `pnpm test`: 33 files, 123 tests pass (111 before Phase 14; new: env switch, robots rules, sitemap entries, proxy, metadata, indexing guard).
+- `pnpm content-check` (preview target, seeded throwaway database): `content_check_passed`, 57 records, 1 media. The production target was not re-run in Phase 14 (it fails as intended, section 3).
+- `pnpm test:e2e` (Playwright, desktop and mobile, `next dev`, local mode, throwaway migrated and seeded database): **124 of 124 pass** (2.0 min). 118 existing tests unchanged plus 3 new tests in `e2e/ui-11` run in both projects: real 404 for an unknown legal kind with the Tamil not-found message, default robots and sitemap, one h1 on all 32 routes. No existing assertion was changed.
+- Migrate and seed (twice, 57 records) on a blank throwaway database pass on Node 22.
+- Nothing is left running: throwaway databases dropped, no servers, no browsers. The dev database `chit_fund_website` was never written to. `next dev` rewrites the admin import map and `next-env.d.ts`; both were restored and are not committed.
+
+Phase 13, Node 20.19.5, pnpm 9.15.9, at that branch head (history):
 
 - `pnpm typecheck`, `pnpm lint` (no warnings), `pnpm build`: pass. `pnpm test`: 29 files, 111 tests pass.
 - `pnpm test:e2e` (Playwright, desktop and mobile, local mode on a throwaway migrated and seeded database): **118 of 118 pass** (1.8 min).
