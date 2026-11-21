@@ -36,18 +36,18 @@ export function DirectionsLink({ locale, branch }: { locale: PublicLocale; branc
 }
 
 export function FaqPage({ locale, faqs }: { locale: PublicLocale; faqs: PublicFaq[] }) {
-  if (locale === 'ta') return <PageFrame pageKey="faqs" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="faqs" /></PageFrame>
+  if (locale === 'ta') return <PageFrame pageKey="faqs" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="faqs" titleLevel={1} /></PageFrame>
   return <PageFrame pageKey="faqs"><SampleLabel locale={locale} /><h1>Frequently asked questions</h1><p className="page-lead">Answers to common questions. Please confirm any financial or regulatory detail with the branch.</p><FaqSearch faqs={faqs} /></PageFrame>
 }
 
 export function BranchPage({ locale, branches }: { locale: PublicLocale; branches: PublicBranch[] }) {
-  if (locale === 'ta') return <PageFrame pageKey="branch" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="branch" /></PageFrame>
+  if (locale === 'ta') return <PageFrame pageKey="branch" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="branch" titleLevel={1} /></PageFrame>
   return <PageFrame pageKey="branch"><SampleLabel locale={locale} /><h1>Branch information</h1>{branches.length ? branches.map((branch) => <section className="info-card" key={`${branch.name}-${branch.locality}`}><h2>{branch.name}</h2><p>{branch.locality}</p>{branch.addressLines?.map((line) => <p key={line}>{line}</p>)}{branch.verifiedContactAvailable ? <ContactDetails locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-contact-status">Contact details not available yet</Button></div><p id="branch-contact-status" className="support-reason">Please use the enquiry form on the Contact page.</p></>}{branch.directionsUrl ? <DirectionsLink locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-directions-status">Directions not available yet</Button></div><p id="branch-directions-status" className="support-reason">No map or directions link is available yet.</p></>}</section>) : <RouteState kind="empty" locale={locale} routeKey="branch" />}<Link className="reset-link" href={routeHref(locale, 'faqs')}>View FAQs</Link></PageFrame>
 }
 
 export function LegalPage({ locale, kind, document }: { locale: PublicLocale; kind: string; document: PublicLegalDocument | { status: 'pending'; kind: string } | null }) {
   const routeKey = `legal-${kind}` as 'legal-privacy' | 'legal-terms' | 'legal-grievance' | 'legal-accessibility' | 'legal-regulatory-disclosures'
-  if (locale === 'ta' || !document || document.status === 'pending') return <PageFrame pageKey={routeKey} state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey={routeKey} /><p className="support-reason">This document is not available yet. Please contact the branch if you need it.</p></PageFrame>
+  if (locale === 'ta' || !document || document.status === 'pending') return <PageFrame pageKey={routeKey} state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey={routeKey} titleLevel={1} /><p className="support-reason">This document is not available yet. Please contact the branch if you need it.</p></PageFrame>
   return <PageFrame pageKey={routeKey}><SampleLabel locale={locale} /><h1>{document.title}</h1>{document.body ? <LegalBody body={document.body} /> : <RouteState kind="approval-pending" locale={locale} routeKey={routeKey} />}<Link className="reset-link" href={routeHref(locale, 'contact')}>Contact the branch</Link></PageFrame>
 }
 

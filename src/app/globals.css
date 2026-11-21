@@ -100,6 +100,7 @@ a:focus-visible, button:focus-visible, [role="dialog"]:focus-visible { outline: 
 .ui-button--outline:hover, .ui-button--ghost:hover { background: var(--cream); }
 .ui-alert { max-width: var(--prose); padding: var(--s5); border: var(--stroke) solid var(--line); border-left: calc(var(--rule) * 2) solid var(--gold); border-radius: var(--r-card); background: var(--cream); }
 .ui-alert__title { margin: 0 0 var(--s1); color: var(--maroon-deep); font-size: var(--lead); line-height: var(--lh-heading); }
+.page-frame h1.ui-alert__title { max-width: none; margin: 0 0 var(--s1); font-family: inherit; font-size: var(--lead); }
 .ui-alert__description { margin: 0; color: var(--ink); }
 .ui-skeleton { width: 100%; min-height: var(--s12); border-radius: var(--r-card); background: var(--sand); animation: pulse var(--motion) ease-in-out infinite alternate; }
 .route-state-skeleton { max-width: var(--prose); }

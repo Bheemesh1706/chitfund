@@ -11,7 +11,7 @@ const copy = {
 
 type EducationRoute = Extract<PageRouteKey, 'how-chits-work' | 'about' | 'why-us'>
 export function EducationPage({ locale, routeKey, page }: { locale: PublicLocale; routeKey: EducationRoute; page: PublicPage | null }) {
-  if (!page) return <PageFrame pageKey={routeKey} state="empty"><RouteState kind="empty" locale={locale} routeKey={routeKey} /></PageFrame>
+  if (!page) return <PageFrame pageKey={routeKey} state="empty"><RouteState kind="empty" locale={locale} routeKey={routeKey} titleLevel={1} /></PageFrame>
   const text = copy[locale]
   return <PageFrame pageKey={routeKey}><SampleLabel locale={locale} /><h1>{page.title}</h1><p className="page-lead">{page.description}</p>{routeKey === 'how-chits-work' ? <HowStructure text={text} /> : null}{routeKey === 'about' ? <AboutStructure text={text} /> : null}{routeKey === 'why-us' ? <WhyStructure text={text} /> : null}<CmsBlocks blocks={page.blocks} locale={locale} /></PageFrame>
 }

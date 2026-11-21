@@ -30,6 +30,6 @@ export default async function LocaleHomePage({ params, searchParams }: { params:
     getPublishedPlans(readers.plans, locale),
     listPublicAuctions(readers.auctions, publicClock, { locale, scope: 'current' }),
   ])
-  if (!page || page.availability === 'approvalPending') return <PageFrame pageKey="home" state="empty"><RouteState kind={page?.availability === 'approvalPending' ? 'approval-pending' : 'empty'} locale={locale} routeKey="home" /></PageFrame>
+  if (!page || page.availability === 'approvalPending') return <PageFrame pageKey="home" state="empty"><RouteState kind={page?.availability === 'approvalPending' ? 'approval-pending' : 'empty'} locale={locale} routeKey="home" titleLevel={1} /></PageFrame>
   return <PageFrame pageKey="home"><section className="hero"><SampleLabel locale={locale} /><h1>{page.title}</h1><p className="page-lead">{page.description}</p><EducationIntro locale={locale} /></section><PlanPreview locale={locale} plans={plans.slice(0, 3)} /><AuctionPreview locale={locale} auctions={auctions.records.slice(0, 2)} />{env.appEnv === 'production' ? null : <p className="generated-at">{locale === 'ta' ? 'மாதிரி நேரம்: ' : 'Sample reference time: '}{formatIndiaTime(publicClock.now())}</p>}</PageFrame>
 }

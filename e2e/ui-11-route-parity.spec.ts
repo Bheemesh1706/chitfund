@@ -51,3 +51,13 @@ test('E2E-UI-11 keeps indexing off by default: robots.txt disallows everything a
   expect(sitemap).not.toContain('2026-09-20')
   expect(sitemap).not.toContain('/legal/')
 })
+
+test('E2E-UI-11 gives every route in both locales exactly one level-one heading, including state-only pages', async ({ page }) => {
+  test.slow()
+  for (const locale of ['en', 'ta'] as const) {
+    for (const route of routes) {
+      await page.goto(`/${locale}${route}`)
+      await expect(page.locator('main h1'), `/${locale}${route}`).toHaveCount(1)
+    }
+  }
+})
