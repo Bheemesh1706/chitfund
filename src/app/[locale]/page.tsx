@@ -6,6 +6,7 @@ import { listPublicAuctions } from '@/server/public-auctions'
 import { getPublishedPage } from '@/server/public-content'
 import { getPublishedPlans } from '@/server/public-plans'
 import { getPublicReaders } from '@/server/public-readers'
+import { env } from '@/server/env'
 import { isPublicLocale } from '@/server/route-registry'
 import { publicPageMetadata } from '@/lib/public-metadata'
 import { throwPreviewErrorUntilRetry } from '@/lib/preview-error-once'
@@ -30,5 +31,5 @@ export default async function LocaleHomePage({ params, searchParams }: { params:
     listPublicAuctions(readers.auctions, previewClock, { locale, scope: 'current' }),
   ])
   if (!page || page.availability === 'approvalPending') return <PageFrame pageKey="home" state="empty"><RouteState kind={page?.availability === 'approvalPending' ? 'approval-pending' : 'empty'} locale={locale} routeKey="home" /></PageFrame>
-  return <PageFrame pageKey="home"><section className="hero"><SampleLabel locale={locale} /><h1>{page.title}</h1><p className="page-lead">{page.description}</p><EducationIntro locale={locale} /></section><PlanPreview locale={locale} plans={plans.slice(0, 3)} /><AuctionPreview locale={locale} auctions={auctions.records.slice(0, 2)} /><p className="generated-at">{locale === 'ta' ? 'மாதிரி நேரம்: ' : 'Sample reference time: '}{formatIndiaTime(previewClock.now())}</p></PageFrame>
+  return <PageFrame pageKey="home"><section className="hero"><SampleLabel locale={locale} /><h1>{page.title}</h1><p className="page-lead">{page.description}</p><EducationIntro locale={locale} /></section><PlanPreview locale={locale} plans={plans.slice(0, 3)} /><AuctionPreview locale={locale} auctions={auctions.records.slice(0, 2)} />{env.appEnv === 'production' ? null : <p className="generated-at">{locale === 'ta' ? 'மாதிரி நேரம்: ' : 'Sample reference time: '}{formatIndiaTime(previewClock.now())}</p>}</PageFrame>
 }

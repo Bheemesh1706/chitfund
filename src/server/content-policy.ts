@@ -11,6 +11,8 @@ export type ContentPolicyIssue = { stableKey: string; code: string }
 
 const REGULATED_COLLECTIONS = new Set(['legal-documents'])
 const PLACEHOLDER_PATTERN = /\[\[PLACEHOLDER:[^\]]+\]\]/i
+/** Legal drafts mark unknown facts as [[CA to confirm: ...]] or [[Owner to confirm: ...]]; none may reach production. */
+const CONFIRMATION_MARKER_PATTERN = /\[\[(?:CA|Owner) to confirm:[^\]]*\]\]/i
 const INVALID_CONTACT_OR_ACTION = /^(?:tel:|mailto:|https?:\/\/|maps:)/i
 const PREVIEW_LABEL_PATTERN = /(?:sample|preview|மாதிரி|முன்னோட்டம்)/i
 
@@ -39,6 +41,7 @@ function issuesFor(candidate: ContentPolicyCandidate, target: ContentPolicyTarge
   const issues: ContentPolicyIssue[] = []
   if (!stableKey.trim()) issues.push(issue('stable-key-missing'))
   if (leaves.some((value) => PLACEHOLDER_PATTERN.test(value))) issues.push(issue('placeholder-token'))
+  if (target === 'production' && leaves.some((value) => CONFIRMATION_MARKER_PATTERN.test(value))) issues.push(issue('unresolved-confirmation-marker'))
   if (leavesWithoutApprovedDirections(data).some((value) => INVALID_CONTACT_OR_ACTION.test(value))) issues.push(issue('unverified-contact-or-action-url'))
   if (target === 'production' && !data.owner) issues.push(issue('owner-missing'))
   if (target === 'production' && !data.sourceReference) issues.push(issue('source-reference-missing'))

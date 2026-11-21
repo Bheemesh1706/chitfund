@@ -6,8 +6,8 @@ import { FaqSearch } from '@/features/support/faq-search'
 import type { PublicBranch, PublicFaq, PublicLegalDocument } from '@/server/public-support'
 import type { PublicLocale } from '@/server/route-registry'
 import { routeHref } from '@/components/site/site-routes'
-
-const sample = 'Sample content — preview only'
+import { SampleLabel } from '@/components/public/content-sections'
+import { parseLegalBody } from '@/lib/legal-body'
 
 export const phoneHref = (phone: string) => `tel:+91${phone.replace(/\D/g, '').slice(-10)}`
 const contactText = {
@@ -37,16 +37,20 @@ export function DirectionsLink({ locale, branch }: { locale: PublicLocale; branc
 
 export function FaqPage({ locale, faqs }: { locale: PublicLocale; faqs: PublicFaq[] }) {
   if (locale === 'ta') return <PageFrame pageKey="faqs" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="faqs" /></PageFrame>
-  return <PageFrame pageKey="faqs"><p className="sample-label">{sample}</p><h1>Frequently asked questions</h1><p className="page-lead">These are preview questions only. Confirm regulated or financial details with the branch.</p><FaqSearch faqs={faqs} /></PageFrame>
+  return <PageFrame pageKey="faqs"><SampleLabel locale={locale} /><h1>Frequently asked questions</h1><p className="page-lead">Answers to common questions. Please confirm any financial or regulatory detail with the branch.</p><FaqSearch faqs={faqs} /></PageFrame>
 }
 
 export function BranchPage({ locale, branches }: { locale: PublicLocale; branches: PublicBranch[] }) {
   if (locale === 'ta') return <PageFrame pageKey="branch" state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey="branch" /></PageFrame>
-  return <PageFrame pageKey="branch"><p className="sample-label">{sample}</p><h1>Branch information</h1>{branches.length ? branches.map((branch) => <section className="info-card" key={`${branch.name}-${branch.locality}`}><h2>{branch.name}</h2><p>{branch.locality}</p>{branch.addressLines?.map((line) => <p key={line}>{line}</p>)}{branch.verifiedContactAvailable ? <ContactDetails locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-contact-status">Contact details pending verification</Button></div><p id="branch-contact-status" className="support-reason">No phone, email or message link is available until it is verified.</p></>}{branch.directionsUrl ? <DirectionsLink locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-directions-status">Directions pending verification</Button></div><p id="branch-directions-status" className="support-reason">No map or directions link is available until it is verified.</p></>}</section>) : <RouteState kind="empty" locale={locale} routeKey="branch" />}<Link className="reset-link" href={routeHref(locale, 'faqs')}>View sample FAQs</Link></PageFrame>
+  return <PageFrame pageKey="branch"><SampleLabel locale={locale} /><h1>Branch information</h1>{branches.length ? branches.map((branch) => <section className="info-card" key={`${branch.name}-${branch.locality}`}><h2>{branch.name}</h2><p>{branch.locality}</p>{branch.addressLines?.map((line) => <p key={line}>{line}</p>)}{branch.verifiedContactAvailable ? <ContactDetails locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-contact-status">Contact details not available yet</Button></div><p id="branch-contact-status" className="support-reason">Please use the enquiry form on the Contact page.</p></>}{branch.directionsUrl ? <DirectionsLink locale={locale} branch={branch} /> : <><div className="support-actions"><Button type="button" variant="outline" disabled aria-describedby="branch-directions-status">Directions not available yet</Button></div><p id="branch-directions-status" className="support-reason">No map or directions link is available yet.</p></>}</section>) : <RouteState kind="empty" locale={locale} routeKey="branch" />}<Link className="reset-link" href={routeHref(locale, 'faqs')}>View FAQs</Link></PageFrame>
 }
 
 export function LegalPage({ locale, kind, document }: { locale: PublicLocale; kind: string; document: PublicLegalDocument | { status: 'pending'; kind: string } | null }) {
   const routeKey = `legal-${kind}` as 'legal-privacy' | 'legal-terms' | 'legal-grievance' | 'legal-accessibility' | 'legal-regulatory-disclosures'
-  if (locale === 'ta' || !document || document.status === 'pending') return <PageFrame pageKey={routeKey} state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey={routeKey} /><p className="support-reason">A verified document is not available in this preview.</p></PageFrame>
-  return <PageFrame pageKey={routeKey}><p className="sample-label">{sample}</p><h1>{document.title}</h1>{document.body ? <p className="page-lead">{document.body}</p> : <RouteState kind="approval-pending" locale={locale} routeKey={routeKey} />}<Link className="reset-link" href={routeHref(locale, 'contact')}>Ask for verified branch information</Link></PageFrame>
+  if (locale === 'ta' || !document || document.status === 'pending') return <PageFrame pageKey={routeKey} state="approval-pending"><RouteState kind="approval-pending" locale={locale} routeKey={routeKey} /><p className="support-reason">This document is not available yet. Please contact the branch if you need it.</p></PageFrame>
+  return <PageFrame pageKey={routeKey}><SampleLabel locale={locale} /><h1>{document.title}</h1>{document.body ? <LegalBody body={document.body} /> : <RouteState kind="approval-pending" locale={locale} routeKey={routeKey} />}<Link className="reset-link" href={routeHref(locale, 'contact')}>Contact the branch</Link></PageFrame>
+}
+
+export function LegalBody({ body }: { body: string }) {
+  return <div className="legal-body" data-qa="legal-body">{parseLegalBody(body).map((node, index) => node.kind === 'h2' ? <h2 key={index}>{node.text}</h2> : node.kind === 'ul' ? <ul key={index}>{node.items.map((item) => <li key={item}>{item}</li>)}</ul> : <p key={index}>{node.text}</p>)}</div>
 }

@@ -108,7 +108,8 @@ describe('mock seed', () => {
     expect(open.map((item) => item.relationKeys?.plan.stableKey)).toEqual(['plan:sample-1', 'plan:sample-4', 'plan:sample-10'])
     expect(open.every((item) => item.data.startsOn === '2026-11-30T18:30:00.000Z')).toBe(true)
     const plans = fixtures.filter((item) => item.collection === 'plans')
-    expect(plans.filter((item) => JSON.stringify(item.data.name).includes('owner draft'))).toHaveLength(7)
+    expect(plans.filter((item) => JSON.stringify(item.data.name).includes('— example'))).toHaveLength(7)
+    expect(plans.filter((item) => JSON.stringify(item.data.name).includes('— example')).map((item) => item.stableKey)).not.toEqual(expect.arrayContaining(['plan:sample-1', 'plan:sample-4', 'plan:sample-10']))
     expect(JSON.stringify(plans.filter((item) => ['plan:sample-1', 'plan:sample-4', 'plan:sample-10'].includes(item.stableKey)).map((item) => item.data.frequency))).toContain('₹1,00,000 monthly')
     expect(JSON.stringify(fixtures.filter((item) => item.collection === 'groups'))).not.toMatch(/seatsLeft|seatCount|seats_left/i)
   })
@@ -129,5 +130,48 @@ describe('mock seed', () => {
       expect(body).toContain('குறைதீர் அலுவலர்')
     }
     for (const kind of ['terms', 'accessibility', 'regulatory-disclosures']) expect(JSON.stringify(legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body)).not.toContain('Balamurugan')
+  })
+
+  const customerFields: Record<string, readonly string[]> = {
+    pages: ['title', 'description', 'blocks'],
+    plans: ['name', 'summary', 'frequency', 'duration', 'groupSize', 'auctionMethod', 'commissionCharges', 'securityEligibility', 'enquiryContext'],
+    faqs: ['question', 'answer', 'category'],
+    branches: ['name', 'locality', 'addressLines', 'openingHours'],
+    'legal-documents': ['title', 'body'],
+  }
+  const customerText = (fixtures: ReturnType<typeof createFixtures>) => Object.entries(customerFields).flatMap(([collection, fields]) => fixtures.filter((item) => item.collection === collection).map((item) => ({ key: item.stableKey, text: JSON.stringify(fields.map((field) => item.data[field])) })))
+  it('keeps internal workflow and evidence-status wording out of every customer-facing fixture string, English and Tamil', () => {
+    const internal = /owner[- ]supplied|owner draft|\bdraft\b|awaiting|\bawait|pending|publication approval|source-backed|workflow|evidence|attest|confirmed by the owner|verification|\bsample\b|preview|வரைவு|உரிமையாளர் வழங்கிய|நிலுவையில்|மாதிரி உள்ளடக்கம்|முன்னோட்டம்/i
+    for (const { key, text } of customerText(createFixtures(referenceTime))) expect(text, key).not.toMatch(internal)
+  })
+  it('keeps the blocked claims off every customer-facing fixture string', () => {
+    const blocked = /25 years|more than 25|transparent auction|trusted by|\blicensed\b(?! to)|no defaulters?|two[- ]weeks?|2[- ]week/i
+    for (const { key, text } of customerText(createFixtures(referenceTime))) expect(text.replace(/not a chit-fund licence/gi, ''), key).not.toMatch(blocked)
+  })
+  it('gives all five legal pages a bilingual first draft that stays pending, with markers for unknown facts', () => {
+    const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
+    expect(legal.map((item) => item.data.kind)).toEqual(['privacy', 'terms', 'grievance', 'accessibility', 'regulatory-disclosures'])
+    const markers = (value: string) => value.match(/\[\[(?:CA|Owner) to confirm: [^\]]+\]\]/g) ?? []
+    for (const item of legal) {
+      const body = item.data.body as { en: string; ta: string }
+      expect(item.data.documentStatus, item.stableKey).toBe('pending')
+      expect(item.data.publisherApproval, item.stableKey).toBe('pending')
+      expect(item.data.tamilReviewStatus, item.stableKey).toBe('pending')
+      expect(body.en.length, item.stableKey).toBeGreaterThan(200)
+      expect(/[\u0B80-\u0BFF]/.test(body.ta), item.stableKey).toBe(true)
+      expect(markers(body.ta), item.stableKey).toEqual(markers(body.en))
+      expect(body.en.replace(/\[\[[^\]]*\]\]/g, ''), item.stableKey).not.toContain('[[')
+    }
+    const body = (kind: string) => (legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body as { en: string }).en
+    expect(body('privacy')).toMatch(/Digital Personal Data Protection Act, 2023/)
+    expect(body('privacy')).toMatch(/6 months/)
+    expect(body('privacy')).toMatch(/access|summary/i)
+    expect(body('terms')).toMatch(/indicative/)
+    expect(body('terms')).toMatch(/only at our office/)
+    expect(body('accessibility')).toMatch(/WCAG\) 2\.1, level AA/)
+    const regulatory = body('regulatory-disclosures')
+    for (const fact of ['U64990TN2025PTC186839', 'A105, VGN Temple Town', 'Shop No. 6', 'Chit Funds Act, 1982', '5% of the chit value']) expect(regulatory).toContain(fact)
+    expect(regulatory.match(/\[\[CA to confirm/g)?.length).toBeGreaterThanOrEqual(4)
+    expect(regulatory).not.toMatch(/registration (?:no|number)\.?\s*[:\-]?\s*\d/i)
   })
 })

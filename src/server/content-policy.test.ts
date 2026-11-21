@@ -22,4 +22,11 @@ describe('content release policy', () => {
     expect(at({ directionsUrl: 'https://example.com/x' })).toContain('unverified-contact-or-action-url')
     expect(at({ website: 'https://maps.app.goo.gl/abc' })).toContain('unverified-contact-or-action-url')
   })
+  it('blocks unresolved CA/owner confirmation markers in production only', () => {
+    const at = (target: 'preview' | 'production', body: string) => checkContentPolicy([{ ...approvedProduction, data: { ...approvedProduction.data, ...(target === 'preview' ? { publicationTarget: 'preview', isMock: true } : {}), body } }], target, new Date('2026-09-19T04:30:00Z')).map((issue) => issue.code)
+    expect(at('production', 'Registrar: [[CA to confirm: name and address]]')).toContain('unresolved-confirmation-marker')
+    expect(at('production', 'Audit: [[Owner to confirm: audit date]]')).toContain('unresolved-confirmation-marker')
+    expect(at('production', 'Registrar: Example Registrar')).not.toContain('unresolved-confirmation-marker')
+    expect(at('preview', 'Registrar: [[CA to confirm: name and address]]')).not.toContain('unresolved-confirmation-marker')
+  })
 })

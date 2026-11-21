@@ -163,3 +163,7 @@ Downstream acceptance: 32 routes, 16 unique page designs, all five base states, 
 | Satisfaction | 3 | Calm local visual identity and truthful completion; approved Tamil, real contact details and confidence-building evidence are missing |
 
 Named weakness: the preview cannot validate native Tamil comprehension or business trust without appointed reviewers and real evidence. No persona walkthrough or accessibility measurement is claimed. Revisit scores after those checks, not after aesthetic polishing alone.
+
+## Phase 11 copy addendum (2026-11-21)
+
+Customer-facing copy states what a visitor needs in plain words and never shows internal workflow or evidence status (publication approval, pending verification, owner draft, source-backed). Where information is missing the page says it is not available yet and points to the branch. Preview notes (demo banner, "Sample content — preview only" labels, footer note, preview enquiry wording) render only outside production (D-065). A page with no Tamil shows "This page is not available in Tamil yet" (D-067). Legal pages render a plain-text body with headings and lists once approved (D-066). Where this dossier quotes older recovery wording ("Send a preview enquiry", "Preview enquiry"), the shipped wording is now "Send an enquiry".

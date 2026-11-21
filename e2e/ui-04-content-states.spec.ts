@@ -6,8 +6,9 @@ test('E2E-UI-04 reaches a Tamil approval-pending state without English regulated
   await page.goto('/ta/legal/privacy')
   await expect(page.locator('[data-qa="screen-legal-privacy-frame"]')).toHaveCount(1)
   await expect(page.locator('[data-qa="screen-legal-privacy-frame"]')).toHaveAttribute('data-state', 'approval-pending')
-  await expect(page.locator('body')).toContainText('தமிழ் உள்ளடக்க அங்கீகாரம் நிலுவையில் உள்ளது')
+  await expect(page.locator('body')).toContainText('இந்தப் பக்கம் இன்னும் தமிழில் கிடைக்கவில்லை')
   await expect(page.locator('body')).not.toContainText('[[PLACEHOLDER:')
+  await expect(page.locator('body')).not.toContainText('[[CA to confirm')
   await expect(page.locator('body')).not.toContainText('Privacy notice')
 })
 

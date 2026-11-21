@@ -47,8 +47,8 @@ export function PreviewStateHarness({ children, pageKey }: { children: ReactNode
 
 export function AuctionRecovery({ locale }: { locale: PublicLocale }) {
   return <div className="support-actions" data-qa="auction-unavailable-recovery">
-    <p className="support-reason">{locale === 'ta' ? 'சரிபார்க்கப்பட்ட நேரடி தொடர்பு விவரங்கள் இன்னும் கிடைக்கவில்லை. கிளைத் தகவலைப் பார்த்து அல்லது பாதுகாக்கப்பட்ட முன்னோட்ட விசாரணையை அனுப்பி உறுதிப்படுத்தவும்.' : 'Verified direct contact details are not available yet. Check branch information or send a protected preview enquiry to confirm.'}</p>
+    <p className="support-reason">{locale === 'ta' ? 'ஏல விவரங்களை இப்போது உறுதிப்படுத்த முடியவில்லை. கிளைத் தகவலைப் பார்க்கவும் அல்லது எங்களுக்கு விசாரணை அனுப்பவும்.' : 'We cannot confirm auction details right now. Please check the branch information or send us an enquiry.'}</p>
     <Link className="reset-link" href={routeHref(locale, 'branch')}>{locale === 'ta' ? 'கிளை தகவல்' : 'Branch information'}</Link>
-    <Link className="reset-link" href={routeHref(locale, 'contact')}>{locale === 'ta' ? 'முன்னோட்ட விசாரணை' : 'Preview enquiry'}</Link>
+    <Link className="reset-link" href={routeHref(locale, 'contact')}>{locale === 'ta' ? 'விசாரணை அனுப்பவும்' : 'Send an enquiry'}</Link>
   </div>
 }
