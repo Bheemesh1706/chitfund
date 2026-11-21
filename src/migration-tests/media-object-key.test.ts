@@ -32,4 +32,9 @@ describe('media _objectKey (S3 plugin column) is part of the schema in every env
     expect(schema).toContain('version__objectKey: varchar("version__objectkey")')
     expect(types).toContain('_objectKey?: string | null')
   })
+
+  it('registers the S3 upload handler in the admin import map (generated under production config)', async () => {
+    const importMap = await readFile(new URL('../app/(payload)/admin/importMap.js', import.meta.url), 'utf8')
+    expect(importMap).toContain('@payloadcms/storage-s3/client#S3ClientUploadHandler')
+  })
 })
