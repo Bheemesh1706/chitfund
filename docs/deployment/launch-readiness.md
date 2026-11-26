@@ -1,6 +1,7 @@
 # Launch readiness (Phase 13 rehearsal)
 
 DATE: 2026-11-21. BRANCH: `phase/13-launch-rehearsal` (off `base` b4dd0e1, not merged). Node 20.19.5, pnpm 9.15.9, local PostgreSQL 16, MinIO in Docker.
+PHASE 16 (2026-11-26, branch `phase/16-tamil-review`, off `base` 4ef9620, not merged): applies the owner-approved Tamil review results and fact changes (open ₹3 lakh group, founding year 2000, Tamil terminology, company name, contact CTA, Why us title); decisions D-076 to D-078; see the Phase 16 gates below.
 PHASE 15 (2026-11-21, branch `phase/15-launch-followups`, off `base` f10328f, not merged): resolves the three Phase 14 open questions (English 404 wording, Tamil legal pages, caching); decisions D-073 to D-075; see "Phase 15 follow-ups".
 PHASE 14 (2026-11-21, branch `phase/14-launch-engineering`, off `base` c66bedd, not merged): closes E2, E4, E5 and E6 below and adds the section "Browser gates (Phase 14)". Decisions D-069 to D-072. Node is now 22.23.5.
 VERDICT: engineering rehearsals pass after four fixes found here. The site cannot launch yet: no approved production content exists, legal drafts carry unresolved CA markers, and hosting is undecided.
@@ -89,7 +90,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 
 ### Tamil reviewer
 
-- [ ] T1 Native review of all Tamil: the Phase 11 list, the 2026-11-21 strings, the directions label (LED "Tamil needing native review"; D-054, D-064, D-067). Until approved, regulated pages stay unrendered in Tamil (D-008, D-011). A Tamil legal document appears as soon as its record has `tamilReviewStatus: approved`, a Tamil title and body, and the usual publisher approval (D-074).
+- [x] T1 (done for the reviewed rows, 2026-11-26; D-078) Native review of all Tamil, results applied in the text (terminology, company name, contact CTA, Why us title). Remaining: the publisher sets `tamilReviewStatus: approved` on each reviewed production record (the seed fixtures stay `pending`; the reviewer's row list was not supplied) and any Tamil the reviewer did not cover stays unreviewed. Original scope: native review of all Tamil: the Phase 11 list, the 2026-11-21 strings, the directions label (LED "Tamil needing native review"; D-054, D-064, D-067). Until approved, regulated pages stay unrendered in Tamil (D-008, D-011). A Tamil legal document appears as soon as its record has `tamilReviewStatus: approved`, a Tamil title and body, and the usual publisher approval (D-074).
 - [ ] T2 Tamil text for FAQs, Branch, Auctions and legal pages that show "not available in Tamil yet" (D-067).
 
 ### Engineering
@@ -109,7 +110,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] H3 Schedule `pnpm enquiries:purge` daily and alert on non-zero exit (PS section 5).
 - [ ] H4 Smoke `/en`, `/ta`, `/en/contact`, `/admin` on the real host (PS section 2).
 
-BLOCKER COUNT: Owner 10, CA 4, Tamil reviewer 2, Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 4 hosting-dependent).
+BLOCKER COUNT: Owner 10, CA 4, Tamil reviewer 1 (T2; T1 done for the reviewed rows, per-record approval to be set), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 4 hosting-dependent).
 
 ## Browser gates (Phase 14)
 
@@ -177,6 +178,13 @@ Lighthouse mobile, `/en` and `/en/auctions`, three runs each, same pinned Lighth
 Still open: `SITE_INDEXING_ENABLED` does not check `APP_ENV`, so set it only on the production host.
 
 ## Gates on the branch head
+
+Phase 16, Node 22.23.5, pnpm 9.15.9 (D-076 to D-078; code gates run on the working tree before the commit):
+
+- `pnpm typecheck`, `pnpm lint` (no warnings), `pnpm build` (webpack): pass. `pnpm test`: 35 files, 137 tests pass (unchanged count; tests updated for the ₹3 lakh group and 2000).
+- `pnpm content-check` (preview target, reseeded dev database): `content_check_passed`, 57 records, 1 media.
+- `pnpm test:e2e` (desktop and mobile, `next dev`, local mode): on the reseeded dev database 124 passed, 2 skipped (the two `ui-16` runs need a database named `...e2e`); on a throwaway migrated and seeded `chit_fund_website_e2e` database (dropped afterwards) 125 passed, 1 skipped (`ui-16` mobile, desktop-only by design), including `ui-16` desktop.
+- The dev database was migrated and reseeded (57 records updated); only `group:sample-1`, `sample-3` and `sample-10` have `seats_available`.
 
 Phase 15, Node 22.23.5, pnpm 9.15.9 (code gates run before the documentation commit; no code changes after):
 

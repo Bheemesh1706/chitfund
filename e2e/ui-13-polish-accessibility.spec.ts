@@ -5,7 +5,7 @@ for (const width of [320, 760, 1280]) {
     await page.setViewportSize({ width, height: 900 })
     await page.goto('/ta')
     await expect(page.locator('html')).toHaveAttribute('lang', 'ta')
-    await expect(page.locator('[data-qa="shell-identity"]')).toHaveAccessibleName(/ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி/)
+    await expect(page.locator('[data-qa="shell-identity"]')).toHaveAccessibleName(/ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ்/)
     const logo = page.locator('[data-qa="shell-identity"] img')
     await expect(logo).toHaveAttribute('alt', '')
     const ratio = await logo.evaluate((image) => image.clientWidth / image.clientHeight)
