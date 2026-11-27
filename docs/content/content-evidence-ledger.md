@@ -158,6 +158,24 @@ Owner-approved results of the native Tamil review (D-078; facts D-076 and D-077)
 
 The generic noun in "சீட்டு நிதிகள்" and the Act's name "சீட்டு நிதிச் சட்டம், 1982" in the legal drafts is not the company name and is unchanged. Per-record `tamilReviewStatus` stays `pending` in the seed fixtures (the reviewer's row list was not supplied; production approval is recorded on the production records by the publisher); `legalReviewStatus` and every `[[CA to confirm]]` / `[[Owner to confirm]]` marker are unchanged.
 
+### Tamil review approval by record (2026-11-27, D-079)
+
+Source: the reviewer-edited checklist (about 240 EN/TA rows; 36 rows marked OK: priority rows 1 to 34 and Home rows 1 and 2; the rest blank except typed answers such as "yes"/"no" and the year "2000", which are not OK marks). A record is `approved` only if every Tamil field of it that appears in the checklist was marked OK. Rows for components and metadata have no record status.
+
+| Record | Tamil status | Why |
+| --- | --- | --- |
+| `page:contact` (Contact page) | **approved** | Title row 12 OK; the page's visible Tamil (lead, hours, address, labels, directions; rows 1 to 13) all OK. Its Tamil description is not in the checklist and is not rendered; review it before relying on the approval |
+| `page:home` | pending | Title and description OK (Home rows 1, 2); the Tamil block (Home row 3) not reviewed |
+| `page:branch`, `branch:thiruverkadu-preview` | pending | Page description and the address and hours OK (rows 1 to 4, 11); the title and branch name (Menus row 66) and locality (row 67) not reviewed |
+| `page:about`, `page:why-us`, `page:how-chits-work`, `page:plans`, `page:faqs`, `page:auctions`, `page:auctions-current`, `page:auctions-upcoming` | pending | Title, description or block rows blank (the About "500+" and "since 2001" lines, priority rows 27 and 28, were OK but the other rows of these records were not). Why us rows 132 to 139 carry typed answers, not OK marks |
+| `plan:sample-1` to `plan:sample-10` | pending | Shared terms (rows 23 to 26) OK, but plan names, summaries, frequencies and durations (Plan cards rows 19 to 49) blank |
+| `faq:sample-1` to `faq:sample-6` | pending | FAQ rows 54 to 65 blank; rows 58 and 60 carry "yes" and "no", not OK |
+| `legal:privacy`, `legal:terms`, `legal:grievance`, `legal:accessibility`, `legal:regulatory-disclosures` and the five `page:legal-*` | pending | Only one sentence (the Grievance Officer line, priority row 34) was reviewed; the legal titles and bodies were not. Tamil legal text stays unrendered until each record is fully reviewed (D-074) |
+| `group:sample-1` to `group:sample-10`, `auction:*` (8), `media:*` | pending (media has no Tamil status field) | No Tamil row of these records is in the checklist (group labels in rows 15 to 20 are component strings) |
+| Globals `site-settings`, `navigation` | pending | Navigation labels (Menus rows) blank; settings text not in the checklist |
+
+Totals in the seed: 57 records and 2 globals; 1 approved record, 55 other records with a Tamil status and both globals pending (the media record has no such field). `legalReviewStatus`, `publisherApproval`, `isMock` and the CA and owner markers are untouched.
+
 ### Tamil needing native review (Phase 14)
 
 New Tamil, 2026-11-21 (D-071), on the Tamil "page not found" screen shown for any unknown `/ta/...` address. English meaning in brackets.

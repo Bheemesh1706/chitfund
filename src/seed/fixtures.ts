@@ -25,6 +25,13 @@ const localized = <T>(en: T, ta: T) => ({ en, ta })
 // A deterministic, valid 1×1 transparent PNG. The media fixture deliberately
 // exercises Payload's upload path without fabricating a business image.
 const previewMediaBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL5aQAAAABJRU5ErkJggg==', 'base64')
+/**
+ * Records whose Tamil the native reviewer fully reviewed (D-079). Every record not listed seeds `pending`.
+ * Rule: a record is listed only if every Tamil-bearing field of it that appears in the reviewer's checklist was marked OK;
+ * a partly reviewed or unreviewed record stays `pending`. Review status is separate from legal and publisher approval.
+ */
+export const TAMIL_APPROVED_STABLE_KEYS: ReadonlySet<string> = new Set(['page:contact'])
+const TAMIL_APPROVED_NOTES = 'Preview fixture only. Tamil reviewed by the native reviewer (D-079); no legal, financial, contact, or publication approval is implied.'
 const governed = (stableKey: string) => ({
   stableKey,
   isMock: true,
@@ -161,7 +168,8 @@ export function createFixtures(referenceTime: string): Fixture[] {
     ['current-scheduled', 30, 'scheduled', 0], ['in-progress', -15, 'in_progress', -5], ['completed', -120, 'completed', -110], ['upcoming-one', 1440, 'scheduled', 0], ['upcoming-two', 2880, 'scheduled', 0], ['postponed', -60, 'postponed', -10, 'Sample postponement notice; contact verification pending.'], ['cancelled', -90, 'cancelled', -15, 'Sample cancellation notice; no replacement date is implied.'], ['expired', -180, 'scheduled', -170],
   ]
   const auctions: Fixture[] = auctionSpec.map(([key, scheduledOffset, status, updatedOffset, correction], index) => ({ collection: 'auctions', stableKey: `auction:${key}`, relationKeys: { group: { collection: 'groups', stableKey: groups[index % groups.length].stableKey }, branch: { collection: 'branches', stableKey: branch.stableKey } }, data: { scheduledAt: at(scheduledOffset), auctionStatus: status, publicVenueLabel: localized('Preview venue — verification pending', 'முன்னோட்ட இடம் — சரிபார்ப்புக்காக காத்திருக்கிறது'), lastUpdatedAt: at(updatedOffset), correctionText: correction ? localized(correction, 'மாதிரி திருத்த அறிவிப்பு; கிளையுடன் உறுதிப்படுத்தவும்.') : undefined, originalScheduledAt: correction ? at(scheduledOffset - 30) : undefined, freshnessThresholdMinutes: 60, verifiedContactAvailable: false, publiclyVisibleUntil: at(status === 'cancelled' || status === 'postponed' ? 10_080 : 4_320), ...governed(`auction:${key}`) } }))
-  return [...pages, ...plans, ...groups, branch, ...faqs, ...legal, media, ...auctions]
+  const all = [...pages, ...plans, ...groups, branch, ...faqs, ...legal, media, ...auctions]
+  return all.map((fixture) => TAMIL_APPROVED_STABLE_KEYS.has(fixture.stableKey) ? { ...fixture, data: { ...fixture.data, tamilReviewStatus: 'approved', approvalNotes: TAMIL_APPROVED_NOTES } } : fixture)
 }
 
 export function createGlobalFixtures() {
