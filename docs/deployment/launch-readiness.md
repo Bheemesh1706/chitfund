@@ -1,6 +1,7 @@
 # Launch readiness (Phase 13 rehearsal)
 
 DATE: 2026-11-21. BRANCH: `phase/13-launch-rehearsal` (off `base` b4dd0e1, not merged). Node 20.19.5, pnpm 9.15.9, local PostgreSQL 16, MinIO in Docker.
+PHASE 17 (2026-11-27, branch `phase/17-tamil-approval`, off `base` 078fcc6, not merged): marks the fully reviewed Tamil record (`page:contact`) approved in the seed fixtures and keeps all others pending; decision D-079; see the Phase 17 gates below.
 PHASE 16 (2026-11-26, branch `phase/16-tamil-review`, off `base` 4ef9620, not merged): applies the owner-approved Tamil review results and fact changes (open ₹3 lakh group, founding year 2000, Tamil terminology, company name, contact CTA, Why us title); decisions D-076 to D-078; see the Phase 16 gates below.
 PHASE 15 (2026-11-21, branch `phase/15-launch-followups`, off `base` f10328f, not merged): resolves the three Phase 14 open questions (English 404 wording, Tamil legal pages, caching); decisions D-073 to D-075; see "Phase 15 follow-ups".
 PHASE 14 (2026-11-21, branch `phase/14-launch-engineering`, off `base` c66bedd, not merged): closes E2, E4, E5 and E6 below and adds the section "Browser gates (Phase 14)". Decisions D-069 to D-072. Node is now 22.23.5.
@@ -90,7 +91,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 
 ### Tamil reviewer
 
-- [x] T1 (done for the reviewed rows, 2026-11-26; D-078) Native review of all Tamil, results applied in the text (terminology, company name, contact CTA, Why us title). Remaining: the publisher sets `tamilReviewStatus: approved` on each reviewed production record (the seed fixtures stay `pending`; the reviewer's row list was not supplied) and any Tamil the reviewer did not cover stays unreviewed. Original scope: native review of all Tamil: the Phase 11 list, the 2026-11-21 strings, the directions label (LED "Tamil needing native review"; D-054, D-064, D-067). Until approved, regulated pages stay unrendered in Tamil (D-008, D-011). A Tamil legal document appears as soon as its record has `tamilReviewStatus: approved`, a Tamil title and body, and the usual publisher approval (D-074).
+- [x] T1 (done for the reviewed rows, 2026-11-26; D-078) Native review of all Tamil, results applied in the text (terminology, company name, contact CTA, Why us title). Per-record approval (2026-11-27, D-079): `page:contact` is now seeded `approved`; the other 55 records with a Tamil status and both globals stay `pending` because the reviewer did not mark every checklist row of them OK (the list and reasons are in the ledger, "Tamil review approval by record"). Remaining: the reviewer completes the unreviewed rows (Home block, Branch title and locality, plan cards, FAQs, About and Why us rows, the legal drafts); the publisher sets `tamilReviewStatus: approved` on each production record, which the seed does not do for production. Any Tamil the reviewer did not cover stays unreviewed. Original scope: native review of all Tamil: the Phase 11 list, the 2026-11-21 strings, the directions label (LED "Tamil needing native review"; D-054, D-064, D-067). Until approved, regulated pages stay unrendered in Tamil (D-008, D-011). A Tamil legal document appears as soon as its record has `tamilReviewStatus: approved`, a Tamil title and body, and the usual publisher approval (D-074).
 - [ ] T2 Tamil text for FAQs, Branch, Auctions and legal pages that show "not available in Tamil yet" (D-067).
 
 ### Engineering
@@ -110,7 +111,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] H3 Schedule `pnpm enquiries:purge` daily and alert on non-zero exit (PS section 5).
 - [ ] H4 Smoke `/en`, `/ta`, `/en/contact`, `/admin` on the real host (PS section 2).
 
-BLOCKER COUNT: Owner 10, CA 4, Tamil reviewer 1 (T2; T1 done for the reviewed rows, per-record approval to be set), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 4 hosting-dependent).
+BLOCKER COUNT: Owner 10, CA 4, Tamil reviewer 1 (T2; T1 done for the reviewed rows, `page:contact` approved in the seed, other records pending the remaining review), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 4 hosting-dependent).
 
 ## Browser gates (Phase 14)
 
@@ -178,6 +179,13 @@ Lighthouse mobile, `/en` and `/en/auctions`, three runs each, same pinned Lighth
 Still open: `SITE_INDEXING_ENABLED` does not check `APP_ENV`, so set it only on the production host.
 
 ## Gates on the branch head
+
+Phase 17, Node 22.23.5, pnpm 9.15.9 (D-079; code gates run on the working tree before the commit):
+
+- `pnpm typecheck`, `pnpm lint` (no warnings), `pnpm build` (webpack): pass. `pnpm test`: 35 files, 138 tests pass (one new seed test: exactly the approved set is approved, all others pending).
+- `pnpm content-check` (preview target, reseeded dev database): `content_check_passed`, 57 records, 1 media.
+- `pnpm test:e2e` (desktop and mobile, `next dev`, local mode, reseeded dev database): 124 passed, 2 skipped (the two `ui-16` runs need a database named `...e2e`, as in Phase 16). No spec changes.
+- The dev database was reseeded (57 records updated); the latest draft version of `page:contact` has `tamilReviewStatus: approved`, all other records `pending`.
 
 Phase 16, Node 22.23.5, pnpm 9.15.9 (D-076 to D-078; code gates run on the working tree before the commit):
 
