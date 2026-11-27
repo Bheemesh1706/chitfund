@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isPublicLocale(locale)) return { metadataBase: new URL(env.siteUrl) }
   const shell = await readShell(locale)
-  const base = locale === 'ta' ? 'ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி' : 'Sri Devi Karumari Amman Chit Funds'
+  const base = locale === 'ta' ? 'ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ்' : 'Sri Devi Karumari Amman Chit Funds'
   return { metadataBase: new URL(env.siteUrl), title: shell?.seo.titleSuffix ? `${base} | ${shell.seo.titleSuffix}` : base, description: shell?.seo.description || 'Chit fund information from Sri Devi Karumari Amman Chit Funds, Thiruverkadu, Chennai.', ...(env.siteIndexingEnabled ? {} : { robots: { index: false, follow: false } }) }
 }
 async function readShell(locale: PublicLocale): Promise<PublicSiteShell | undefined> {

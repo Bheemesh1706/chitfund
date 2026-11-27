@@ -32,7 +32,7 @@ Updated: 2026-11-21 (Phase 11 copy cleanup and legal drafts, `phase/11-copy-and-
 | ID | Supplied statement | Website treatment | Status / evidence still needed |
 | --- | --- | --- | --- |
 | C01 | Sri Devi Karumari Amman Chit Funds Private Limited | Use exact legal name | Verified preview - E1 |
-| C02 | Company started in January 2001 | Publish "Family chit tradition since 2001" (About, Why us, FAQ) beside the 2025 incorporation date; the ₹1,000 / ₹20,000 early-chit detail is no longer shown | **Owner-attested 2026-11-21 (E5)**, backed by the owner's registers (not supplied); publisher approval pending |
+| C02 | Company started in January 2000 | Publish "Family chit tradition since 2000" (About, Why us, FAQ) beside the 2025 incorporation date; the ₹1,000 / ₹20,000 early-chit detail is no longer shown | **Owner-attested 2026-11-21 (E5)**, backed by the owner's registers (not supplied); **year corrected from 2001 to 2000 by the owner on 2026-11-26 (D-077; supersedes D-062 and the 2001 in this row)**; publisher approval pending |
 | C03 | Incorporated/licensed in October 2026 by Government of India | Do not publish | Blocked - E1 records incorporation on 8 December 2025 and expressly says it is not a licence; licence evidence Owner-declined (E4), so "licensed" stays blocked |
 | C04 | More than 25 years of experience | Not shown anywhere on the public site (the Why us sentence that mentioned it was removed in Phase 11, D-064) | Owner draft - evidence defining the continuous operating period and legal review |
 | C05 | 500+ customers | Publish "500+ customers" (About, Why us, FAQ) | **Owner-attested 2026-11-21 (E5)**, backed by the owner's registers (not supplied); publisher approval pending |
@@ -68,7 +68,7 @@ Updated: 2026-11-21 (Phase 11 copy cleanup and legal drafts, `phase/11-copy-and-
 
 ## Owner-supplied plan combinations
 
-Seven rows remain **draft examples**, not open groups or offers. The ₹1 lakh, ₹4 lakh and ₹20 lakh rows are open groups (G01-G03). Frequency and duration come from E2. E3 adds the shared terms below. Agreement particulars, sanction/order details, commencement dates and availability remain pending.
+Seven rows remain **draft examples**, not open groups or offers. The ₹1 lakh, ₹3 lakh and ₹20 lakh rows are open groups (G01-G03). Frequency and duration come from E2. E3 adds the shared terms below. Agreement particulars, sanction/order details, commencement dates and availability remain pending.
 
 | ID | Term (all 10 plans) | Website treatment | Status |
 | --- | --- | --- | --- |
@@ -86,7 +86,7 @@ Tamil text for T01-T05 and R06/K-rows is assistant-written and **needs native Ta
 | ID | Group | Website treatment | Status |
 | --- | --- | --- | --- |
 | G01 | ₹1,00,000 chit, ₹5,000 a month, starts December 2026 | Plans page Open groups card; label "Seats available — call to join" (ta இடங்கள் உள்ளன — சேர அழைக்கவும்); no seat count | Owner decision - E5; publisher approval pending |
-| G02 | ₹4,00,000 chit, ₹20,000 a month, starts December 2026 | Same | Owner decision - E5; publisher approval pending |
+| G02 | ₹3,00,000 chit, ₹15,000 a month, 20 members, 20 months, starts December 2026 | Same. Replaces the earlier ₹4,00,000 / ₹20,000 group; ₹4 lakh is now an example plan | Owner decision 2026-11-26 (D-076, supersedes D-061's middle group); publisher approval pending |
 | G03 | ₹20,00,000 chit, ₹1,00,000 a month, starts December 2026 | Same | Owner decision - E5; publisher approval pending |
 
 Staff mark a group full (public label "Group full", ta குழு நிரம்பியது) by changing Enrollment status on the group in Payload admin; a reviewer/publisher publishes the change. The other seven plans stay examples. Agreement particulars and legal approval are still pending.
@@ -108,7 +108,7 @@ Home plans CTA (D-056): Tamil **மாதிரி திட்டங்கள�
 
 ### Tamil strings from 2026-11-21 needing native review
 
-Added 2026-11-21 and **unreviewed**: the Grievance Officer sentence in the privacy and grievance drafts (குறைதீர் அலுவலர்: P பாலமுருகன்…, including the Tamil spelling of the name); open-group heading, status labels, start/monthly/call labels (திறந்த குழுக்கள்; இடங்கள் உள்ளன — சேர அழைக்கவும்; குழு நிரம்பியது; தொடக்கம்; மாதாந்திர பங்களிப்பு; அழைக்க); the Tamil plan-1/4/10 summaries and the plans-page and FAQ copy about open groups; the About, Why us and FAQ text for "2001 முதல் குடும்ப சீட்டு மரபு" and "500+ வாடிக்கையாளர்கள்" and the performance-claims FAQ; the 6-month retention sentence in the consent text and draft privacy body; the whole production enquiry wording (live consent, button, saved and unavailable messages, contact lead).
+Added 2026-11-21 and **unreviewed**: the Grievance Officer sentence in the privacy and grievance drafts (குறைதீர் அலுவலர்: P பாலமுருகன்…, including the Tamil spelling of the name); open-group heading, status labels, start/monthly/call labels (திறந்த குழுக்கள்; இடங்கள் உள்ளன — சேர அழைக்கவும்; குழு நிரம்பியது; தொடக்கம்; மாதாந்திர பங்களிப்பு; அழைக்க); the Tamil plan-1/3/10 summaries and the plans-page and FAQ copy about open groups; the About, Why us and FAQ text for "2000 முதல் குடும்ப சீட்டு மரபு" and "500+ வாடிக்கையாளர்கள்" and the performance-claims FAQ; the 6-month retention sentence in the consent text and draft privacy body; the whole production enquiry wording (live consent, button, saved and unavailable messages, contact lead).
 
 ## Grievance Officer (owner decision 2026-11-21, E6)
 
@@ -118,7 +118,7 @@ Added 2026-11-21 and **unreviewed**: the Grievance Officer sentence in the priva
 
 ## Phase 11: copy cleanup and legal first drafts (2026-11-21)
 
-Scope and decisions: D-064 (customer wording), D-065 (preview notes off in production), D-066 (legal drafts), D-067 (Tamil-visitor page state wording). No fact was added or removed except where listed. Facts restated in plainer words: incorporation date, 2001 tradition, 500+ customers, 20 members and 20 months, 5% foreman commission, Aadhaar and PAN, guarantor and promissory note, office and online auctions, three open December 2026 groups, the incorporation certificate is not a licence.
+Scope and decisions: D-064 (customer wording), D-065 (preview notes off in production), D-066 (legal drafts), D-067 (Tamil-visitor page state wording). No fact was added or removed except where listed. Facts restated in plainer words: incorporation date, 2000 tradition, 500+ customers, 20 members and 20 months, 5% foreman commission, Aadhaar and PAN, guarantor and promissory note, office and online auctions, three open December 2026 groups, the incorporation certificate is not a licence.
 
 | ID | Change | Status |
 | --- | --- | --- |
@@ -144,6 +144,20 @@ No chit registration or sanction number, Registrar detail or other regulatory fa
 
 All rewritten or new Tamil on the public pages: the five legal bodies and titles; page titles, descriptions and blocks (home, About, How chits work, Plans, Why us); plan names, summaries, frequency and duration (example wording); FAQs 2, 4, 5, 6 and the category; Education page sections (How a chit group works, Company registration, Our history, Checklist before you join, Our registration, the arithmetic example now translated); Auction hints, postponed and cancelled lines, contact line, All groups, venue line; Plans page labels (goal, comfort, disclosure labels, Ask the branch for details, Select this plan); route state texts; auction recovery panel; metadata labels; goal and comfort words. The full EN and TA pairs were handed over as a review table with the Phase 11 report (generated from source; regenerate from the fixtures and components when needed).
 
+### Tamil review results applied (2026-11-26)
+
+Owner-approved results of the native Tamil review (D-078; facts D-076 and D-077). Applied in `src/` and `e2e/`:
+
+| Item | Before | After |
+| --- | --- | --- |
+| Generic word for chit | சிட் (page title and description, navigation, metadata label) | சீட்டு; "How chits work" is one phrase everywhere: சீட்டு செயல்முறை (page title, navigation, metadata label); description: சீட்டு குழு எவ்வாறு செயல்படுகிறது… |
+| Company name (header, footer, footer link label, page-title suffix, metadata) | ஸ்ரீ தேவி கருமாரி அம்மன் சீட்டு நிதி | ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் (signboard form; the English header also omits "Private Limited"). The full legal name in the legal drafts is ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் பிரைவேட் லிமிடெட் |
+| Contact CTA (header button, plans-page "continue to contact" link) | விசாரிக்கவும் | தொடர்புக்கு |
+| Why us tab and metadata title | ஏன் எங்களுடன் பேச வேண்டும் | ஏன் எங்களுடன் சேர வேண்டும் |
+| Kept | முகப்பு (Home), "Aadhaar" spelling, all other text | unchanged |
+
+The generic noun in "சீட்டு நிதிகள்" and the Act's name "சீட்டு நிதிச் சட்டம், 1982" in the legal drafts is not the company name and is unchanged. Per-record `tamilReviewStatus` stays `pending` in the seed fixtures (the reviewer's row list was not supplied; production approval is recorded on the production records by the publisher); `legalReviewStatus` and every `[[CA to confirm]]` / `[[Owner to confirm]]` marker are unchanged.
+
 ### Tamil needing native review (Phase 14)
 
 New Tamil, 2026-11-21 (D-071), on the Tamil "page not found" screen shown for any unknown `/ta/...` address. English meaning in brackets.
@@ -164,7 +178,7 @@ P Balamurugan is the internal enquiry responder (E3) and, by owner decision of 2
 1. ~~Chit-fund licence/registration documents~~ - Owner-declined (E4). "Licensed", "no defaulters", "two-week settlement" stay blocked.
 2. Replace the temporary directions link (K06) with the real link after Google Business approval.
 3. Group-level agreement particulars and legal approval for the three open groups; commencement dates and availability for the other seven plans.
-4. Evidence and approved scope for the 25-year experience, batch-count and transparent-auction claims. (500+ customers and tradition since 2001 are owner-attested; the registers can be requested at any time.)
+4. Evidence and approved scope for the 25-year experience, batch-count and transparent-auction claims. (500+ customers and tradition since 2000 are owner-attested; the registers can be requested at any time.)
 5. Native Tamil review (lists above), CA legal review that resolves every marker in the five legal drafts, and named publisher approval.
 6. ~~Production enquiry design~~ - retention 6 months, rate limit plus honeypot and storage decided (E5; D-058..D-060); inbox reader answered (E6). Still open: hosting choice (see `docs/deployment/production-setup.md` for the header, MFA and purge-scheduling requirements), CA legal review of the privacy and grievance drafts, and the Tamil spelling of the officer's name.
 
