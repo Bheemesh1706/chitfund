@@ -97,6 +97,7 @@ Until this step every public page sends `<meta name="robots" content="noindex, n
 - [ ] Open `/sitemap.xml`: every URL is absolute on `SITE_URL`, each `lastmod` is a real record date, and no page that shows "not available yet" is listed (Tamil legal pages and any pending legal document are omitted; they appear once approved).
 - [ ] Submit the sitemap in Google Search Console and Bing Webmaster Tools.
 - [ ] To take the site out of search again, unset the variable and restart; pages return to `noindex` and `Disallow: /`.
+- [ ] Update the three legal dates to the launch date (they are 27 November 2026, D-080): the privacy notice "Last updated", the terms "Last updated" and the regulatory disclosures "Date of last review". They come from `LAST_UPDATED_EN` and `LAST_UPDATED_TA` in `src/seed/legal-drafts.ts` (change both, reseed a preview database, and enter the same dates on the production records); on production records edit the three lines in the CMS. Check `/en/legal/privacy`, `/en/legal/terms` and `/en/legal/regulatory-disclosures` and their Tamil pages show the launch date once they are published.
 
 ## 7. Caching (D-075)
 
@@ -107,3 +108,13 @@ Until this step every public page sends `<meta name="robots" content="noindex, n
 - CDN: the cached pages send `s-maxage=300, stale-while-revalidate=31535700`. A CDN that honours it serves a published change up to 300 s late unless purged on publish; set the CDN to ignore these headers or purge by path if edits must show immediately. Never cache the pages in the "every request" list above at the CDN.
 - Checks on the real host: `curl -sI https://chits.fund/en/about` shows `s-maxage=300`; `curl -sI https://chits.fund/en/plans` shows `no-cache` and no `no-store`; publish an edit to the About page and reload it.
 
+## 8. Chit sanction switch (D-081)
+
+The company's application for sanction under the Chit Funds Act, 1982 is pending. One owner-controlled setting decides whether the public site may invite people to join a group: the checkbox **Chit sanction granted** (`chitSanctionGranted`) on the Site settings global in `/admin`. It is **off** by default (migration `20261127_000000_chit_sanction_switch`; run `pnpm payload:migrate` on every database).
+
+- Off (the default, and the only state until sanction is granted): the Plans page has no open-groups block, no "seats available" or "call to join" label and no Call link; the ₹1 lakh, ₹3 lakh and ₹20 lakh plans read as examples; the Plans intro and two FAQ answers say the plans are examples and the application is pending. The groups' status and start month stay in the database.
+- On: exactly the previous behaviour (open groups, "Seats available — call to join" for groups with that status, the December 2026 wording).
+- Only a published, publisher-approved Site settings record with the box ticked turns it on (in preview, the approved preview record). Anything else counts as off.
+- [ ] Turn it on only after the owner confirms in writing that sanction is granted and the following are updated: the regulatory disclosures (sanction number, date, per-group sanction; the "application is pending" lines), the terms sentence about joining after sanction, and the FAQ and plan wording the owner wants. The switch changes only the readers; it does not edit those texts.
+- [ ] After turning it on, open `/en/plans`, `/ta/plans`, `/en/faqs` and `/en` and check the open groups and wording; after turning it off again, check they are gone. Plans, FAQs and the home page are rendered per request; the cached pages are refreshed when the global is published (section 7).
+- The wording used while it is off is in `src/server/sanction-gate.ts` (Tamil unreviewed; see the evidence ledger).

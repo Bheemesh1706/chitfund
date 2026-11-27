@@ -5,6 +5,7 @@ import type { OpenGroupReader, PlanReader } from './public-plans'
 import type { SupportReader } from './public-support'
 import type { PublicLocale } from './route-registry'
 import { env } from './env'
+import { applySanctionGate, isSanctionGranted } from './sanction-gate'
 
 type PublicReaders = { content: ContentReader; plans: PlanReader & OpenGroupReader; auctions: AuctionReader; support: SupportReader }
 type Document = Record<string, unknown>
@@ -25,7 +26,7 @@ export async function createPayloadPublicReaders(locale: PublicLocale): Promise<
     return result.docs as unknown as Document[]
   }
 
-  return {
+  const readers: PublicReaders = {
     content: {
       async findPage({ slug }) { return (await find('pages', { slug: { equals: slug } }))[0] ?? null },
       async getGlobal({ slug, locale: requestedLocale }) { return await payload.findGlobal({ slug, locale: requestedLocale, depth: 0, overrideAccess: true, ...(env.appEnv === 'production' ? {} : { draft: true }) }) as unknown as Document },
@@ -43,4 +44,7 @@ export async function createPayloadPublicReaders(locale: PublicLocale): Promise<
       async findLegal({ kind }) { return (await find('legal-documents', { kind: { equals: kind } }))[0] ?? null },
     },
   }
+  // Chit-sanction switch (D-081): while off, no public reader returns an invitation to join a group.
+  const settings = await readers.content.getGlobal({ slug: 'site-settings', locale })
+  return applySanctionGate(readers, isSanctionGranted(settings, env.appEnv), locale)
 }

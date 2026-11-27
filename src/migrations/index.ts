@@ -5,6 +5,7 @@ import * as migration_20261119_000000_owner_confirmed_branch_contact from './202
 import * as migration_20261119_000100_branch_directions_url from './20261119_000100_branch_directions_url';
 import * as migration_20261121_000000_open_group_status from './20261121_000000_open_group_status';
 import * as migration_20261121_120000_media_object_key from './20261121_120000_media_object_key';
+import * as migration_20261127_000000_chit_sanction_switch from './20261127_000000_chit_sanction_switch';
 
 export const migrations = [
   {
@@ -41,5 +42,10 @@ export const migrations = [
     up: migration_20261121_120000_media_object_key.up,
     down: migration_20261121_120000_media_object_key.down,
     name: '20261121_120000_media_object_key'
+  },
+  {
+    up: migration_20261127_000000_chit_sanction_switch.up,
+    down: migration_20261127_000000_chit_sanction_switch.down,
+    name: '20261127_000000_chit_sanction_switch'
   },
 ];

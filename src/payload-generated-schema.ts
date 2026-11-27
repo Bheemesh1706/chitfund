@@ -3012,6 +3012,7 @@ export const site_settings = pgTable(
     verifiedContactStatus: enum_site_settings_verified_contact_status(
       "verified_contact_status",
     ).default("pending"),
+    chitSanctionGranted: boolean("chit_sanction_granted").default(false),
     isMock: boolean("is_mock").default(true),
     approvedForPreview: boolean("approved_for_preview").default(false),
     previewLabel: varchar("preview_label"),
@@ -3103,6 +3104,9 @@ export const _site_settings_v = pgTable(
       enum__site_settings_v_version_verified_contact_status(
         "version_verified_contact_status",
       ).default("pending"),
+    version_chitSanctionGranted: boolean(
+      "version_chit_sanction_granted",
+    ).default(false),
     version_isMock: boolean("version_is_mock").default(true),
     version_approvedForPreview: boolean("version_approved_for_preview").default(
       false,
