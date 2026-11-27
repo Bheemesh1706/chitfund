@@ -155,7 +155,9 @@ describe('mock seed', () => {
   const customerText = (fixtures: ReturnType<typeof createFixtures>) => Object.entries(customerFields).flatMap(([collection, fields]) => fixtures.filter((item) => item.collection === collection).map((item) => ({ key: item.stableKey, text: JSON.stringify(fields.map((field) => item.data[field])) })))
   it('keeps internal workflow and evidence-status wording out of every customer-facing fixture string, English and Tamil', () => {
     const internal = /owner[- ]supplied|owner draft|\bdraft\b|awaiting|\bawait|pending|publication approval|source-backed|workflow|evidence|attest|confirmed by the owner|verification|\bsample\b|preview|வரைவு|உரிமையாளர் வழங்கிய|நிலுவையில்|மாதிரி உள்ளடக்கம்|முன்னோட்டம்/i
-    for (const { key, text } of customerText(createFixtures(referenceTime))) expect(text, key).not.toMatch(internal)
+    // The owner-approved sanction sentences (D-080) use the word "pending" about the company's own application; that is public status, not workflow wording.
+    const approvedSanctionStatus = /Our application for sanction under the Chit Funds Act, 1982 is pending\.|சீட்டு நிதிச் சட்டம், 1982-ன் கீழ் அனுமதிக்கான எங்கள் விண்ணப்பம் நிலுவையில் உள்ளது\./g
+    for (const { key, text } of customerText(createFixtures(referenceTime))) expect(text.replace(approvedSanctionStatus, ''), key).not.toMatch(internal)
   })
   it('keeps the blocked claims off every customer-facing fixture string', () => {
     const blocked = /25 years|more than 25|transparent auction|trusted by|\blicensed\b(?! to)|no defaulters?|two[- ]weeks?|2[- ]week/i
@@ -184,9 +186,51 @@ describe('mock seed', () => {
     expect(body('accessibility')).toMatch(/WCAG\) 2\.1, level AA/)
     const regulatory = body('regulatory-disclosures')
     for (const fact of ['U64990TN2025PTC186839', 'Shop No. 6', 'Chit Funds Act, 1982', '5% of the chit value']) expect(regulatory).toContain(fact)
-    expect(regulatory).toContain('CA to confirm: whether the registered office address must be shown here')
-    expect(regulatory).not.toMatch(/A105/)
-    expect(regulatory.match(/\[\[CA to confirm/g)?.length).toBeGreaterThanOrEqual(4)
+    expect(regulatory).toContain('A105, VGN Temple Town')
+    expect(regulatory).toContain('Tamil Nadu Chit Funds Rules, 1984')
+    expect(regulatory).toContain('Our application for sanction under the Chit Funds Act, 1982 is pending.')
+    expect(regulatory).toContain('Sanction for individual chit groups will be listed here once granted.')
+    expect(regulatory).toContain('Sub-Registrar Office, Saidapet, 537 Fanepet, Nandanam, Chennai, Tamil Nadu 600035')
+    expect(regulatory).toContain('Date of last review: 27 November 2026')
+    // The CIN is a Companies Act registration, not chit sanction or registration.
     expect(regulatory).not.toMatch(/registration (?:no|number)\.?\s*[:\-]?\s*\d/i)
+    expect(regulatory).not.toMatch(/registered (?:and )?sanctioned|sanctioned under|licensed/i)
+    expect(regulatory.split('## Chit fund registration and sanction')[1]).not.toContain('U64990TN2025PTC186839')
+  })
+
+  it('resolves every CA marker in the legal drafts (D-080); only the accessibility owner markers remain', () => {
+    const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
+    for (const item of legal) {
+      const body = item.data.body as { en: string; ta: string }
+      for (const locale of ['en', 'ta'] as const) expect(body[locale], `${item.stableKey} ${locale}`).not.toContain('CA to confirm')
+    }
+    const owner = (kind: string, locale: 'en' | 'ta') => ((legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body as Record<string, string>)[locale].match(/\[\[Owner to confirm/g) ?? []).length
+    expect(owner('accessibility', 'en')).toBe(3)
+    expect(owner('accessibility', 'ta')).toBe(3)
+    for (const kind of ['privacy', 'terms', 'grievance', 'regulatory-disclosures']) expect(owner(kind, 'en') + owner(kind, 'ta'), kind).toBe(0)
+  })
+
+  it('carries the owner-approved wording in English and Tamil, and the same three last-updated dates', () => {
+    const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
+    const text = (kind: string, locale: 'en' | 'ta') => (legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body as Record<string, string>)[locale]
+    expect(text('privacy', 'en')).toContain('We may share it only when the law requires us to, for example with a court, the Registrar of Chits, or another authority with legal power to ask for it.')
+    expect(text('privacy', 'en')).toContain('Your information is stored on secure servers located in India.')
+    expect(text('privacy', 'en')).toContain('We will reply within 30 days.')
+    expect(text('privacy', 'en')).toContain('you may complain to the Data Protection Board of India online through its official website')
+    expect(text('terms', 'en')).toContain('Courts in Chennai, Tamil Nadu have exclusive jurisdiction over any dispute about them.')
+    expect(text('grievance', 'en')).toContain('We acknowledge every complaint within 2 working days and aim to resolve it within 30 days.')
+    expect(text('privacy', 'en')).toContain('Last updated: 27 November 2026')
+    expect(text('terms', 'en')).toContain('Last updated: 27 November 2026')
+    expect(text('privacy', 'ta')).toContain('27 நவம்பர் 2026')
+    expect(text('terms', 'ta')).toContain('27 நவம்பர் 2026')
+    expect(text('regulatory-disclosures', 'ta')).toContain('27 நவம்பர் 2026')
+    // Company name on the signboard (Tamil) is used, not a translation.
+    expect(text('terms', 'ta')).toContain('ஸ்ரீ தேவி கருமாரி அம்மன் சிட் ஃபண்ட்ஸ் பிரைவேட் லிமிடெட்')
+  })
+
+  it('seeds the chit-sanction switch off and keeps the December group data in the database (D-081)', () => {
+    expect(createGlobalFixtures().find((item) => item.slug === 'site-settings')!.data).toMatchObject({ chitSanctionGranted: false })
+    const open = createFixtures(referenceTime).filter((item) => item.collection === 'groups' && item.data.enrollmentStatus === 'seats_available')
+    expect(open).toHaveLength(3)
   })
 })

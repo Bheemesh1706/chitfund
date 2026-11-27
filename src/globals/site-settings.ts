@@ -16,6 +16,8 @@ export const SiteSettings: GlobalConfig = {
     { name: 'timezone', type: 'text', required: true, defaultValue: 'Asia/Kolkata', admin: { readOnly: true } },
     { name: 'previewMode', type: 'checkbox', defaultValue: true },
     { name: 'verifiedContactStatus', type: 'select', defaultValue: 'pending', options: ['pending', 'verified'] },
+    // Owner-controlled switch (D-081). While off, every public page hides open-group and "call to join" invitations and shows the example/pending wording.
+    { name: 'chitSanctionGranted', type: 'checkbox', defaultValue: false, admin: { description: 'Leave OFF until the Chit Funds Act, 1982 sanction is granted. While off, the public site does not invite anyone to join a group: the open-groups block, "seats available" labels and call-to-join wording are hidden. Turn ON only with the owner\'s written confirmation that sanction is granted, and update the regulatory disclosures and terms text first.' } },
     { name: 'seoDefaults', type: 'group', fields: [{ name: 'titleSuffix', type: 'text', localized: true }, { name: 'description', type: 'textarea', localized: true }] },
     ...globalGovernanceFields,
   ],

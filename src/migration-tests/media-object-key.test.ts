@@ -15,7 +15,7 @@ describe('media _objectKey (S3 plugin column) is part of the schema in every env
     const names = migrations.map((m) => m.name)
     const index = names.indexOf('20261121_120000_media_object_key')
     expect(index).toBeGreaterThan(names.indexOf('20261121_000000_open_group_status'))
-    expect(index).toBe(names.length - 1)
+    expect(index).toBeLessThan(names.indexOf('20261127_000000_chit_sanction_switch'))
     const source = await readFile(new URL('../migrations/20261121_120000_media_object_key.ts', import.meta.url), 'utf8')
     expect(source).toContain('ADD COLUMN IF NOT EXISTS "_objectkey"')
     expect(source).toContain('ADD COLUMN IF NOT EXISTS "version__objectkey"')

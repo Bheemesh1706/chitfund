@@ -975,6 +975,10 @@ export interface SiteSetting {
   timezone: string;
   previewMode?: boolean | null;
   verifiedContactStatus?: ('pending' | 'verified') | null;
+  /**
+   * Leave OFF until the Chit Funds Act, 1982 sanction is granted. While off, the public site does not invite anyone to join a group: the open-groups block, "seats available" labels and call-to-join wording are hidden. Turn ON only with the owner's written confirmation that sanction is granted, and update the regulatory disclosures and terms text first.
+   */
+  chitSanctionGranted?: boolean | null;
   seoDefaults?: {
     titleSuffix?: string | null;
     description?: string | null;
@@ -1099,6 +1103,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   timezone?: T;
   previewMode?: T;
   verifiedContactStatus?: T;
+  chitSanctionGranted?: T;
   seoDefaults?:
     | T
     | {
