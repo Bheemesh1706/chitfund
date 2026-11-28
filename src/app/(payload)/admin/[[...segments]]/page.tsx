@@ -8,8 +8,10 @@ type PageArgs = {
   searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
+// Payload builds the current route as `${adminRoute}/${segments.join('/')}` whenever `segments` is an array, so an empty array
+// yields `/admin/` and never matches the dashboard route `/admin` (404 for signed-in users). Pass `undefined` through for the root.
 function normalizeParams(params: PageArgs['params']) {
-  return params.then(({ segments }) => ({ segments: segments ?? [] }))
+  return params.then(({ segments }) => ({ segments: segments as string[] }))
 }
 
 function normalizeSearchParams(searchParams: PageArgs['searchParams']) {
