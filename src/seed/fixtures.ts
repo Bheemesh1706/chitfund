@@ -39,7 +39,7 @@ const governed = (stableKey: string) => ({
   tamilReviewStatus: 'approved',
   legalReviewStatus: 'approved',
   publisherApproval: 'pending',
-  approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); no legal, financial, contact, or publication approval is implied.',
+  approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); legal approved by the owner on behalf of the CA (D-083). Publication approval is still pending.',
   _status: 'draft',
 })
 const governedGlobal = () => ({
@@ -51,7 +51,7 @@ const governedGlobal = () => ({
   tamilReviewStatus: 'approved',
   legalReviewStatus: 'approved',
   publisherApproval: 'pending',
-  approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); no legal, financial, contact, or publication approval is implied.',
+  approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); legal approved by the owner on behalf of the CA (D-083). Publication approval is still pending.',
   _status: 'draft',
 })
 
@@ -159,7 +159,7 @@ export function createFixtures(referenceTime: string): Fixture[] {
   const faqs: Fixture[] = faqDrafts.map(([question, taQuestion, answer, taAnswer, sourceReference], index) => ({ collection: 'faqs', stableKey: `faq:sample-${index + 1}`, data: { question: localized(question, taQuestion), answer: localized(answer, taAnswer), category: localized('General', 'பொதுவானவை'), sortOrder: index + 1, ...governed(`faq:sample-${index + 1}`), sourceReference } }))
   const legalKinds = ['privacy', 'terms', 'grievance', 'accessibility', 'regulatory-disclosures'] as const
   const legal: Fixture[] = legalKinds.map((kind) => ({ collection: 'legal-documents', stableKey: `legal:${kind}`, data: { kind, title: localized(legalDrafts[kind].title.en, legalDrafts[kind].title.ta), body: localized(legalDrafts[kind].body.en, legalDrafts[kind].body.ta), documentStatus: 'pending', ...governed(`legal:${kind}`), sourceReference: kind === 'privacy' || kind === 'grievance' ? `${OWNER_GRIEVANCE_SOURCE}; ${LEGAL_DRAFT_SOURCE}` : LEGAL_DRAFT_SOURCE, approvalNotes: 'First draft (Phase 11); CA answers applied 2026-11-27 (D-080). Never published until legal review is recorded, native Tamil review is done and a publisher approves; any owner-confirmation marker left in the text must be resolved first. Do not invent numbers or regulatory facts to clear a marker.' } }))
-  const media: Fixture = { collection: 'media', stableKey: 'media:preview-emblem-metadata', data: { stableKey: 'media:preview-emblem-metadata', alt: localized('Sample preview emblem metadata', 'மாதிரி முன்னோட்ட சின்ன விவரங்கள்'), caption: localized(SEED_PREVIEW_LABEL, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்'), isMock: true, approvedForPreview: true, previewLabel: SEED_PREVIEW_LABEL, publicationTarget: 'preview', sourceReference: FIXTURE_SOURCE, tamilReviewStatus: 'approved', publisherApproval: 'pending', rightsStatus: 'pending' }, upload: { data: previewMediaBytes, mimetype: 'image/png', name: 'preview-media-fixture.png', size: previewMediaBytes.length } }
+  const media: Fixture = { collection: 'media', stableKey: 'media:preview-emblem-metadata', data: { stableKey: 'media:preview-emblem-metadata', alt: localized('Sample preview emblem metadata', 'மாதிரி முன்னோட்ட சின்ன விவரங்கள்'), caption: localized(SEED_PREVIEW_LABEL, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்'), isMock: true, approvedForPreview: true, previewLabel: SEED_PREVIEW_LABEL, publicationTarget: 'preview', sourceReference: FIXTURE_SOURCE, tamilReviewStatus: 'approved', legalReviewStatus: 'approved', publisherApproval: 'pending', rightsStatus: 'pending' }, upload: { data: previewMediaBytes, mimetype: 'image/png', name: 'preview-media-fixture.png', size: previewMediaBytes.length } }
   const auctionSpec: readonly [string, number, 'scheduled' | 'in_progress' | 'completed' | 'postponed' | 'cancelled', number, string?][] = [
     ['current-scheduled', 30, 'scheduled', 0], ['in-progress', -15, 'in_progress', -5], ['completed', -120, 'completed', -110], ['upcoming-one', 1440, 'scheduled', 0], ['upcoming-two', 2880, 'scheduled', 0], ['postponed', -60, 'postponed', -10, 'Sample postponement notice; contact verification pending.'], ['cancelled', -90, 'cancelled', -15, 'Sample cancellation notice; no replacement date is implied.'], ['expired', -180, 'scheduled', -170],
   ]

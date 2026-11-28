@@ -125,8 +125,8 @@ describe('mock seed', () => {
     expect(fixtures.length).toBeGreaterThan(0)
     for (const item of fixtures) {
       expect(item.data.tamilReviewStatus, item.stableKey).toBe('approved')
-      if (item.collection === 'media') continue
       expect(item.data.legalReviewStatus, item.stableKey).toBe('approved')
+      if (item.collection === 'media') continue
       expect(item.data.publisherApproval, item.stableKey).toBe('pending')
       expect(item.data.isMock, item.stableKey).toBe(true)
     }
