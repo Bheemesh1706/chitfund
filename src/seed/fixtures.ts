@@ -25,13 +25,8 @@ const localized = <T>(en: T, ta: T) => ({ en, ta })
 // A deterministic, valid 1×1 transparent PNG. The media fixture deliberately
 // exercises Payload's upload path without fabricating a business image.
 const previewMediaBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL5aQAAAABJRU5ErkJggg==', 'base64')
-/**
- * Records whose Tamil the native reviewer fully reviewed (D-079). Every record not listed seeds `pending`.
- * Rule: a record is listed only if every Tamil-bearing field of it that appears in the reviewer's checklist was marked OK;
- * a partly reviewed or unreviewed record stays `pending`. Review status is separate from legal and publisher approval.
- */
-export const TAMIL_APPROVED_STABLE_KEYS: ReadonlySet<string> = new Set(['page:contact'])
-const TAMIL_APPROVED_NOTES = 'Preview fixture only. Tamil reviewed by the native reviewer (D-079); no legal, financial, contact, or publication approval is implied.'
+// D-082: the owner attested on 2026-11-28 that all Tamil is reviewed, so every record and global seeds `tamilReviewStatus: 'approved'` (supersedes D-079's per-record rule).
+// Review status stays separate from legal and publisher approval.
 const governed = (stableKey: string) => ({
   stableKey,
   isMock: true,
@@ -40,10 +35,10 @@ const governed = (stableKey: string) => ({
   publicationTarget: 'preview',
   sourceReference: FIXTURE_SOURCE,
   verifiedAt: '2026-09-19T04:30:00.000Z',
-  tamilReviewStatus: 'pending',
+  tamilReviewStatus: 'approved',
   legalReviewStatus: 'pending',
   publisherApproval: 'pending',
-  approvalNotes: 'Preview fixture only. No legal, financial, Tamil, contact, or publication approval is implied.',
+  approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); no legal, financial, contact, or publication approval is implied.',
   _status: 'draft',
 })
 const governedGlobal = () => ({
@@ -52,10 +47,10 @@ const governedGlobal = () => ({
   previewLabel: SEED_PREVIEW_LABEL,
   publicationTarget: 'preview',
   sourceReference: FIXTURE_SOURCE,
-  tamilReviewStatus: 'pending',
+  tamilReviewStatus: 'approved',
   legalReviewStatus: 'pending',
   publisherApproval: 'pending',
-  approvalNotes: 'Preview fixture only. No legal, financial, Tamil, contact, or publication approval is implied.',
+  approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); no legal, financial, contact, or publication approval is implied.',
   _status: 'draft',
 })
 
@@ -163,13 +158,13 @@ export function createFixtures(referenceTime: string): Fixture[] {
   const faqs: Fixture[] = faqDrafts.map(([question, taQuestion, answer, taAnswer, sourceReference], index) => ({ collection: 'faqs', stableKey: `faq:sample-${index + 1}`, data: { question: localized(question, taQuestion), answer: localized(answer, taAnswer), category: localized('General', 'பொதுவானவை'), sortOrder: index + 1, ...governed(`faq:sample-${index + 1}`), sourceReference } }))
   const legalKinds = ['privacy', 'terms', 'grievance', 'accessibility', 'regulatory-disclosures'] as const
   const legal: Fixture[] = legalKinds.map((kind) => ({ collection: 'legal-documents', stableKey: `legal:${kind}`, data: { kind, title: localized(legalDrafts[kind].title.en, legalDrafts[kind].title.ta), body: localized(legalDrafts[kind].body.en, legalDrafts[kind].body.ta), documentStatus: 'pending', ...governed(`legal:${kind}`), sourceReference: kind === 'privacy' || kind === 'grievance' ? `${OWNER_GRIEVANCE_SOURCE}; ${LEGAL_DRAFT_SOURCE}` : LEGAL_DRAFT_SOURCE, approvalNotes: 'First draft (Phase 11); CA answers applied 2026-11-27 (D-080). Never published until legal review is recorded, native Tamil review is done and a publisher approves; any owner-confirmation marker left in the text must be resolved first. Do not invent numbers or regulatory facts to clear a marker.' } }))
-  const media: Fixture = { collection: 'media', stableKey: 'media:preview-emblem-metadata', data: { stableKey: 'media:preview-emblem-metadata', alt: localized('Sample preview emblem metadata', 'மாதிரி முன்னோட்ட சின்ன விவரங்கள்'), caption: localized(SEED_PREVIEW_LABEL, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்'), isMock: true, approvedForPreview: true, previewLabel: SEED_PREVIEW_LABEL, publicationTarget: 'preview', sourceReference: FIXTURE_SOURCE, publisherApproval: 'pending', rightsStatus: 'pending' }, upload: { data: previewMediaBytes, mimetype: 'image/png', name: 'preview-media-fixture.png', size: previewMediaBytes.length } }
+  const media: Fixture = { collection: 'media', stableKey: 'media:preview-emblem-metadata', data: { stableKey: 'media:preview-emblem-metadata', alt: localized('Sample preview emblem metadata', 'மாதிரி முன்னோட்ட சின்ன விவரங்கள்'), caption: localized(SEED_PREVIEW_LABEL, 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்'), isMock: true, approvedForPreview: true, previewLabel: SEED_PREVIEW_LABEL, publicationTarget: 'preview', sourceReference: FIXTURE_SOURCE, tamilReviewStatus: 'approved', publisherApproval: 'pending', rightsStatus: 'pending' }, upload: { data: previewMediaBytes, mimetype: 'image/png', name: 'preview-media-fixture.png', size: previewMediaBytes.length } }
   const auctionSpec: readonly [string, number, 'scheduled' | 'in_progress' | 'completed' | 'postponed' | 'cancelled', number, string?][] = [
     ['current-scheduled', 30, 'scheduled', 0], ['in-progress', -15, 'in_progress', -5], ['completed', -120, 'completed', -110], ['upcoming-one', 1440, 'scheduled', 0], ['upcoming-two', 2880, 'scheduled', 0], ['postponed', -60, 'postponed', -10, 'Sample postponement notice; contact verification pending.'], ['cancelled', -90, 'cancelled', -15, 'Sample cancellation notice; no replacement date is implied.'], ['expired', -180, 'scheduled', -170],
   ]
   const auctions: Fixture[] = auctionSpec.map(([key, scheduledOffset, status, updatedOffset, correction], index) => ({ collection: 'auctions', stableKey: `auction:${key}`, relationKeys: { group: { collection: 'groups', stableKey: groups[index % groups.length].stableKey }, branch: { collection: 'branches', stableKey: branch.stableKey } }, data: { scheduledAt: at(scheduledOffset), auctionStatus: status, publicVenueLabel: localized('Preview venue — verification pending', 'முன்னோட்ட இடம் — சரிபார்ப்புக்காக காத்திருக்கிறது'), lastUpdatedAt: at(updatedOffset), correctionText: correction ? localized(correction, 'மாதிரி திருத்த அறிவிப்பு; கிளையுடன் உறுதிப்படுத்தவும்.') : undefined, originalScheduledAt: correction ? at(scheduledOffset - 30) : undefined, freshnessThresholdMinutes: 60, verifiedContactAvailable: false, publiclyVisibleUntil: at(status === 'cancelled' || status === 'postponed' ? 10_080 : 4_320), ...governed(`auction:${key}`) } }))
   const all = [...pages, ...plans, ...groups, branch, ...faqs, ...legal, media, ...auctions]
-  return all.map((fixture) => TAMIL_APPROVED_STABLE_KEYS.has(fixture.stableKey) ? { ...fixture, data: { ...fixture.data, tamilReviewStatus: 'approved', approvalNotes: TAMIL_APPROVED_NOTES } } : fixture)
+  return all
 }
 
 export function createGlobalFixtures() {

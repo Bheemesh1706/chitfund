@@ -179,6 +179,10 @@ Source: the reviewer-edited checklist (about 240 EN/TA rows; 36 rows marked OK: 
 
 Totals in the seed: 57 records and 2 globals; 1 approved record, 55 other records with a Tamil status and both globals pending (the media record has no such field). `legalReviewStatus`, `publisherApproval`, `isMock` and the CA and owner markers are untouched.
 
+### Tamil approval of all records (2026-11-28, D-082)
+
+Owner-attested, verbally, 2026-11-28: "i verified the tamil review it's okay". It covers all 208 rows of the remaining-rows checklist, which has no OK marks or corrections, so no Tamil text changed. The Fanepet transliteration ஃபேன்பேட்டை is accepted as is. This supersedes the per-record table above (D-079): every record with a Tamil status (pages, plans, groups, branch, FAQs, auctions, legal documents) and both globals are now `approved` in the seed; the media record too. `legalReviewStatus`, `publisherApproval`, `isMock` and the `[[Owner to confirm]]` markers are untouched.
+
 ### Tamil needing native review (Phase 14)
 
 New Tamil, 2026-11-21 (D-071), on the Tamil "page not found" screen shown for any unknown `/ta/...` address. English meaning in brackets.
