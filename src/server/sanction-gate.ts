@@ -22,8 +22,8 @@ export function isSanctionGranted(settings: Doc | null | undefined, appEnv: AppE
 }
 
 const PENDING_INTRO: Text = {
-  en: 'The plans below are examples. Our application for sanction under the Chit Funds Act, 1982 is pending; we will announce groups here once it is granted.',
-  ta: 'கீழே உள்ள திட்டங்கள் உதாரணங்கள். சீட்டு நிதிச் சட்டம், 1982-ன் கீழ் அனுமதிக்கான எங்கள் விண்ணப்பம் நிலுவையில் உள்ளது; அது வழங்கப்பட்டதும் குழுக்களை இங்கே அறிவிப்போம்.',
+  en: 'Groups will open once our sanction under the Chit Funds Act, 1982 is granted.',
+  ta: 'சீட்டு நிதிச் சட்டம், 1982-ன் கீழ் எங்கள் அனுமதி வழங்கப்பட்டதும் குழுக்கள் திறக்கப்படும்.',
 }
 const PLANS_BLOCK_TAIL: Text = {
   en: 'Each plan has 20 members and runs for 20 months. Group size, auction method, foreman commission, joining documents and prize-winner security are listed under each plan. The chit agreement you sign sets the final terms of your group.',
@@ -40,7 +40,7 @@ const FAQ_COPY: Record<string, Text> = {
   },
 }
 
-/** The three plans that back the December 2026 groups (D-061, D-076). With the switch off they read like the seven example plans. */
+/** The three plans that back the December 2026 groups (D-061, D-076). With the switch off they read like the seven closed plans. */
 const OPEN_PLANS: Record<string, { monthly: string; value: string; taValue: string }> = {
   'plan:sample-1': { monthly: '₹5,000', value: '₹1 lakh', taValue: '₹1 லட்சம்' },
   'plan:sample-3': { monthly: '₹15,000', value: '₹3 lakh', taValue: '₹3 லட்சம்' },
@@ -53,9 +53,9 @@ export function gatePlan(plan: Doc, locale: PublicLocale): Doc {
   const ta = locale === 'ta'
   return {
     ...plan,
-    name: ta ? `${open.taValue} சீட்டு — உதாரணம்` : `${open.value} chit — example`,
-    summary: ta ? `20 உறுப்பினர்களுடன் 20 மாதங்களுக்கு மாதம் ${open.monthly}; சீட்டு மதிப்பு ${open.taValue}. உதாரணம் மட்டும்; இந்தத் திட்டத்தில் திறந்த குழு எதுவும் இல்லை.` : `${open.monthly} per month for 20 months with 20 members; chit value ${open.value}. Example only; no group is open for this plan.`,
-    enquiryContext: ta ? `${open.taValue} உதாரணத் திட்டம்; விவரங்களை கிளையுடன் உறுதிப்படுத்தவும்` : `${open.value} example plan; confirm details with the branch`,
+    name: ta ? `${open.taValue} சீட்டு` : `${open.value} chit`,
+    summary: ta ? `20 உறுப்பினர்களுடன் 20 மாதங்களுக்கு மாதம் ${open.monthly}; சீட்டு மதிப்பு ${open.taValue}. இந்தத் திட்டத்தில் தற்போது திறந்த குழு எதுவும் இல்லை.` : `${open.monthly} per month for 20 months with 20 members; chit value ${open.value}. No group is open for this plan at present.`,
+    enquiryContext: ta ? `${open.taValue} திட்டம்; விவரங்களை கிளையுடன் உறுதிப்படுத்தவும்` : `${open.value} plan; confirm details with the branch`,
   }
 }
 
@@ -71,7 +71,7 @@ export function gateFaq(faq: Doc, locale: PublicLocale): Doc {
   return copy ? { ...faq, answer: copy[locale] } : faq
 }
 
-/** Wraps the public readers. Granted: returned as is. Not granted: no open groups, example wording for the three open plans, the plans intro and two FAQs. */
+/** Wraps the public readers. Granted: returned as is. Not granted: no open groups, closed-plan wording for the three open plans, the plans intro and two FAQs. */
 export function applySanctionGate<T extends SanctionReaders>(readers: T, granted: boolean, locale: PublicLocale): T {
   if (granted) return readers
   return {

@@ -8,7 +8,7 @@ en: {
   home: 'Home',
   about: 'About',
   'how-chits-work': 'How chits work',
-  plans: 'Plans and examples',
+  plans: 'Plans',
   'why-us': 'Why us',
   auctions: 'Auction notices',
   'auctions-current': 'Current auction notices',
@@ -23,7 +23,7 @@ en: {
   'legal-regulatory-disclosures': 'Regulatory disclosures',
 },
 ta: {
-  home: 'முகப்பு', about: 'நிறுவனம்', 'how-chits-work': 'சீட்டு செயல்முறை', plans: 'திட்டங்களும் உதாரணங்களும்', 'why-us': 'ஏன் எங்களுடன் சேர வேண்டும்', auctions: 'ஏல அறிவிப்புகள்', 'auctions-current': 'தற்போதைய ஏல அறிவிப்புகள்', 'auctions-upcoming': 'வரவிருக்கும் ஏல அறிவிப்புகள்', branch: 'கிளை தகவல்', faqs: 'அடிக்கடி கேட்கப்படும் கேள்விகள்', contact: 'கிளையை தொடர்புகொள்ளவும்', 'legal-privacy': 'தனியுரிமை அறிவிப்பு', 'legal-terms': 'விதிமுறைகள்', 'legal-grievance': 'குறைதீர் தகவல்', 'legal-accessibility': 'அணுகல்தன்மை', 'legal-regulatory-disclosures': 'ஒழுங்குமுறை வெளிப்படுத்தல்கள்',
+  home: 'முகப்பு', about: 'நிறுவனம்', 'how-chits-work': 'சீட்டு செயல்முறை', plans: 'திட்டங்கள்', 'why-us': 'ஏன் எங்களுடன் சேர வேண்டும்', auctions: 'ஏல அறிவிப்புகள்', 'auctions-current': 'தற்போதைய ஏல அறிவிப்புகள்', 'auctions-upcoming': 'வரவிருக்கும் ஏல அறிவிப்புகள்', branch: 'கிளை தகவல்', faqs: 'அடிக்கடி கேட்கப்படும் கேள்விகள்', contact: 'கிளையை தொடர்புகொள்ளவும்', 'legal-privacy': 'தனியுரிமை அறிவிப்பு', 'legal-terms': 'விதிமுறைகள்', 'legal-grievance': 'குறைதீர் தகவல்', 'legal-accessibility': 'அணுகல்தன்மை', 'legal-regulatory-disclosures': 'ஒழுங்குமுறை வெளிப்படுத்தல்கள்',
 },
 }
 

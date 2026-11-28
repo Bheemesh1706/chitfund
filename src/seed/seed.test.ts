@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createFixtures, createGlobalFixtures } from './fixtures'
+import { createFixtures, createGlobalFixtures, REMOVED_SAMPLE_AUCTION_KEYS } from './fixtures'
 import { checkContentPolicy } from '../server/content-policy'
 import { seedMockContent, type SeedAdapter } from './seed'
 import { createPayloadSeedAdapter } from './payload-adapter'
@@ -11,19 +11,20 @@ function memoryAdapter(): { adapter: SeedAdapter; rows: Map<string, { id: string
     async findByStableKey(collection, stableKey) { const row = rows.get(`${collection}:${stableKey}`); return row ? { id: row.id, stableKey: row.stableKey } : null },
     async create(collection, data, upload) { const stableKey = String(data.stableKey); const row = { id: `${collection}-${stableKey}`, stableKey, data, upload }; rows.set(`${collection}:${stableKey}`, row); return row },
     async update(collection, id, data, upload) { const stableKey = String(data.stableKey); const row = { id, stableKey, data, upload }; rows.set(`${collection}:${stableKey}`, row); return row },
+    async removeByStableKeys(collection, stableKeys) { let removed = 0; for (const key of stableKeys) if (rows.delete(`${collection}:${key}`)) removed += 1; return removed },
     async updateGlobal(slug) { globalWrites.push(slug) },
   } }
 }
 
 describe('mock seed', () => {
   const referenceTime = '2026-09-19T04:30:00.000Z'
-  it('creates fixed bilingual fixtures with every auction state and never raw placeholders', () => {
+  it('creates fixed bilingual fixtures with no auction fixtures and never raw placeholders', () => {
     const fixtures = createFixtures(referenceTime)
     expect(fixtures.filter((fixture) => fixture.collection === 'pages')).toHaveLength(16)
     expect(fixtures.filter((fixture) => fixture.collection === 'faqs')).toHaveLength(6)
     expect(fixtures.filter((fixture) => fixture.collection === 'plans')).toHaveLength(10)
     expect(fixtures.filter((fixture) => fixture.collection === 'groups')).toHaveLength(10)
-    expect(fixtures.filter((fixture) => fixture.collection === 'auctions').map((fixture) => fixture.data.auctionStatus)).toEqual(expect.arrayContaining(['scheduled', 'in_progress', 'completed', 'postponed', 'cancelled']))
+    expect(fixtures.filter((fixture) => fixture.collection === 'auctions')).toHaveLength(0)
     expect(fixtures.every((fixture) => fixture.data.isMock === true && fixture.data.approvedForPreview === true && fixture.data.publicationTarget === 'preview')).toBe(true)
     expect(JSON.stringify(fixtures)).not.toContain('[[PLACEHOLDER:')
   })
@@ -41,6 +42,15 @@ describe('mock seed', () => {
     expect(media?.upload?.data).toBeInstanceOf(Buffer)
     expect(media?.upload?.data.length).toBe(media?.upload?.size)
   })
+  it('removes old sample auction rows on reseed and leaves real auctions alone', async () => {
+    const memory = memoryAdapter()
+    for (const key of REMOVED_SAMPLE_AUCTION_KEYS) await memory.adapter.create('auctions', { stableKey: key }, undefined)
+    await memory.adapter.create('auctions', { stableKey: 'auction:owner-entered' }, undefined)
+    const result = await seedMockContent({ appEnv: 'preview', mockSeedEnabled: true, referenceTime, getAdapter: async () => memory.adapter })
+    expect(result.removed).toBe(8)
+    expect([...memory.rows.keys()].filter((key) => key.startsWith('auctions:'))).toEqual(['auctions:auction:owner-entered'])
+    expect(result.stableKeys.filter((key) => key.startsWith('auctions:'))).toEqual([])
+  })
   it('rejects production before adapter creation', async () => {
     let requestedAdapter = false
     await expect(seedMockContent({ appEnv: 'production', mockSeedEnabled: false, referenceTime, getAdapter: async () => { requestedAdapter = true; throw new Error('must not run') } })).rejects.toThrow('prohibited')
@@ -52,6 +62,7 @@ describe('mock seed', () => {
       async find() { return { docs: [] } },
       async create(args: Record<string, unknown>) { calls.push(args); return { id: 'media-1', stableKey: 'media:preview-emblem-metadata' } },
       async update(args: Record<string, unknown>) { calls.push(args); return { id: 'media-1', stableKey: 'media:preview-emblem-metadata' } },
+      async delete() { return { docs: [] } },
       async updateGlobal() {},
     }
     const fixture = createFixtures(referenceTime).find((item) => item.collection === 'media')!
@@ -76,6 +87,7 @@ describe('mock seed', () => {
       async find() { return { docs: [] } },
       async create(args: Record<string, unknown>) { calls.push(args); return { id: 'branch-1', stableKey: 'branch:thiruverkadu-preview' } },
       async update(args: Record<string, unknown>) { calls.push(args); return { id: 'branch-1', stableKey: 'branch:thiruverkadu-preview' } },
+      async delete() { return { docs: [] } },
       async updateGlobal() {},
     }
     const fixture = createFixtures(referenceTime).find((item) => item.collection === 'branches')!
@@ -103,14 +115,16 @@ describe('mock seed', () => {
     expect(publicText).not.toMatch(/penalt|Balamurugan|wa\.me|licensed by|A105/i)
   })
 
-  it('opens exactly the ₹1 lakh, ₹3 lakh and ₹20 lakh groups for December 2026 and leaves seven example plans', () => {
+  it('opens exactly the ₹1 lakh, ₹3 lakh and ₹20 lakh groups for December 2026 and leaves seven plans with no open group', () => {
     const fixtures = createFixtures(referenceTime)
     const open = fixtures.filter((item) => item.collection === 'groups' && item.data.enrollmentStatus === 'seats_available')
     expect(open.map((item) => item.relationKeys?.plan.stableKey)).toEqual(['plan:sample-1', 'plan:sample-3', 'plan:sample-10'])
     expect(open.every((item) => item.data.startsOn === '2026-11-30T18:30:00.000Z')).toBe(true)
     const plans = fixtures.filter((item) => item.collection === 'plans')
-    expect(plans.filter((item) => JSON.stringify(item.data.name).includes('— example'))).toHaveLength(7)
-    expect(plans.filter((item) => JSON.stringify(item.data.name).includes('— example')).map((item) => item.stableKey)).not.toEqual(expect.arrayContaining(['plan:sample-1', 'plan:sample-3', 'plan:sample-10']))
+    const closed = plans.filter((item) => JSON.stringify(item.data.summary).includes('No group is open for this plan at present.'))
+    expect(closed).toHaveLength(7)
+    expect(closed.map((item) => item.stableKey)).not.toEqual(expect.arrayContaining(['plan:sample-1', 'plan:sample-3', 'plan:sample-10']))
+    expect(JSON.stringify(plans.map((item) => [item.data.name, item.data.summary, item.data.enquiryContext]))).not.toMatch(/example|உதாரண|Example only/i)
     expect(JSON.stringify(plans.filter((item) => ['plan:sample-1', 'plan:sample-3', 'plan:sample-10'].includes(item.stableKey)).map((item) => item.data.frequency))).toContain('₹1,00,000 monthly')
     expect(JSON.stringify(fixtures.filter((item) => item.collection === 'groups'))).not.toMatch(/seatsLeft|seatCount|seats_left/i)
   })

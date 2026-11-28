@@ -8,8 +8,8 @@ import { goalLabel } from '@/lib/plan-labels'
 import type { PublicLocale } from '@/server/route-registry'
 
 const copy = {
-  en: { sample: 'Sample content — preview only', plans: 'Plans and examples', auctions: 'Auction notices', how: 'How chits work', viewPlans: 'Explore example plans', viewAuctions: 'View auction notices', noPlans: 'No plans are available yet.', noAuctions: 'No auction notices are available yet.' },
-  ta: { sample: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்', plans: 'திட்டங்களும் உதாரணங்களும்', auctions: 'ஏல அறிவிப்புகள்', how: 'சீட்டுகள் எவ்வாறு செயல்படுகின்றன', viewPlans: 'மாதிரி திட்டங்களைப் பாருங்கள்', viewAuctions: 'ஏல அறிவிப்புகளைப் பார்க்கவும்', noPlans: 'திட்டங்கள் இன்னும் இல்லை.', noAuctions: 'ஏல அறிவிப்புகள் இன்னும் இல்லை.' },
+  en: { sample: 'Sample content — preview only', plans: 'Plans', auctions: 'Auction notices', how: 'How chits work', viewPlans: 'Explore plans', viewAuctions: 'View auction notices', noPlans: 'No plans are available yet.', noAuctions: 'No auction notices are available yet.' },
+  ta: { sample: 'மாதிரி உள்ளடக்கம் — முன்னோட்டத்திற்கு மட்டும்', plans: 'திட்டங்கள்', auctions: 'ஏல அறிவிப்புகள்', how: 'சீட்டுகள் எவ்வாறு செயல்படுகின்றன', viewPlans: 'திட்டங்களைப் பாருங்கள்', viewAuctions: 'ஏல அறிவிப்புகளைப் பார்க்கவும்', noPlans: 'திட்டங்கள் இன்னும் இல்லை.', noAuctions: 'ஏல அறிவிப்புகள் இன்னும் இல்லை.' },
 } as const
 
 /** Preview marker. Never rendered in production (server components only; `env` must not reach the client bundle). */
