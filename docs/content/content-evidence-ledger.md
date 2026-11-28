@@ -208,6 +208,8 @@ CA placeholders: 43 `[[CA to confirm: ...]]` occurrences (22 distinct marker tex
 | S06 | Dates | "Last updated" (privacy, terms) and "Date of last review" (regulatory): 27 November 2026. Change to the launch date on launch day: `production-setup.md` section 6 | Owner answer - E7 |
 | S07 | Chit-sanction switch (D-081) | `site-settings.chitSanctionGranted`, default off: no open groups, no "seats available" or "call to join", the three December plans shown as examples, neutral Plans intro and FAQ answers. Terms: "Groups are open for joining only after our sanction ... is granted and the Plans page shows them as open." | Owner decision - E7; turning it on needs the owner's confirmation that sanction is granted (O11) and updated regulatory text |
 
+Legal approval (2026-11-28, D-083): the owner, on behalf of the CA, approved the 27 new legal and sanction sentences (checklist rows 182–208), the regulatory facts (Tamil Nadu Chit Funds Rules, 1984; Sub-Registrar Office, Saidapet; registered office shown) and legal approval of all records (`legalReviewStatus: approved`). Approver recorded as the owner on behalf of the CA; the CA's name is not recorded.
+
 ### New or changed Tamil needing native review (2026-11-27)
 
 Every row is unreviewed (row 1 only lost its marker: the sentence itself is unchanged). English first as written; Tamil is plain, uses சீட்டு and the signboard company name.

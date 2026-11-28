@@ -120,17 +120,20 @@ describe('mock seed', () => {
     expect(text).toContain('500+ customers')
     expect(text).not.toMatch(/\bno defaulters?\b|no-defaulter|two weeks|2-week|settlement within|licensed by|is licensed/i)
   })
-  it('marks Tamil approved on every record and global (D-082) and leaves legal review, publisher approval and isMock unchanged', () => {
+  it('marks Tamil and legal review approved on every record and global (D-082, D-083) and leaves publisher approval and isMock unchanged', () => {
     const fixtures = createFixtures(referenceTime)
     expect(fixtures.length).toBeGreaterThan(0)
     for (const item of fixtures) {
       expect(item.data.tamilReviewStatus, item.stableKey).toBe('approved')
       if (item.collection === 'media') continue
-      expect(item.data.legalReviewStatus, item.stableKey).toBe('pending')
+      expect(item.data.legalReviewStatus, item.stableKey).toBe('approved')
       expect(item.data.publisherApproval, item.stableKey).toBe('pending')
       expect(item.data.isMock, item.stableKey).toBe(true)
     }
-    for (const global of createGlobalFixtures()) expect(global.data.tamilReviewStatus, global.slug).toBe('approved')
+    for (const global of createGlobalFixtures()) {
+      expect(global.data.tamilReviewStatus, global.slug).toBe('approved')
+      expect(global.data.legalReviewStatus, global.slug).toBe('approved')
+    }
   })
   it('names the Grievance Officer with company contacts only in the privacy and grievance drafts', () => {
     const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')

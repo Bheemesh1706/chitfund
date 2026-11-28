@@ -26,7 +26,8 @@ const localized = <T>(en: T, ta: T) => ({ en, ta })
 // exercises Payload's upload path without fabricating a business image.
 const previewMediaBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWP4z8DwHwAFgAI/ScL5aQAAAABJRU5ErkJggg==', 'base64')
 // D-082: the owner attested on 2026-11-28 that all Tamil is reviewed, so every record and global seeds `tamilReviewStatus: 'approved'` (supersedes D-079's per-record rule).
-// Review status stays separate from legal and publisher approval.
+// D-083: the owner, on behalf of the CA, approved legal review of all records on 2026-11-28, so every record and global seeds `legalReviewStatus: 'approved'`.
+// Review status stays separate from publisher approval.
 const governed = (stableKey: string) => ({
   stableKey,
   isMock: true,
@@ -36,7 +37,7 @@ const governed = (stableKey: string) => ({
   sourceReference: FIXTURE_SOURCE,
   verifiedAt: '2026-09-19T04:30:00.000Z',
   tamilReviewStatus: 'approved',
-  legalReviewStatus: 'pending',
+  legalReviewStatus: 'approved',
   publisherApproval: 'pending',
   approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); no legal, financial, contact, or publication approval is implied.',
   _status: 'draft',
@@ -48,7 +49,7 @@ const governedGlobal = () => ({
   publicationTarget: 'preview',
   sourceReference: FIXTURE_SOURCE,
   tamilReviewStatus: 'approved',
-  legalReviewStatus: 'pending',
+  legalReviewStatus: 'approved',
   publisherApproval: 'pending',
   approvalNotes: 'Preview fixture only. Tamil approved by the owner (D-082); no legal, financial, contact, or publication approval is implied.',
   _status: 'draft',
