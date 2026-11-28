@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createFixtures, createGlobalFixtures } from './fixtures'
+import { checkContentPolicy } from '../server/content-policy'
 import { seedMockContent, type SeedAdapter } from './seed'
 import { createPayloadSeedAdapter } from './payload-adapter'
 
@@ -186,6 +187,8 @@ describe('mock seed', () => {
     expect(body('terms')).toMatch(/indicative/)
     expect(body('terms')).toMatch(/only at our office/)
     expect(body('accessibility')).toMatch(/WCAG\) 2\.1, level AA/)
+    expect(body('accessibility')).toContain('reply within 7 working days.')
+    expect(body('accessibility')).toContain('Last updated: 28 November 2026')
     const regulatory = body('regulatory-disclosures')
     for (const fact of ['U64990TN2025PTC186839', 'Shop No. 6', 'Chit Funds Act, 1982', '5% of the chit value']) expect(regulatory).toContain(fact)
     expect(regulatory).toContain('A105, VGN Temple Town')
@@ -200,16 +203,18 @@ describe('mock seed', () => {
     expect(regulatory.split('## Chit fund registration and sanction')[1]).not.toContain('U64990TN2025PTC186839')
   })
 
-  it('resolves every CA marker in the legal drafts (D-080); only the accessibility owner markers remain', () => {
+  it('leaves no CA or owner confirmation marker in the legal drafts (D-080, D-084)', () => {
     const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
     for (const item of legal) {
       const body = item.data.body as { en: string; ta: string }
       for (const locale of ['en', 'ta'] as const) expect(body[locale], `${item.stableKey} ${locale}`).not.toContain('CA to confirm')
     }
-    const owner = (kind: string, locale: 'en' | 'ta') => ((legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body as Record<string, string>)[locale].match(/\[\[Owner to confirm/g) ?? []).length
-    expect(owner('accessibility', 'en')).toBe(3)
-    expect(owner('accessibility', 'ta')).toBe(3)
-    for (const kind of ['privacy', 'terms', 'grievance', 'regulatory-disclosures']) expect(owner(kind, 'en') + owner(kind, 'ta'), kind).toBe(0)
+    for (const item of legal) {
+      const body = item.data.body as { en: string; ta: string }
+      for (const locale of ['en', 'ta'] as const) expect(body[locale], `${item.stableKey} ${locale}`).not.toMatch(/\[\[|(Owner|CA) to confirm/)
+    }
+    const production = legal.map((item) => ({ collection: item.collection, stableKey: item.stableKey, data: { ...item.data, isMock: false, publicationTarget: 'production', owner: 'content-owner', sourceReference: 'approved source', publisherApproval: 'approved', tamilReviewStatus: 'approved', legalReviewStatus: 'approved' } }))
+    expect(checkContentPolicy(production, 'production', new Date(referenceTime)).filter((issue) => issue.code === 'unresolved-confirmation-marker')).toEqual([])
   })
 
   it('carries the owner-approved wording in English and Tamil, and the same three last-updated dates', () => {

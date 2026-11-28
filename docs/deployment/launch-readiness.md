@@ -79,14 +79,14 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] O5 Group agreement particulars and commencement dates for the three open groups and the other seven plans (LED "Required next inputs" 3).
 - [ ] O6 Evidence for or removal of the 25-year, batch-count and transparent-auction claims (LED C04, C05b, C10).
 - [ ] O7 Decide whether launch is appropriate without a chit-fund licence (owner-declined; LED L01, D-053).
-- [ ] O8 Answer the 7 `[[Owner to confirm]]` markers (accessibility audit status, reply time, last review date) (LED Phase 11).
+- [x] O8 (2026-11-28, D-084) The 3 accessibility `[[Owner to confirm]]` markers are answered: no independent audit yet (we test with automated tools), reply within 7 working days, last updated 28 November 2026. No confirmation marker is left (LED "Accessibility answers"). Launch day: set the accessibility date with the other three (PS section 6).
 - [ ] O9 Replace the temporary Google Maps directions link after the Business listing is approved (LED 2; D-054).
 - [ ] O10 Confirm the Tamil spelling of the Grievance Officer's name and privacy-notice ownership (LED 6; ST Phase 10).
 - [ ] O11 Chit sanction under the Chit Funds Act, 1982: the application is pending (owner, 2026-11-27; D-081). Until it is granted the site shows no open groups and no "seats available" or "call to join" wording. When it is granted: update the regulatory disclosures (sanction number and date, per-group sanction) and terms text, then turn on `chitSanctionGranted` in Site settings (PS section 8). The CIN is not a chit registration.
 
 ### CA
 
-- [x] C1 (2026-11-27, D-080) The 43 `[[CA to confirm]]` markers (22 distinct) in the five legal drafts are resolved with the owner-approved wording (`src/seed/legal-drafts.ts`; LED "CA answers and sanction gating"). None is left. Production content-check still rejects the three accessibility `[[Owner to confirm]]` markers (O8). Launch day: set the three dates to the launch date (PS section 6).
+- [x] C1 (2026-11-27, D-080) The 43 `[[CA to confirm]]` markers (22 distinct) in the five legal drafts are resolved with the owner-approved wording (`src/seed/legal-drafts.ts`; LED "CA answers and sanction gating"). None is left. The three accessibility `[[Owner to confirm]]` markers were resolved later (O8, D-084). Launch day: set the three dates to the launch date (PS section 6).
 - [x] C2 (2026-11-27, D-080) DPDP wording, disclosure by law, nomination right, 30-day reply, under-18 data, Data Protection Board route and the cookie statement are answered. The cookie statement was adjusted to what the code does (no cookie on public pages; LED S05). Remaining: name the hosting provider once O1 is decided (H5).
 - [x] C3 (2026-11-27, D-080) Registered office shown; Tamil Nadu Chit Funds Rules, 1984; sanction pending (the CIN is not chit registration); Registrar of Chits: Sub-Registrar Office, Saidapet. When sanction is granted the sanction facts must be updated (O11).
 - [x] C4 (2026-11-28, D-083) Record legal approval (`legalReviewStatus`) on every production record, including the three open groups (LED 3).
@@ -114,7 +114,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] H4 Smoke `/en`, `/ta`, `/en/contact`, `/admin` on the real host (PS section 2). Also check that public pages set no cookie (`curl -sI https://chits.fund/en | grep -i set-cookie` prints nothing; a host or CDN can add one), because the privacy notice says they set none.
 - [ ] H5 Confirm the chosen host stores the database and uploads in India, then add the provider's name to the privacy notice if wanted (D-080; edit `src/seed/legal-drafts.ts` or the production record).
 
-BLOCKER COUNT: Owner 11 (O11 added), CA 0 (C1 to C4 resolved, C4 on 2026-11-28, D-083), Tamil reviewer 0 (T1 and T2 done, D-082), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 5 hosting-dependent, H5 added).
+BLOCKER COUNT: Owner 10 (O8 closed 2026-11-28, D-084; O11 added earlier), CA 0 (C1 to C4 resolved, C4 on 2026-11-28, D-083), Tamil reviewer 0 (T1 and T2 done, D-082), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 5 hosting-dependent, H5 added).
 
 ## Browser gates (Phase 14)
 
@@ -156,7 +156,7 @@ Needs an owner or design decision (not decided here):
 
 - Caching: decided and done in Phase 15 (D-075); see "Phase 15 follow-ups".
 - Mobile LCP: reaching 100 would need less framework JavaScript or a CDN in front of the host. Re-measure on the real host (H4) before deciding.
-- Not covered by these tools: screen-reader and keyboard walkthrough by a person, Tamil rendering on real phones, and the accessibility statement itself (its `[[Owner to confirm]]` markers, O8). A Lighthouse or axe score of 100 is not a conformance claim.
+- Not covered by these tools: screen-reader and keyboard walkthrough by a person, Tamil rendering on real phones, and the accessibility statement itself (its markers are resolved, O8, D-084; it still needs a person's review). A Lighthouse or axe score of 100 is not a conformance claim.
 - Not audited: the five legal pages (pending, so they render the not-available state), `/ta/faqs`, `/ta/auctions`, `/ta/branch` (always the not-available state until T2), and the admin.
 
 ## Phase 15 follow-ups
@@ -186,7 +186,7 @@ Still open: `SITE_INDEXING_ENABLED` does not check `APP_ENV`, so set it only on 
 Phase 18, Node 22.23.5, pnpm 9.15.9 (D-080, D-081; code gates run on the working tree before the commit):
 
 - `pnpm typecheck`, `pnpm lint` (no warnings), `pnpm build` (webpack): pass. `pnpm test`: 36 files, 148 tests pass (138 before; new: `sanction-gate.test.ts`, seed tests for the resolved markers, the approved wording and the switch default).
-- `pnpm content-check` (preview target, reseeded dev database): `content_check_passed`, 57 records, 1 media. Production policy applied to the seed fixtures reports `unresolved-confirmation-marker` only for `legal:accessibility` (the three `[[Owner to confirm]]` markers, O8); no CA marker is left.
+- `pnpm content-check` (preview target, reseeded dev database): `content_check_passed`, 57 records, 1 media. Production policy applied to the seed fixtures reports no `unresolved-confirmation-marker` (the three accessibility markers were resolved, O8, D-084; `src/seed/seed.test.ts` asserts it).
 - `pnpm test:e2e` (desktop and mobile, `next dev`, local mode) on a throwaway migrated and seeded `chit_fund_website_e2e` database (dropped afterwards): **132 passed, 2 skipped** (`ui-16` and the new `ui-17` on the mobile project, desktop-only by design), including `ui-16`, `ui-17` (switch on brings the invitations back in English and Tamil, off removes them, value restored) and the new `ui-18` (no public page sets a cookie, English and Tamil). A run on the dev database before the last test-only fix had 129 passed, 4 skipped and one failing assertion in a new `ui-07` test (it read the streamed loading shell as well as the page); the test was fixed and passed in the throwaway run. A final dev-database run could not be made: Postgres on port 5432 was shut down by something outside this task and the port was taken by another Docker project; the dev database itself (migrated, reseeded, content-check passed) was not touched afterwards.
 - Existing assertions changed by decision, not loosened: `ui-07` (open-group cards and "seats available" labels now asserted absent while sanction is pending; the on state is asserted in `ui-17` and in unit tests), `ui-15` and the seed customer-copy test (the one owner-approved sentence "Our application ... is pending" is exempt from the "pending" ban), the media-migration order test (a later migration now exists).
 - Production-mode check (`next start` of the build, local mode): `/en`, `/ta`, `/en/plans`, `/ta/faqs`, `/en/legal/privacy`, `/en/contact` return 200 with no `Set-Cookie`; `/en/plans` shows the pending-sanction intro and no "seats available" or "call to join".

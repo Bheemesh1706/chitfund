@@ -8,6 +8,7 @@
  * Markers `[[Owner to confirm: ...]]` (and `[[CA to confirm: ...]]`, none left since D-080) mark facts nobody has supplied.
  * Never invent a number or regulatory fact to replace one. Production content checks reject any document that still holds a marker.
  * The three "last updated" dates (privacy, terms, regulatory) share LAST_UPDATED_*: set them to the launch date on launch day.
+ * The accessibility statement has its own ACCESSIBILITY_UPDATED_* (28 November 2026, D-084): set it to the launch date on launch day too.
  */
 export type LegalKind = 'privacy' | 'terms' | 'grievance' | 'accessibility' | 'regulatory-disclosures'
 export type LegalDraft = { title: { en: string; ta: string }; body: { en: string; ta: string } }
@@ -25,6 +26,8 @@ const HOURS_TA = 'திங்கள் முதல் சனி வரை, க
 /** Launch-day step (docs/deployment/production-setup.md section 6): change both constants to the launch date, then update the three legal records. */
 const LAST_UPDATED_EN = '27 November 2026'
 const LAST_UPDATED_TA = '27 நவம்பர் 2026'
+const ACCESSIBILITY_UPDATED_EN = '28 November 2026'
+const ACCESSIBILITY_UPDATED_TA = '28 நவம்பர் 2026'
 const REGISTERED_OFFICE_EN = 'A105, VGN Temple Town, Sivan Koil Street, Thiruverkadu, Poonamallee, Tiruvallur – 600077, Tamil Nadu'
 const REGISTERED_OFFICE_TA = 'A105, VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு, திருவேற்காடு, பூந்தமல்லி, திருவள்ளூர் – 600077, தமிழ்நாடு'
 const REGISTRAR_EN = 'Sub-Registrar Office, Saidapet, 537 Fanepet, Nandanam, Chennai, Tamil Nadu 600035'
@@ -212,12 +215,12 @@ const accessibilityEn = join([
   '## What we have done',
   '- You can use the whole site with a keyboard.\n- A "Skip to main content" link is at the top of every page.\n- Links, buttons and form fields show a clear outline when selected.\n- Buttons and links are large enough to tap on a phone.\n- Every page says whether it is in English or Tamil, so screen readers use the right voice.\n- Form fields have labels, and errors are described in words.\n- Animations are switched off if your device asks for less motion.',
   '## Known limits',
-  '- Some pages are not yet available in Tamil, and some labels on Tamil pages are still in English.\n- The directions link opens Google Maps, which we do not control.\n- [[Owner to confirm: whether an independent accessibility audit has been done]]',
+  '- Some short labels, such as \'KYC\' and \'Google Maps\', stay in English.\n- The directions link opens Google Maps, which we do not control.\n- The site has not yet been checked by an independent accessibility auditor. We test it ourselves with automated tools.',
   '## Need help?',
   `If you find a problem or need information in another way, please tell us. We can give you the information by phone or in person.\n- Phone: ${PHONE}\n- Email: ${EMAIL}\n- Office: ${BRANCH_EN}\n- Hours: ${HOURS_EN}`,
-  'We will try to reply within [[Owner to confirm: reply time for accessibility requests]].',
+  'We will try to reply within 7 working days.',
   '## Last updated',
-  '[[Owner to confirm: date of last accessibility review]]',
+  'Last updated: ' + ACCESSIBILITY_UPDATED_EN,
 ])
 const accessibilityTa = join([
   `இந்த இணையதளத்தை அனைவரும் பயன்படுத்த வேண்டும் என்று ${COMPANY_TA} விரும்புகிறது. நாங்கள் எதை இலக்காகக் கொண்டுள்ளோம், என்ன செய்துள்ளோம், இணையதளம் இன்னும் எங்கு குறைகிறது என்பதை இந்த அறிக்கை விளக்குகிறது.`,
@@ -226,12 +229,12 @@ const accessibilityTa = join([
   '## நாங்கள் செய்தவை',
   '- முழு இணையதளத்தையும் விசைப்பலகை மூலம் பயன்படுத்தலாம்.\n- ஒவ்வொரு பக்கத்தின் மேலேயும் "முக்கிய உள்ளடக்கத்திற்குச் செல்லவும்" இணைப்பு உள்ளது.\n- இணைப்புகள், பொத்தான்கள் மற்றும் படிவப் புலங்கள் தேர்ந்தெடுக்கப்படும்போது தெளிவான வெளிக்கோடு காட்டும்.\n- பொத்தான்களும் இணைப்புகளும் தொலைபேசியில் தொடுவதற்குப் போதுமான அளவில் உள்ளன.\n- ஒவ்வொரு பக்கமும் ஆங்கிலமா தமிழா என்று குறிக்கிறது; இதனால் திரை வாசிப்பான்கள் சரியான குரலைப் பயன்படுத்தும்.\n- படிவப் புலங்களுக்கு லேபிள்கள் உள்ளன; பிழைகள் சொற்களில் விளக்கப்படுகின்றன.\n- உங்கள் சாதனம் குறைந்த இயக்கத்தைக் கேட்டால் அனிமேஷன்கள் அணைக்கப்படும்.',
   '## அறியப்பட்ட வரம்புகள்',
-  '- சில பக்கங்கள் இன்னும் தமிழில் கிடைக்கவில்லை; தமிழ்ப் பக்கங்களில் சில லேபிள்கள் இன்னும் ஆங்கிலத்தில் உள்ளன.\n- வழிகாட்டுதல் இணைப்பு Google Maps-ஐத் திறக்கும்; அதை நாங்கள் கட்டுப்படுத்துவதில்லை.\n- [[Owner to confirm: whether an independent accessibility audit has been done]]',
+  '- சில சிறு லேபிள்கள், எடுத்துக்காட்டாக \'KYC\', \'Google Maps\', ஆங்கிலத்திலேயே இருக்கும்.\n- வழிகாட்டுதல் இணைப்பு Google Maps-ஐத் திறக்கும்; அதை நாங்கள் கட்டுப்படுத்துவதில்லை.\n- இந்த இணையதளத்தை சுயாதீன அணுகல்தன்மை தணிக்கையாளர் இன்னும் சரிபார்க்கவில்லை. தானியங்கிக் கருவிகள் மூலம் நாங்களே சோதிக்கிறோம்.',
   '## உதவி வேண்டுமா?',
   `ஒரு சிக்கலைக் கண்டால் அல்லது தகவலை வேறு வழியில் பெற வேண்டுமானால், எங்களிடம் சொல்லுங்கள். தகவலை தொலைபேசியிலோ நேரிலோ தர முடியும்.\n- தொலைபேசி: ${PHONE}\n- மின்னஞ்சல்: ${EMAIL}\n- அலுவலகம்: ${BRANCH_TA}\n- நேரம்: ${HOURS_TA}`,
-  '[[Owner to confirm: reply time for accessibility requests]] க்குள் பதிலளிக்க முயல்வோம்.',
+  '7 வேலை நாட்களுக்குள் பதிலளிக்க முயல்வோம்.',
   '## கடைசியாகப் புதுப்பிக்கப்பட்டது',
-  '[[Owner to confirm: date of last accessibility review]]',
+  'கடைசியாகப் புதுப்பிக்கப்பட்டது: ' + ACCESSIBILITY_UPDATED_TA,
 ])
 
 const grievanceEn = join([
