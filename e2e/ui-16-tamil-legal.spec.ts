@@ -41,6 +41,7 @@ test('E2E-UI-16 renders an approved Tamil legal page, and only an approved one, 
     await expect(page.locator('[data-qa="legal-body"]')).toContainText(BODY)
     await expect(page.locator(`[data-qa="screen-legal-${KIND}-frame"]`)).not.toHaveAttribute('data-state', 'approval-pending')
     await expect(page.getByRole('link', { name: 'கிளையை தொடர்புகொள்ளவும்' })).toBeVisible()
+    await expect(page.locator('main')).toHaveCount(1)
     await expect(page.locator('main')).not.toContainText('Contact the branch')
     expect(await (await request.get('/sitemap.xml')).text()).toContain(`/ta/legal/${KIND}`)
 
