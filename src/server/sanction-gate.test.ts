@@ -39,11 +39,14 @@ describe('chit-sanction switch: off', () => {
   for (const locale of ['en', 'ta'] as const) it(`has no join invitation in plans, the plans page or FAQs (${locale})`, async () => {
     const gated = applySanctionGate(base(), false, locale)
     const plans = await getPublishedPlans(gated.plans, locale, {}, 'production')
-    expect(plans.map((item) => item.name)).toEqual(locale === 'ta' ? ['₹1 லட்சம் சீட்டு — உதாரணம்', 'plan 2', '₹3 லட்சம் சீட்டு — உதாரணம்', '₹20 லட்சம் சீட்டு — உதாரணம்'] : ['₹1 lakh chit — example', 'plan 2', '₹3 lakh chit — example', '₹20 lakh chit — example'])
+    expect(plans.map((item) => item.name)).toEqual(locale === 'ta' ? ['₹1 லட்சம் சீட்டு', 'plan 2', '₹3 லட்சம் சீட்டு', '₹20 லட்சம் சீட்டு'] : ['₹1 lakh chit', 'plan 2', '₹3 lakh chit', '₹20 lakh chit'])
+    expect(plans[0].disclosureSummary).toContain(locale === 'ta' ? 'இந்தத் திட்டத்தில் தற்போது திறந்த குழு எதுவும் இல்லை.' : 'No group is open for this plan at present.')
+    expect(JSON.stringify(plans.filter((item) => item.stableKey !== 'plan:sample-2'))).not.toMatch(/example|உதாரண/i)
     const page = await getPublishedPage(gated.content, locale, 'plans', 'production')
     const faqs = await getPublishedFaqs(gated.support, locale, undefined, 'production')
     expect(JSON.stringify({ plans, page, faqs })).not.toMatch(JOIN)
-    expect(JSON.stringify(page)).toContain(locale === 'ta' ? 'அனுமதிக்கான எங்கள் விண்ணப்பம் நிலுவையில் உள்ளது' : 'The plans below are examples. Our application for sanction under the Chit Funds Act, 1982 is pending; we will announce groups here once it is granted.')
+    expect(JSON.stringify(page)).toContain(locale === 'ta' ? 'சீட்டு நிதிச் சட்டம், 1982-ன் கீழ் எங்கள் அனுமதி வழங்கப்பட்டதும் குழுக்கள் திறக்கப்படும்.' : 'Groups will open once our sanction under the Chit Funds Act, 1982 is granted.')
+    expect(JSON.stringify(page)).not.toMatch(/example|உதாரண/i)
     expect(faqs.find((item) => item.id === 'faq:sample-4')!.answer).toBe('Auction answer.')
   })
   it('leaves the example plans, other pages and the other FAQs untouched', () => {

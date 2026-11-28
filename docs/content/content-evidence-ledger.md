@@ -69,7 +69,7 @@ Updated: 2026-11-28 (Phase 22: accessibility answers, D-084, `phase/22-a11y-stat
 
 ## Owner-supplied plan combinations
 
-Seven rows remain **draft examples**, not open groups or offers. The ₹1 lakh, ₹3 lakh and ₹20 lakh rows are open groups (G01-G03). Frequency and duration come from E2. E3 adds the shared terms below. Agreement particulars, sanction/order details, commencement dates and availability remain pending.
+Seven rows have no open group and are not offers (wording changed from "examples", D-085). The ₹1 lakh, ₹3 lakh and ₹20 lakh rows are open groups (G01-G03). Frequency and duration come from E2. E3 adds the shared terms below. Agreement particulars, sanction/order details, commencement dates and availability remain pending.
 
 | ID | Term (all 10 plans) | Website treatment | Status |
 | --- | --- | --- | --- |
@@ -92,9 +92,9 @@ Tamil text for T01-T05 and R06/K-rows is assistant-written and **needs native Ta
 
 Staff mark a group full (public label "Group full", ta குழு நிரம்பியது) by changing Enrollment status on the group in Payload admin; a reviewer/publisher publishes the change. The other seven plans stay examples. Agreement particulars and legal approval are still pending.
 
-**Sanction pending (2026-11-27, D-081).** The G01-G03 treatment above applies only while `site-settings.chitSanctionGranted` is on. It is off (default), so the Plans page shows no open groups and no "seats available — call to join" label anywhere; the three plans read as examples. The database keeps the groups' status and start month. See "CA answers and sanction gating" below.
+**Sanction pending (2026-11-27, D-081).** The G01-G03 treatment above applies only while `site-settings.chitSanctionGranted` is on. It is off (default), so the Plans page shows no open groups and no "seats available — call to join" label anywhere; the three plans read like the other seven: no group open (D-085). The database keeps the groups' status and start month. See "CA answers and sanction gating" below.
 
-Home plans CTA (D-056): Tamil **மாதிரி திட்டங்களைப் பாருங்கள்**, English "Explore example plans" from the mockup. Source: owner decision 2026-11-20, D-056. Status: **needs native Tamil review**.
+Home plans CTA (D-056): Tamil **மாதிரி திட்டங்களைப் பாருங்கள்**, English "Explore example plans" from the mockup (replaced 2026-11-28, D-085: "Explore plans" / **திட்டங்களைப் பாருங்கள்**). Source: owner decision 2026-11-20, D-056. Status: **needs native Tamil review**.
 
 | Monthly contribution | Duration | Stated chit value |
 | ---: | ---: | ---: |
@@ -277,3 +277,20 @@ P Balamurugan is the internal enquiry responder (E3) and, by owner decision of 2
 6. ~~Production enquiry design~~ - retention 6 months, rate limit plus honeypot and storage decided (E5; D-058..D-060); inbox reader answered (E6). Still open: hosting choice (see `docs/deployment/production-setup.md` for the header, MFA and purge-scheduling requirements), CA legal review of the privacy and grievance drafts, and the Tamil spelling of the officer's name.
 
 DONE-WHEN: Replace every **Owner draft** or **Blocked** status with verified evidence plus review, or deliberately omit the statement from production content.
+
+## Sample wording removed (2026-11-28, D-085)
+
+Owner decision. Plans and auctions pages carry no "example" or "sample" wording except the legal FAQ answer about plan figures (row 26 above, unchanged). Tamil rows are owner-approved under D-082's scope only if the owner later says so; status: **needs owner say-so**.
+
+| Where | English | Tamil (new) |
+| --- | --- | --- |
+| Plan name (all ten) | "₹4,00,000 chit" (no "— example") | "<value> சீட்டு" (no "— உதாரணம்") |
+| Closed plan summary and gated open plans | No group is open for this plan at present. | இந்தத் திட்டத்தில் தற்போது திறந்த குழு எதுவும் இல்லை. |
+| Closed plan enquiry context | <value> plan; confirm details with the branch | <value> திட்டம்; விவரங்களை கிளையுடன் உறுதிப்படுத்தவும் |
+| Plans intro, sanction pending (replaces row 24) | Groups will open once our sanction under the Chit Funds Act, 1982 is granted. | சீட்டு நிதிச் சட்டம், 1982-ன் கீழ் எங்கள் அனுமதி வழங்கப்பட்டதும் குழுக்கள் திறக்கப்படும். |
+| Plans page title; home plans heading; page title suffix | Chit plans; Plans | சீட்டுத் திட்டங்கள்; திட்டங்கள் |
+| Plans description (switch on) | ...No group is open for the other plans at present. | ...மற்ற திட்டங்களில் தற்போது திறந்த குழு எதுவும் இல்லை. |
+| Plans block (switch on) | No group is open for the other plans below at present; they are not offers. | கீழே உள்ள மற்ற திட்டங்களில் தற்போது திறந்த குழு எதுவும் இல்லை; அவை சலுகைகள் அல்ல. |
+| Home plans button | Explore plans | திட்டங்களைப் பாருங்கள் |
+
+Row 24's old intro, the "— example" names and the "Example only" summary are retired. The 8 sample auction fixtures are deleted; auction pages show the existing empty state (no new Tamil). Real auctions come from the owner in the admin panel.

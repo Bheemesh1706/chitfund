@@ -5,6 +5,7 @@ type PayloadSeedClient = {
   find(args: Record<string, unknown>): Promise<{ docs: unknown[] }>
   create(args: Record<string, unknown>): Promise<unknown>
   update(args: Record<string, unknown>): Promise<unknown>
+  delete(args: Record<string, unknown>): Promise<{ docs: unknown[] }>
   updateGlobal(args: Record<string, unknown>): Promise<unknown>
 }
 
@@ -44,6 +45,10 @@ export function createPayloadSeedAdapter(payload: PayloadSeedClient): SeedAdapte
       const updated = await payload.update({ collection, context: seedContext, data: dataForLocale(data, 'en'), draft: true, file: file(upload), id, locale: 'en', overrideAccess: true })
       await payload.update({ collection, context: seedContext, data: dataForLocale(data, 'ta'), draft: true, id, locale: 'ta', overrideAccess: true })
       return stored(updated)
+    },
+    async removeByStableKeys(collection, stableKeys) {
+      const removed = await payload.delete({ collection, context: seedContext, where: { stableKey: { in: [...stableKeys] } }, overrideAccess: true })
+      return removed.docs.length
     },
     async updateGlobal(slug, data) {
       await payload.updateGlobal({ slug, context: seedContext, data: dataForLocale(data, 'en'), draft: true, locale: 'en', overrideAccess: true })

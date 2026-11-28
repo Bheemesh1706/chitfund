@@ -1,4 +1,4 @@
-import { createFixtures, createGlobalFixtures, type Fixture } from './fixtures'
+import { createFixtures, createGlobalFixtures, REMOVED_SAMPLE_AUCTION_KEYS, type Fixture } from './fixtures'
 import type { AppEnvironment } from '@/server/env'
 
 export type StoredFixture = { id: string; stableKey: string }
@@ -7,6 +7,8 @@ export type SeedAdapter = {
   findByStableKey(collection: Fixture['collection'], stableKey: string): Promise<StoredFixture | null>
   create(collection: Fixture['collection'], data: Record<string, unknown>, upload?: SeedUpload): Promise<StoredFixture>
   update(collection: Fixture['collection'], id: string, data: Record<string, unknown>, upload?: SeedUpload): Promise<StoredFixture>
+  /** Deletes rows of a collection whose stableKey is in the list; returns how many existed. */
+  removeByStableKeys(collection: Fixture['collection'], stableKeys: readonly string[]): Promise<number>
   updateGlobal(slug: 'site-settings' | 'navigation', data: Record<string, unknown>): Promise<void>
 }
 
@@ -35,6 +37,7 @@ export async function seedMockContent(args: { appEnv: AppEnvironment; mockSeedEn
     if (existing) updated += 1
     else created += 1
   }
+  const removed = await adapter.removeByStableKeys('auctions', REMOVED_SAMPLE_AUCTION_KEYS)
   for (const global of createGlobalFixtures()) await adapter.updateGlobal(global.slug, global.data)
-  return { created, updated, totalFixtures: identifiers.size, stableKeys: [...identifiers.keys()].sort() }
+  return { created, updated, removed, totalFixtures: identifiers.size, stableKeys: [...identifiers.keys()].sort() }
 }

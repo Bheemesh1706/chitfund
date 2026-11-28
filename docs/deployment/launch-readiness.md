@@ -78,6 +78,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] O4 Replace all 57 mock records with real production content and name a publisher to approve each (content-check findings; ST).
 - [ ] O5 Group agreement particulars and commencement dates for the three open groups and the other seven plans (LED "Required next inputs" 3).
 - [ ] O6 Evidence for or removal of the 25-year, batch-count and transparent-auction claims (LED C04, C05b, C10).
+- [ ] O12 (D-085) Enter real current and upcoming auctions in the admin panel. The seed holds none, so until then the auction pages and the home auctions section show the empty state. Mock auction rows in any non-production database are deleted by the next reseed.
 - [ ] O7 Decide whether launch is appropriate without a chit-fund licence (owner-declined; LED L01, D-053).
 - [x] O8 (2026-11-28, D-084) The 3 accessibility `[[Owner to confirm]]` markers are answered: no independent audit yet (we test with automated tools), reply within 7 working days, last updated 28 November 2026. No confirmation marker is left (LED "Accessibility answers"). Launch day: set the accessibility date with the other three (PS section 6).
 - [ ] O9 Replace the temporary Google Maps directions link after the Business listing is approved (LED 2; D-054).
@@ -228,3 +229,5 @@ Phase 13, Node 20.19.5, pnpm 9.15.9, at that branch head (history):
 - `pnpm test:e2e` (Playwright, desktop and mobile, local mode on a throwaway migrated and seeded database): **118 of 118 pass** (1.8 min).
 - A first e2e run on a memory-starved machine (Docker VM running, swap full) timed out 28 tests. Reruns passed all of them once memory was free, so those were environment timeouts, not defects. Keep Docker and other heavy apps closed when running e2e.
 - Nothing is left running: rehearsal databases dropped, MinIO container and image removed, Docker Desktop quit, no servers. The dev database `chit_fund_website` was never written to.
+
+Phase 23 (D-085, remove sample/example wording): plan names, summaries and the sanction-pending intro lose "example" (English and Tamil, ledger section "Sample wording removed"); the 8 sample auction fixtures are deleted and the seed removes old rows; the preview label is gone from the Plans page only. The Tamil strings need the owner's say-so (D-082 scope). Owner action: O12. Gate counts are in the commit message.

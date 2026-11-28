@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 test('E2E-UI-07 applies server URL filters without an eligibility claim', async ({ page }) => {
   await page.goto('/en/plans?goal=monthly-savings&comfort=starting')
   await expect(page.locator('[data-qa="plans-filter"] select[name="goal"]')).toHaveValue('monthly-savings')
-  await expect(page.getByRole('heading', { name: '₹1 lakh chit — example', exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '₹1 lakh chit', exact: true })).toBeVisible()
   await expect(page.locator('body')).not.toContainText('You are eligible')
 })
 
@@ -24,8 +24,9 @@ test('E2E-UI-07 shows no open groups and no join invitation while chit sanction 
   await expect(page.locator('[data-qa="open-groups"]')).toHaveCount(0)
   await expect(page.locator('[data-qa="open-group-card"]')).toHaveCount(0)
   await expect(page.locator('[data-qa="open-group-call"]')).toHaveCount(0)
-  await expect(page.locator('.page-lead')).toHaveText('The plans below are examples. Our application for sanction under the Chit Funds Act, 1982 is pending; we will announce groups here once it is granted.')
-  for (const name of ['₹1 lakh chit — example', '₹3 lakh chit — example', '₹20 lakh chit — example']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+  await expect(page.locator('.page-lead')).toHaveText('Groups will open once our sanction under the Chit Funds Act, 1982 is granted.')
+  for (const name of ['₹1 lakh chit', '₹3 lakh chit', '₹20 lakh chit']) await expect(page.getByRole('heading', { name, exact: true })).toBeVisible()
+  await expect(page.locator('main')).not.toContainText(/example|sample/i) // D-085: no example or sample wording on the plans page itself
   await expect(page.locator('main[data-state="loading"]')).toHaveCount(0)
   await expect(page.locator('[data-qa="public-surface"]')).not.toContainText(JOIN_INVITATION)
 })
@@ -33,8 +34,9 @@ test('E2E-UI-07 shows no open groups and no join invitation while chit sanction 
 test('E2E-UI-07 shows no open groups and no join invitation while chit sanction is pending (Tamil, unreviewed)', async ({ page }) => {
   await page.goto('/ta/plans')
   await expect(page.locator('[data-qa="open-groups"]')).toHaveCount(0)
-  await expect(page.locator('.page-lead')).toHaveText('கீழே உள்ள திட்டங்கள் உதாரணங்கள். சீட்டு நிதிச் சட்டம், 1982-ன் கீழ் அனுமதிக்கான எங்கள் விண்ணப்பம் நிலுவையில் உள்ளது; அது வழங்கப்பட்டதும் குழுக்களை இங்கே அறிவிப்போம்.')
+  await expect(page.locator('.page-lead')).toHaveText('சீட்டு நிதிச் சட்டம், 1982-ன் கீழ் எங்கள் அனுமதி வழங்கப்பட்டதும் குழுக்கள் திறக்கப்படும்.')
   await expect(page.locator('main[data-state="loading"]')).toHaveCount(0)
+  await expect(page.locator('main')).not.toContainText(/உதாரண|மாதிரி/)
   await expect(page.locator('[data-qa="public-surface"]')).not.toContainText(JOIN_INVITATION)
 })
 
