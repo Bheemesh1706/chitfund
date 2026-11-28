@@ -15,7 +15,9 @@ test('E2E-UI-17 chit-sanction switch: on brings the open-group invitations back,
   test.skip(testInfo.project.name !== 'desktop' || !throwaway, 'needs the desktop project and a DATABASE_URL naming a throwaway "e2e" database')
   const original = sql(`select version_chit_sanction_granted from _site_settings_v where id = ${latest}`).trim()
   try {
+    // /en/plans streams in: until React swaps it in, the loading fallback <main> sits beside the hidden real one. One <main> means the page has settled.
     await page.goto('/en/plans')
+    await expect(page.locator('main')).toHaveCount(1)
     await expect(page.locator('[data-qa="open-group-card"]')).toHaveCount(0)
 
     sql(`update _site_settings_v set version_chit_sanction_granted = true where id = ${latest}`)
@@ -30,6 +32,7 @@ test('E2E-UI-17 chit-sanction switch: on brings the open-group invitations back,
     await expect(page.locator('[data-qa="open-groups"]')).not.toContainText(/\d+\s+(seats?|left|remaining)\b|seats?\s+(left|remaining)/i)
     await expect(page.locator('.page-lead')).toContainText('Three groups starting December 2026 have seats available — call to join.')
     await page.goto('/en/faqs')
+    await expect(page.locator('main')).toHaveCount(1)
     await expect(page.locator('main')).toContainText('Only three groups starting in December 2026 are open')
     await page.goto('/ta/plans')
     await expect(page.locator('[data-qa="open-group-status"]').first()).toHaveText('இடங்கள் உள்ளன — சேர அழைக்கவும்')
@@ -37,6 +40,7 @@ test('E2E-UI-17 chit-sanction switch: on brings the open-group invitations back,
 
     sql(`update _site_settings_v set version_chit_sanction_granted = false where id = ${latest}`)
     await page.goto('/en/plans')
+    await expect(page.locator('main')).toHaveCount(1)
     await expect(page.locator('[data-qa="open-group-card"]')).toHaveCount(0)
     await expect(page.locator('main')).not.toContainText(/seats available|call to join/i)
   } finally {
