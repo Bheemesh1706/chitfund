@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createFixtures, createGlobalFixtures, TAMIL_APPROVED_STABLE_KEYS } from './fixtures'
+import { createFixtures, createGlobalFixtures } from './fixtures'
 import { seedMockContent, type SeedAdapter } from './seed'
 import { createPayloadSeedAdapter } from './payload-adapter'
 
@@ -120,18 +120,20 @@ describe('mock seed', () => {
     expect(text).toContain('500+ customers')
     expect(text).not.toMatch(/\bno defaulters?\b|no-defaulter|two weeks|2-week|settlement within|licensed by|is licensed/i)
   })
-  it('marks Tamil approved on exactly the fully reviewed records (D-079) and leaves every other record and global pending', () => {
+  it('marks Tamil and legal review approved on every record and global (D-082, D-083) and leaves publisher approval and isMock unchanged', () => {
     const fixtures = createFixtures(referenceTime)
-    expect([...TAMIL_APPROVED_STABLE_KEYS]).toEqual(['page:contact'])
-    expect(fixtures.filter((item) => item.data.tamilReviewStatus === 'approved').map((item) => item.stableKey)).toEqual(['page:contact'])
-    for (const item of fixtures.filter((entry) => !TAMIL_APPROVED_STABLE_KEYS.has(entry.stableKey) && entry.collection !== 'media')) expect(item.data.tamilReviewStatus, item.stableKey).toBe('pending')
-    for (const stableKey of TAMIL_APPROVED_STABLE_KEYS) expect(fixtures.some((item) => item.stableKey === stableKey), stableKey).toBe(true)
-    for (const item of fixtures.filter((entry) => TAMIL_APPROVED_STABLE_KEYS.has(entry.stableKey))) {
-      expect(item.data.legalReviewStatus, item.stableKey).toBe('pending')
+    expect(fixtures.length).toBeGreaterThan(0)
+    for (const item of fixtures) {
+      expect(item.data.tamilReviewStatus, item.stableKey).toBe('approved')
+      expect(item.data.legalReviewStatus, item.stableKey).toBe('approved')
+      if (item.collection === 'media') continue
       expect(item.data.publisherApproval, item.stableKey).toBe('pending')
       expect(item.data.isMock, item.stableKey).toBe(true)
     }
-    for (const global of createGlobalFixtures()) expect(global.data.tamilReviewStatus, global.slug).toBe('pending')
+    for (const global of createGlobalFixtures()) {
+      expect(global.data.tamilReviewStatus, global.slug).toBe('approved')
+      expect(global.data.legalReviewStatus, global.slug).toBe('approved')
+    }
   })
   it('names the Grievance Officer with company contacts only in the privacy and grievance drafts', () => {
     const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
@@ -171,7 +173,7 @@ describe('mock seed', () => {
       const body = item.data.body as { en: string; ta: string }
       expect(item.data.documentStatus, item.stableKey).toBe('pending')
       expect(item.data.publisherApproval, item.stableKey).toBe('pending')
-      expect(item.data.tamilReviewStatus, item.stableKey).toBe('pending')
+      expect(item.data.tamilReviewStatus, item.stableKey).toBe('approved')
       expect(body.en.length, item.stableKey).toBeGreaterThan(200)
       expect(/[\u0B80-\u0BFF]/.test(body.ta), item.stableKey).toBe(true)
       expect(markers(body.ta), item.stableKey).toEqual(markers(body.en))

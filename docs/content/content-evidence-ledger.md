@@ -179,6 +179,10 @@ Source: the reviewer-edited checklist (about 240 EN/TA rows; 36 rows marked OK: 
 
 Totals in the seed: 57 records and 2 globals; 1 approved record, 55 other records with a Tamil status and both globals pending (the media record has no such field). `legalReviewStatus`, `publisherApproval`, `isMock` and the CA and owner markers are untouched.
 
+### Tamil approval of all records (2026-11-28, D-082)
+
+Owner-attested, verbally, 2026-11-28: "i verified the tamil review it's okay". It covers all 208 rows of the remaining-rows checklist, which has no OK marks or corrections, so no Tamil text changed. The Fanepet transliteration ஃபேன்பேட்டை is accepted as is. This supersedes the per-record table above (D-079): every record with a Tamil status (pages, plans, groups, branch, FAQs, auctions, legal documents) and both globals are now `approved` in the seed; the media record too. `legalReviewStatus`, `publisherApproval`, `isMock` and the `[[Owner to confirm]]` markers are untouched.
+
 ### Tamil needing native review (Phase 14)
 
 New Tamil, 2026-11-21 (D-071), on the Tamil "page not found" screen shown for any unknown `/ta/...` address. English meaning in brackets.
@@ -203,6 +207,8 @@ CA placeholders: 43 `[[CA to confirm: ...]]` occurrences (22 distinct marker tex
 | S05 | Cookies | The owner's sentence said "only the cookies the website needs to work, for example to remember your language". The code shows no cookie on public pages (language is the URL prefix; `src/proxy.ts` sets none; no cookie, storage or analytics code in `src/`; Payload sets cookies only in `/admin` and its API, for staff sign-in). The notice therefore says the pages visitors read set no cookies and cookies are used only in the staff sign-in area. `e2e/ui-18-no-cookies.spec.ts` checks every public route in both languages. A host or CDN could add its own cookie: recheck after O1 (H4) | Adjusted to be true; owner and CA to confirm the wording |
 | S06 | Dates | "Last updated" (privacy, terms) and "Date of last review" (regulatory): 27 November 2026. Change to the launch date on launch day: `production-setup.md` section 6 | Owner answer - E7 |
 | S07 | Chit-sanction switch (D-081) | `site-settings.chitSanctionGranted`, default off: no open groups, no "seats available" or "call to join", the three December plans shown as examples, neutral Plans intro and FAQ answers. Terms: "Groups are open for joining only after our sanction ... is granted and the Plans page shows them as open." | Owner decision - E7; turning it on needs the owner's confirmation that sanction is granted (O11) and updated regulatory text |
+
+Legal approval (2026-11-28, D-083): the owner, on behalf of the CA, approved the 27 new legal and sanction sentences (checklist rows 182–208), the regulatory facts (Tamil Nadu Chit Funds Rules, 1984; Sub-Registrar Office, Saidapet; registered office shown) and legal approval of all records (`legalReviewStatus: approved`). Approver recorded as the owner on behalf of the CA; the CA's name is not recorded.
 
 ### New or changed Tamil needing native review (2026-11-27)
 
