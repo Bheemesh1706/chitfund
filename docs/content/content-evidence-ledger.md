@@ -4,7 +4,7 @@ PURPOSE: Keep website copy traceable to supplied evidence and prevent owner draf
 
 DONE-WHEN: Every production statement has an evidence owner, review status and publication decision; every blocked item below is resolved or omitted.
 
-Updated: 2026-11-27 (Phase 18: CA answers and chit-sanction switch, D-080 and D-081, `phase/18-ca-answers`); earlier: 2026-11-21 (Phase 11 copy cleanup and legal drafts, `phase/11-copy-and-legal-drafts`; earlier: owner decisions round 2, `phase/10-owner-decisions-round2`, and 2026-11-19 owner-confirmed facts). This is a WARM living record for the business owner, content editor and publisher.
+Updated: 2026-11-28 (Phase 22: accessibility answers, D-084, `phase/22-a11y-statement`); earlier: 2026-11-27 (Phase 18: CA answers and chit-sanction switch, D-080 and D-081, `phase/18-ca-answers`); earlier: 2026-11-21 (Phase 11 copy cleanup and legal drafts, `phase/11-copy-and-legal-drafts`; earlier: owner decisions round 2, `phase/10-owner-decisions-round2`, and 2026-11-19 owner-confirmed facts). This is a WARM living record for the business owner, content editor and publisher.
 
 ## Status key
 
@@ -210,6 +210,17 @@ CA placeholders: 43 `[[CA to confirm: ...]]` occurrences (22 distinct marker tex
 
 Legal approval (2026-11-28, D-083): the owner, on behalf of the CA, approved the 27 new legal and sanction sentences (checklist rows 182–208), the regulatory facts (Tamil Nadu Chit Funds Rules, 1984; Sub-Registrar Office, Saidapet; registered office shown) and legal approval of all records (`legalReviewStatus: approved`). Approver recorded as the owner on behalf of the CA; the CA's name is not recorded.
 
+## Accessibility answers (2026-11-28, D-084)
+
+Owner answers resolved the three accessibility `[[Owner to confirm]]` markers (O8): no independent audit yet (automated tools only), reply within 7 working days, last updated 28 November 2026 (`ACCESSIBILITY_UPDATED_*`). Known-limits bullet 1 now says only short labels such as 'KYC' and 'Google Maps' stay in English. New Tamil is covered by the owner's approval of 2026-11-28 (D-082, D-084):
+
+| English | Tamil |
+| --- | --- |
+| Some short labels, such as 'KYC' and 'Google Maps', stay in English. | சில சிறு லேபிள்கள், எடுத்துக்காட்டாக 'KYC', 'Google Maps', ஆங்கிலத்திலேயே இருக்கும். |
+| The site has not yet been checked by an independent accessibility auditor. We test it ourselves with automated tools. | இந்த இணையதளத்தை சுயாதீன அணுகல்தன்மை தணிக்கையாளர் இன்னும் சரிபார்க்கவில்லை. தானியங்கிக் கருவிகள் மூலம் நாங்களே சோதிக்கிறோம். |
+| We will try to reply within 7 working days. | 7 வேலை நாட்களுக்குள் பதிலளிக்க முயல்வோம். |
+| Last updated: 28 November 2026 | கடைசியாகப் புதுப்பிக்கப்பட்டது: 28 நவம்பர் 2026 |
+
 ### New or changed Tamil needing native review (2026-11-27)
 
 Every row is unreviewed (row 1 only lost its marker: the sentence itself is unchanged). English first as written; Tamil is plain, uses சீட்டு and the signboard company name.
@@ -261,7 +272,7 @@ P Balamurugan is the internal enquiry responder (E3) and, by owner decision of 2
 2. Replace the temporary directions link (K06) with the real link after Google Business approval.
 3. Group-level agreement particulars and legal approval for the three open groups; commencement dates and availability for the other seven plans.
 4. Evidence and approved scope for the 25-year experience, batch-count and transparent-auction claims. (500+ customers and tradition since 2000 are owner-attested; the registers can be requested at any time.)
-5. Native Tamil review (lists above), legal approval of the five drafts (the CA markers are resolved, D-080; the three accessibility owner markers remain), and named publisher approval.
+5. Native Tamil review (lists above), legal approval of the five drafts (the CA markers are resolved, D-080; the three accessibility owner markers were resolved, D-084), and named publisher approval.
 6. Chit sanction under the Chit Funds Act, 1982 (application pending, S01). Then, by the owner: update the regulatory disclosures and terms text, and turn on `chitSanctionGranted` (D-081; `production-setup.md` section 8).
 6. ~~Production enquiry design~~ - retention 6 months, rate limit plus honeypot and storage decided (E5; D-058..D-060); inbox reader answered (E6). Still open: hosting choice (see `docs/deployment/production-setup.md` for the header, MFA and purge-scheduling requirements), CA legal review of the privacy and grievance drafts, and the Tamil spelling of the officer's name.
 
