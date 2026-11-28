@@ -280,7 +280,7 @@ DONE-WHEN: Replace every **Owner draft** or **Blocked** status with verified evi
 
 ## Sample wording removed (2026-11-28, D-085)
 
-Owner decision. Plans and auctions pages carry no "example" or "sample" wording except the legal FAQ answer about plan figures (row 26 above, unchanged). Tamil rows are owner-approved under D-082's scope only if the owner later says so; status: **needs owner say-so**.
+Owner decision. Plans and auctions pages carry no "example" or "sample" wording except the legal FAQ answer about plan figures (row 26 above, unchanged). Tamil strings in this section are owner-approved on 2026-11-28 (owner said "approve the tamil"; under D-082 scope); status: **owner-approved 2026-11-28**.
 
 | Where | English | Tamil (new) |
 | --- | --- | --- |
