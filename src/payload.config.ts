@@ -37,8 +37,11 @@ export default buildConfig({
     push: false,
   }),
   editor: lexicalEditor(),
-  plugins: env.appEnv === 'production' ? [
+  // Always registered so the generated import map keeps the S3 client handler in every
+  // environment (D-086); outside production the plugin is disabled and media stays on local disk.
+  plugins: [
     s3Storage({
+      enabled: env.appEnv === 'production',
       collections: { media: true },
       bucket: env.objectStorage.bucket,
       config: {
@@ -48,7 +51,7 @@ export default buildConfig({
         credentials: { accessKeyId: env.objectStorage.accessKeyId, secretAccessKey: env.objectStorage.secretAccessKey },
       },
     }),
-  ] : [],
+  ],
   localization: {
     locales: [
       { code: 'en', label: 'English' },
