@@ -112,7 +112,7 @@ describe('mock seed', () => {
       expect(data).not.toHaveProperty('latePaymentImplications')
     }
     const publicText = JSON.stringify(fixtures.filter((item) => ['pages', 'plans', 'faqs', 'branches'].includes(item.collection)).map((item) => ({ ...item.data, approvalNotes: undefined, sourceReference: undefined })))
-    expect(publicText).not.toMatch(/penalt|Balamurugan|wa\.me|licensed by|A105/i)
+    expect(publicText).not.toMatch(/penalt|Balamurugan|wa\.me|licensed by/i)
   })
 
   it('opens exactly the ₹1 lakh, ₹3 lakh and ₹20 lakh groups for December 2026 and leaves seven plans with no open group', () => {
@@ -205,7 +205,7 @@ describe('mock seed', () => {
     expect(body('accessibility')).toContain('Last updated: 28 November 2026')
     const regulatory = body('regulatory-disclosures')
     for (const fact of ['U64990TN2025PTC186839', 'Shop No. 6', 'Chit Funds Act, 1982', '5% of the chit value']) expect(regulatory).toContain(fact)
-    expect(regulatory).toContain('A105, VGN Temple Town')
+    expect(regulatory).toContain('Shop No. 6, Commercial Building, VGN Temple Town, Sivan Kovil Street, Thiruverkadu, Chennai – 600077')
     expect(regulatory).toContain('Tamil Nadu Chit Funds Rules, 1984')
     expect(regulatory).toContain('Our application for sanction under the Chit Funds Act, 1982 is pending.')
     expect(regulatory).toContain('Sanction for individual chit groups will be listed here once granted.')

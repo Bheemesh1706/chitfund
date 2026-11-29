@@ -28,8 +28,8 @@ const LAST_UPDATED_EN = '27 November 2026'
 const LAST_UPDATED_TA = '27 நவம்பர் 2026'
 const ACCESSIBILITY_UPDATED_EN = '28 November 2026'
 const ACCESSIBILITY_UPDATED_TA = '28 நவம்பர் 2026'
-const REGISTERED_OFFICE_EN = 'A105, VGN Temple Town, Sivan Koil Street, Thiruverkadu, Poonamallee, Tiruvallur – 600077, Tamil Nadu'
-const REGISTERED_OFFICE_TA = 'A105, VGN டெம்பிள் டவுன், சிவன் கோவில் தெரு, திருவேற்காடு, பூந்தமல்லி, திருவள்ளூர் – 600077, தமிழ்நாடு'
+const REGISTERED_OFFICE_EN = BRANCH_EN
+const REGISTERED_OFFICE_TA = BRANCH_TA
 const REGISTRAR_EN = 'Sub-Registrar Office, Saidapet, 537 Fanepet, Nandanam, Chennai, Tamil Nadu 600035'
 const REGISTRAR_TA = 'துணைப் பதிவாளர் அலுவலகம், சைதாப்பேட்டை, 537 ஃபேன்பேட்டை, நந்தனம், சென்னை, தமிழ்நாடு 600035'
 
