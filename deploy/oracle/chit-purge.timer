@@ -1,0 +1,11 @@
+# /etc/systemd/system/chit-purge.timer
+[Unit]
+Description=Daily enquiry purge
+
+[Timer]
+# Server time is UTC. 21:45 UTC = 03:15 IST.
+OnCalendar=*-*-* 21:45:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -72,7 +72,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 
 ### Owner
 
-- [ ] O1 Choose hosting (PS status; ST Phase 10). Everything in section "Engineering, hosting-dependent" waits on this. The host must have an India region: the privacy notice says data is stored on secure servers located in India (D-080, H5).
+- [ ] O1 Choose hosting (PS status; ST Phase 10). **Chosen 2026-12-17 (D-088): Oracle Cloud Always Free, one VM in an India home region (Mumbai or Hyderabad), Postgres on the same VM. Follow `docs/deployment/oracle-free-tier.md`; tick this when the site is running on it.** Everything in section "Engineering, hosting-dependent" waits on this. The host must have an India region: the privacy notice says data is stored on secure servers located in India (D-080, H5).
 - [ ] O2 Create the first administrator and P Balamurugan's named administrator account; put `/admin` behind MFA at the edge, then tick `mfaConfigured` (PS section 3; D-008).
 - [ ] O3 Provide production secrets and an S3-compatible bucket (PS section 1).
 - [ ] O4 Replace all 57 mock records with real production content and name a publisher to approve each (content-check findings; ST).

@@ -1,0 +1,9 @@
+# /etc/systemd/system/chit-purge.service
+[Unit]
+Description=Delete enquiries older than 6 months
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=chit
+ExecStart=/srv/chit/app/deploy/oracle/purge.sh
