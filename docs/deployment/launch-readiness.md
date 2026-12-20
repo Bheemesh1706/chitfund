@@ -88,7 +88,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 ### CA
 
 - [x] C1 (2026-11-27, D-080) The 43 `[[CA to confirm]]` markers (22 distinct) in the five legal drafts are resolved with the owner-approved wording (`src/seed/legal-drafts.ts`; LED "CA answers and sanction gating"). None is left. The three accessibility `[[Owner to confirm]]` markers were resolved later (O8, D-084). Launch day: set the three dates to the launch date (PS section 6).
-- [x] C2 (2026-11-27, D-080) DPDP wording, disclosure by law, nomination right, 30-day reply, under-18 data, Data Protection Board route and the cookie statement are answered. The cookie statement was adjusted to what the code does (no cookie on public pages; LED S05). Remaining: name the hosting provider once O1 is decided (H5).
+- [x] C2 (2026-11-27, D-080) DPDP wording, disclosure by law, nomination right, 30-day reply, under-18 data, Data Protection Board route and the cookie statement are answered. The cookie statement was adjusted to what the code does (no cookie on public pages; LED S05). Provider not named, by owner choice (D-089); India-storage check is H5.
 - [x] C3 (2026-11-27, D-080) Registered office shown; Tamil Nadu Chit Funds Rules, 1984; sanction pending (the CIN is not chit registration); Registrar of Chits: Sub-Registrar Office, Saidapet. When sanction is granted the sanction facts must be updated (O11).
 - [x] C4 (2026-11-28, D-083) Record legal approval (`legalReviewStatus`) on every production record, including the three open groups (LED 3).
 
@@ -113,7 +113,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] H2 Edge overwrites `X-Forwarded-For`; verify with a forged header (PS section 4).
 - [ ] H3 Schedule `pnpm enquiries:purge` daily and alert on non-zero exit (PS section 5).
 - [ ] H4 Smoke `/en`, `/ta`, `/en/contact`, `/admin` on the real host (PS section 2). Also check that public pages set no cookie (`curl -sI https://chits.fund/en | grep -i set-cookie` prints nothing; a host or CDN can add one), because the privacy notice says they set none.
-- [ ] H5 Confirm the chosen host stores the database and uploads in India, then add the provider's name to the privacy notice if wanted (D-080; edit `src/seed/legal-drafts.ts` or the production record).
+- [ ] H5 Confirm the Oracle home region is Mumbai or Hyderabad, and that the database, uploads and backups are stored there. Provider name not added to the privacy notice (owner choice, D-089).
 
 BLOCKER COUNT: Owner 10 (O8 closed 2026-11-28, D-084; O11 added earlier), CA 0 (C1 to C4 resolved, C4 on 2026-11-28, D-083), Tamil reviewer 0 (T1 and T2 done, D-082), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 5 hosting-dependent, H5 added).
 
