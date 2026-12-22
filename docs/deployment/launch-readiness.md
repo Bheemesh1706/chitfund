@@ -6,7 +6,7 @@ PHASE 17 (2026-11-27, branch `phase/17-tamil-approval`, off `base` 078fcc6, not 
 PHASE 16 (2026-11-26, branch `phase/16-tamil-review`, off `base` 4ef9620, not merged): applies the owner-approved Tamil review results and fact changes (open ₹3 lakh group, founding year 2000, Tamil terminology, company name, contact CTA, Why us title); decisions D-076 to D-078; see the Phase 16 gates below.
 PHASE 15 (2026-11-21, branch `phase/15-launch-followups`, off `base` f10328f, not merged): resolves the three Phase 14 open questions (English 404 wording, Tamil legal pages, caching); decisions D-073 to D-075; see "Phase 15 follow-ups".
 PHASE 14 (2026-11-21, branch `phase/14-launch-engineering`, off `base` c66bedd, not merged): closes E2, E4, E5 and E6 below and adds the section "Browser gates (Phase 14)". Decisions D-069 to D-072. Node is now 22.23.5.
-VERDICT: engineering rehearsals pass after four fixes found here. The site cannot launch yet: no approved production content exists, the accessibility statement still carries three `[[Owner to confirm]]` markers (the CA markers were resolved in Phase 18), chit sanction is pending (O11), and hosting is undecided.
+VERDICT: engineering rehearsals pass after four fixes found here. The site cannot launch yet: no approved production content exists, the accessibility statement still carries three `[[Owner to confirm]]` markers (the CA markers were resolved in Phase 18), chit sanction is pending (O11), and the site is not yet running on a host (Railway chosen 2026-12-22, D-091).
 
 Secrets in the rehearsal were throwaway. Everything created (rehearsal databases, MinIO container, servers) was removed afterwards.
 
@@ -72,7 +72,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 
 ### Owner
 
-- [ ] O1 Choose hosting (PS status; ST Phase 10). **Chosen 2026-12-17 (D-088): Oracle Cloud Always Free, one VM in an India home region (Mumbai or Hyderabad), Postgres on the same VM. Follow `docs/deployment/oracle-free-tier.md`; tick this when the site is running on it.** Everything in section "Engineering, hosting-dependent" waits on this. The host must have an India region: the privacy notice says data is stored on secure servers located in India (D-080, H5).
+- [ ] O1 Choose hosting (PS status; ST Phase 10). **Chosen 2026-12-22 (D-091): Railway, region Southeast Asia (Singapore). Follow [railway.md](railway.md); tick this when the site is running on it.** Everything in section "Engineering, hosting-dependent" waits on this. Railway has no India region, so the privacy notice must change first (H5).
 - [ ] O2 Create the first administrator and P Balamurugan's named administrator account; put `/admin` behind MFA at the edge, then tick `mfaConfigured` (PS section 3; D-008).
 - [ ] O3 Provide production secrets and an S3-compatible bucket (PS section 1).
 - [ ] O4 Replace all 57 mock records with real production content and name a publisher to approve each (content-check findings; ST).
@@ -88,7 +88,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 ### CA
 
 - [x] C1 (2026-11-27, D-080) The 43 `[[CA to confirm]]` markers (22 distinct) in the five legal drafts are resolved with the owner-approved wording (`src/seed/legal-drafts.ts`; LED "CA answers and sanction gating"). None is left. The three accessibility `[[Owner to confirm]]` markers were resolved later (O8, D-084). Launch day: set the three dates to the launch date (PS section 6).
-- [x] C2 (2026-11-27, D-080) DPDP wording, disclosure by law, nomination right, 30-day reply, under-18 data, Data Protection Board route and the cookie statement are answered. The cookie statement was adjusted to what the code does (no cookie on public pages; LED S05). Provider not named, by owner choice (D-089); India-storage check is H5.
+- [x] C2 (2026-11-27, D-080) DPDP wording, disclosure by law, nomination right, 30-day reply, under-18 data, Data Protection Board route and the cookie statement are answered. The cookie statement was adjusted to what the code does (no cookie on public pages; LED S05). Provider not named, by owner choice (D-089); the storage sentence now says Singapore (H5, D-092).
 - [x] C3 (2026-11-27, D-080) Registered office shown; Tamil Nadu Chit Funds Rules, 1984; sanction pending (the CIN is not chit registration); Registrar of Chits: Sub-Registrar Office, Saidapet. When sanction is granted the sanction facts must be updated (O11).
 - [x] C4 (2026-11-28, D-083) Record legal approval (`legalReviewStatus`) on every production record, including the three open groups (LED 3).
 
@@ -109,11 +109,11 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 
 ### Engineering, hosting-dependent (after O1)
 
-- [ ] H1 TLS PostgreSQL and a least-privilege database user; take a backup before migrating (PS section 2).
-- [ ] H2 Edge overwrites `X-Forwarded-For`; verify with a forged header (PS section 4).
+- [ ] H1 TLS PostgreSQL and a least-privilege database user; take a backup before migrating (PS section 2). On Railway the app uses the database service's own `DATABASE_URL` user over the private network; TLS and a least-privilege user are not set up by `railway.md`.
+- [ ] H2 Client IP for the rate limit cannot be forged: on Railway set `CLIENT_IP_HEADER=x-real-ip` and run the forged-header check in `railway.md` step 6 (PS section 4).
 - [ ] H3 Schedule `pnpm enquiries:purge` daily and alert on non-zero exit (PS section 5).
 - [ ] H4 Smoke `/en`, `/ta`, `/en/contact`, `/admin` on the real host (PS section 2). Also check that public pages set no cookie (`curl -sI https://chits.fund/en | grep -i set-cookie` prints nothing; a host or CDN can add one), because the privacy notice says they set none.
-- [ ] H5 Confirm the Oracle home region is Mumbai or Hyderabad, and that the database, uploads and backups are stored there. Provider name not added to the privacy notice (owner choice, D-089).
+- [x] H5 Privacy notice says Singapore (D-092); confirm on Railway that Postgres, the bucket and backups are in Singapore.
 
 BLOCKER COUNT: Owner 10 (O8 closed 2026-11-28, D-084; O11 added earlier), CA 0 (C1 to C4 resolved, C4 on 2026-11-28, D-083), Tamil reviewer 0 (T1 and T2 done, D-082), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 5 hosting-dependent, H5 added).
 
