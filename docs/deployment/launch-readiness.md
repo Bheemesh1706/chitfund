@@ -72,7 +72,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 
 ### Owner
 
-- [ ] O1 Choose hosting (PS status; ST Phase 10). **Chosen 2026-12-17 (D-088): Oracle Cloud Always Free, one VM in an India home region (Mumbai or Hyderabad), Postgres on the same VM. Follow `docs/deployment/oracle-free-tier.md`; tick this when the site is running on it.** Everything in section "Engineering, hosting-dependent" waits on this. The host must have an India region: the privacy notice says data is stored on secure servers located in India (D-080, H5).
+- [ ] O1 Choose hosting (PS status; ST Phase 10). **Chosen 2026-12-22 (D-090): AWS Lightsail in Mumbai (`ap-south-1`), the $12 2 GB server, Postgres on the same server, Mumbai bucket for uploads and backups. Follow `docs/deployment/lightsail-mumbai.md`; tick this when the site is running on it.** Everything in section "Engineering, hosting-dependent" waits on this. The host must have an India region: the privacy notice says data is stored on secure servers located in India (D-080, H5).
 - [ ] O2 Create the first administrator and P Balamurugan's named administrator account; put `/admin` behind MFA at the edge, then tick `mfaConfigured` (PS section 3; D-008).
 - [ ] O3 Provide production secrets and an S3-compatible bucket (PS section 1).
 - [ ] O4 Replace all 57 mock records with real production content and name a publisher to approve each (content-check findings; ST).
@@ -113,7 +113,7 @@ Sources: `PS` = `docs/deployment/production-setup.md`, `LED` = `docs/content/con
 - [ ] H2 Edge overwrites `X-Forwarded-For`; verify with a forged header (PS section 4).
 - [ ] H3 Schedule `pnpm enquiries:purge` daily and alert on non-zero exit (PS section 5).
 - [ ] H4 Smoke `/en`, `/ta`, `/en/contact`, `/admin` on the real host (PS section 2). Also check that public pages set no cookie (`curl -sI https://chits.fund/en | grep -i set-cookie` prints nothing; a host or CDN can add one), because the privacy notice says they set none.
-- [ ] H5 Confirm the Oracle home region is Mumbai or Hyderabad, and that the database, uploads and backups are stored there. Provider name not added to the privacy notice (owner choice, D-089).
+- [ ] H5 Confirm the instance, bucket and backups are in Mumbai (ap-south-1). Provider name not added to the privacy notice (owner choice, D-089).
 
 BLOCKER COUNT: Owner 10 (O8 closed 2026-11-28, D-084; O11 added earlier), CA 0 (C1 to C4 resolved, C4 on 2026-11-28, D-083), Tamil reviewer 0 (T1 and T2 done, D-082), Engineering 3 open (E1 dev-database migrate, E3, E7; E2, E4, E5 and E6 closed in Phase 14, each with a small remainder noted above) (plus 5 hosting-dependent, H5 added).
 

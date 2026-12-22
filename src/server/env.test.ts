@@ -56,20 +56,20 @@ describe('parseRuntimeEnv', () => {
     })).toThrow('OBJECT_STORAGE_BUCKET')
   })
 
-  it('passes a custom S3 endpoint and path-style addressing through for S3-compatible providers such as Oracle Object Storage', () => {
+  it('passes a custom S3 endpoint and path-style addressing through for S3-compatible providers such as Cloudflare R2 or MinIO', () => {
     const production = {
       APP_ENV: 'production', DATABASE_URL: 'postgresql://db', PAYLOAD_SECRET: 'long-secret', ENQUIRY_FINGERPRINT_SECRET: 'fingerprint-secret',
       MOCK_SEED_ENABLED: 'false', ENQUIRY_ENCRYPTION_KEY: 'q9F1WW6JTIia6NSWBNIXjBeOqzai4lCFxYR0dH5l8S4=',
-      OBJECT_STORAGE_BUCKET: 'b', OBJECT_STORAGE_REGION: 'ap-mumbai-1', OBJECT_STORAGE_ACCESS_KEY_ID: 'k', OBJECT_STORAGE_SECRET_ACCESS_KEY: 's',
+      OBJECT_STORAGE_BUCKET: 'b', OBJECT_STORAGE_REGION: 'ap-south-1', OBJECT_STORAGE_ACCESS_KEY_ID: 'k', OBJECT_STORAGE_SECRET_ACCESS_KEY: 's',
     }
     const plain = parseRuntimeEnv(production).objectStorage
     expect(plain.endpoint).toBeUndefined()
     expect(plain.forcePathStyle).toBe(false)
-    const oracle = parseRuntimeEnv({
-      ...production, OBJECT_STORAGE_ENDPOINT: ' https://ns.compat.objectstorage.ap-mumbai-1.oraclecloud.com ', OBJECT_STORAGE_FORCE_PATH_STYLE: 'true',
+    const custom = parseRuntimeEnv({
+      ...production, OBJECT_STORAGE_ENDPOINT: ' https://s3.example-provider.com ', OBJECT_STORAGE_FORCE_PATH_STYLE: 'true',
     }).objectStorage
-    expect(oracle.endpoint).toBe('https://ns.compat.objectstorage.ap-mumbai-1.oraclecloud.com')
-    expect(oracle.forcePathStyle).toBe(true)
+    expect(custom.endpoint).toBe('https://s3.example-provider.com')
+    expect(custom.forcePathStyle).toBe(true)
     expect(() => parseRuntimeEnv({ ...production, OBJECT_STORAGE_FORCE_PATH_STYLE: 'yes' })).toThrow('boolean')
   })
 })

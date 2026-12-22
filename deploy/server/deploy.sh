@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Deploy an update. Run as the `chit` user: /srv/chit/app/deploy/oracle/deploy.sh
+# Deploy an update. Run as the `chit` user: /srv/chit/app/deploy/server/deploy.sh
 set -euo pipefail
 cd /srv/chit/app
-/srv/chit/app/deploy/oracle/backup.sh
+/srv/chit/app/deploy/server/backup.sh
 git pull --ff-only
 pnpm install --frozen-lockfile
 set -a; . /srv/chit/.env.production; set +a

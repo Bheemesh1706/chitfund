@@ -1,5 +1,5 @@
 # /etc/caddy/Caddyfile
-# Replace chits.example.com with your real domain. Its DNS A record must point at the VM's public IP.
+# Replace chits.example.com with your real domain. Its DNS A record must point at the server's public IP.
 chits.example.com {
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:3000 {
