@@ -235,7 +235,7 @@ describe('mock seed', () => {
     const legal = createFixtures(referenceTime).filter((item) => item.collection === 'legal-documents')
     const text = (kind: string, locale: 'en' | 'ta') => (legal.find((item) => item.stableKey === `legal:${kind}`)!.data.body as Record<string, string>)[locale]
     expect(text('privacy', 'en')).toContain('We may share it only when the law requires us to, for example with a court, the Registrar of Chits, or another authority with legal power to ask for it.')
-    expect(text('privacy', 'en')).toContain('Your information is stored on secure servers located in India.')
+    expect(text('privacy', 'en')).toContain('Your information is stored on secure cloud servers in Singapore.')
     expect(text('privacy', 'en')).toContain('We will reply within 30 days.')
     expect(text('privacy', 'en')).toContain('you may complain to the Data Protection Board of India online through its official website')
     expect(text('terms', 'en')).toContain('Courts in Chennai, Tamil Nadu have exclusive jurisdiction over any dispute about them.')
