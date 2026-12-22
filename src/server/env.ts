@@ -1,5 +1,7 @@
 export type AppEnvironment = 'local' | 'preview' | 'production'
 
+export type ClientIpHeader = 'x-forwarded-for' | 'x-real-ip'
+
 export type RuntimeEnv = {
   appEnv: AppEnvironment
   databaseUrl: string
@@ -17,6 +19,8 @@ export type RuntimeEnv = {
   siteUrl: string
   /** Launch switch (E2). False by default: every page sends noindex and robots.txt disallows everything. Only the exact value `true` enables indexing. */
   siteIndexingEnabled: boolean
+  /** Which request header the enquiry rate limit reads the client IP from. Set `x-real-ip` where the edge guarantees that one (Railway). */
+  clientIpHeader: ClientIpHeader
 }
 
 type EnvSource = Record<string, string | undefined>
@@ -43,6 +47,12 @@ function siteOrigin(value: string | undefined): string {
   try { url = new URL(raw) } catch { throw new Error('SITE_URL must be an absolute http(s) URL') }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('SITE_URL must be an absolute http(s) URL')
   return url.origin
+}
+
+function clientIpHeader(value: string | undefined): ClientIpHeader {
+  const header = value?.trim().toLowerCase() || 'x-forwarded-for'
+  if (header !== 'x-forwarded-for' && header !== 'x-real-ip') throw new Error('CLIENT_IP_HEADER must be x-forwarded-for or x-real-ip')
+  return header
 }
 
 export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
@@ -93,6 +103,7 @@ export function parseRuntimeEnv(source: EnvSource = process.env): RuntimeEnv {
     seedReferenceTime: source.SEED_REFERENCE_TIME ?? '2026-09-19T04:30:00.000Z',
     siteUrl: siteOrigin(source.SITE_URL),
     siteIndexingEnabled: source.SITE_INDEXING_ENABLED?.trim() === 'true',
+    clientIpHeader: clientIpHeader(source.CLIENT_IP_HEADER),
   }
 }
 
