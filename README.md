@@ -64,5 +64,6 @@ Enquiries are stored encrypted in the `enquiry-sink` collection and readable onl
 
 - Primary job: run `pnpm enquiries:purge` at least daily from the host's scheduler (cron, a Kubernetes CronJob or the hosting platform's cron) with the production environment. It prints `{"event":"enquiry_purge_completed","deleted":N,...}` and exits non-zero if any expired record could not be deleted; alert on a non-zero exit.
 - Backstop: the running app also purges expired records at most every 10 minutes per process, after a stored enquiry and when an administrator opens the enquiries list. This is not a substitute for the scheduled job.
-- Production needs `ENQUIRY_ENCRYPTION_KEY`, `ENQUIRY_FINGERPRINT_SECRET` and a host that overwrites client-supplied `X-Forwarded-For` (the per-IP rate limit trusts the first value).
+- Production needs `ENQUIRY_ENCRYPTION_KEY`, `ENQUIRY_FINGERPRINT_SECRET` and a host that overwrites the client-IP header the per-IP rate limit trusts (`X-Forwarded-For` by default, `X-Real-IP` with `CLIENT_IP_HEADER=x-real-ip`).
+- Hosting is Railway (D-091): [docs/deployment/railway.md](docs/deployment/railway.md).
 - Full production checklist (environment variables and secrets, migrate, first administrator, edge header, purge scheduling examples): [docs/deployment/production-setup.md](docs/deployment/production-setup.md).

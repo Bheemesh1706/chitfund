@@ -1,6 +1,7 @@
 # Production setup (host-agnostic)
 
-PURPOSE: Checklist for running the site in production on any host. Hosting is not chosen yet (owner, 2026-11-21); nothing here assumes one.
+PURPOSE: Checklist for running the site in production on any host. The steps here assume no particular host.
+HOSTING: Railway, Singapore (D-091); step-by-step guide in [railway.md](railway.md).
 STATUS: Not rehearsed on a real host. Blank-database migration and object-storage smoke passed in the Phase 13 rehearsal; the Lighthouse and axe audit of a production-mode build ran in Phase 14 (`docs/deployment/launch-readiness.md`). Public launch also needs approved content (all seeded records are `isMock` preview and are never shown in production).
 
 ## 1. Environment variables
@@ -19,6 +20,7 @@ Set these in the host's secret manager, never in git. The app refuses to start i
 | `ENQUIRY_FINGERPRINT_SECRET` | yes | `openssl rand -hex 32` (hashes client IPs for the rate limit) |
 | `OBJECT_STORAGE_BUCKET`, `_REGION`, `_ACCESS_KEY_ID`, `_SECRET_ACCESS_KEY` | yes | S3-compatible bucket for media |
 | `OBJECT_STORAGE_ENDPOINT`, `_FORCE_PATH_STYLE` | no | only for non-AWS S3 providers |
+| `CLIENT_IP_HEADER` | no | header the rate limit reads the client IP from: `x-forwarded-for` (default) or `x-real-ip` (section 4) |
 | `ENQUIRY_STORAGE_ENABLED` | no | defaults to `true`; `false` makes the form return "unavailable" |
 | `SITE_INDEXING_ENABLED` | no | search-engine indexing switch, default off. Only the exact value `true` turns it on; set it on the production host on launch day (section 6) and never on preview or staging hosts |
 
@@ -51,8 +53,9 @@ The first account is created from the admin screen when the users table is empty
 
 ## 4. Client IP header (rate limit)
 
-The per-IP enquiry limit uses the first `X-Forwarded-For` value. If a client can send its own header and the edge only appends to it, one person can dodge or frame others. The edge must overwrite it with the real client IP and the app must not be reachable except through that edge.
+By default the per-IP enquiry limit uses the first `X-Forwarded-For` value. If a client can send its own header and the edge only appends to it, one person can dodge or frame others. The edge must overwrite it with the real client IP and the app must not be reachable except through that edge.
 
+- Railway: set `CLIENT_IP_HEADER=x-real-ip`. Railway [documents `X-Real-IP`](https://docs.railway.com/networking/public-networking/specs-and-limits) as the client's IP and says nothing official about `X-Forwarded-For`. The limit then ignores `X-Forwarded-For`. Verify with the check in `railway.md` step 6, which stands in for the log check below.
 - nginx (direct to clients): `proxy_set_header X-Forwarded-For $remote_addr;` (overwrite, not `$proxy_add_x_forwarded_for`).
 - nginx behind Cloudflare: allow only Cloudflare's published ranges, then
   `set_real_ip_from <each Cloudflare range>; real_ip_header CF-Connecting-IP;` and `proxy_set_header X-Forwarded-For $remote_addr;`. Alternatively a Cloudflare Transform Rule (modify request header) that sets `X-Forwarded-For` to the connecting IP.
